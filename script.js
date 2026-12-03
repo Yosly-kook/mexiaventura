@@ -609,21 +609,19 @@ if (btnAjustesMenu) {
         });
     }
 });
-// ==========================================
-// 7. CINEMÁTICA Y ACCESO AL NIVEL 1
-// ==========================================
 
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
+// Configurar el botón INICIAR de la tarjeta
 if (botonIniciarOlmeca) {
 
     botonIniciarOlmeca.addEventListener("click", async function () {
-       
-        // Comprobar qué nivel seleccionó el jugador
+
         const nivel = window.nivelSeleccionado;
 
+ HEAD
      // ACCESO AL NIVEL 2 - MEXiAVENTURA
       if (Number(nivel) === 2) {
 
@@ -635,18 +633,15 @@ if (botonIniciarOlmeca) {
           return;
             }
         // ACCESO DIRECTO AL NIVEL 5
+
+        // Acceso al nivel
         if (nivel === 5) {
-
-            // Cerrar la tarjeta del nivel
             cerrarNivel();
-
-            // Abrir el archivo del Nivel 5
             window.location.href = "Niveles/NivelCinco/NivelCinco.html";
-
             return;
         }
 
-        // Mantener el acceso actual al Nivel 1
+        // Por ahora, solo está disponible el nivel 1
         if (nivel !== 1) {
             alert("¡Este nivel estará disponible muy pronto!");
             return;
@@ -658,47 +653,34 @@ if (botonIniciarOlmeca) {
             return;
         }
 
-        // Mostrar la escena de video
+        // Mostrar la cinemática
+        cerrarNivel();
         escenaVideoNivel1.style.display = "flex";
 
-        // Preparar el video
         videoCinematicoNivel1.pause();
         videoCinematicoNivel1.currentTime = 0;
         videoCinematicoNivel1.loop = false;
 
-        // Cuando termine la cinemática, entrar al Nivel 1
+        // Cuando termine el video, entrar al videojuego 3D
         videoCinematicoNivel1.onended = function () {
-
             escenaVideoNivel1.style.display = "none";
 
             window.location.href = "Niveles/NivelUno.html";
         };
 
-        // Si el video falla
+        // Si el video no carga
         videoCinematicoNivel1.onerror = function () {
-
             console.error("No se pudo cargar la cinemática.");
-
             escenaVideoNivel1.style.display = "none";
-
-            document.getElementById("pantallaMapa").style.display = "block";
-
             alert("No se pudo cargar el video. Revisa su ubicación y formato.");
         };
 
-        // Reproducir la cinemática
+        // Reproducir el video
         try {
-
             await videoCinematicoNivel1.play();
-
         } catch (error) {
-
             console.error("Error al reproducir la cinemática:", error);
-
             escenaVideoNivel1.style.display = "none";
-
-            document.getElementById("pantallaMapa").style.display = "block";
-
             alert("No se pudo reproducir el video.");
         }
 
