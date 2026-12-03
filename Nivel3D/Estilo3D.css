@@ -41,19 +41,18 @@ body {
     max-width: 90%;
 
     padding: 12px 22px;
-
-    background:
+    background-image:
     linear-gradient(
-        rgba(5, 15, 11, 0.78),
-        rgba(5, 15, 11, 0.85)
+        rgba(5, 15, 11, 0.65),
+        rgba(5, 15, 11, 0.75)
     ),
-    url("img/fondo-olmeca.png");
+    url("./img/fondo-olmeca.png");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover;
-    color: #f2ead8;
+    color: #fff9e6;
+    
 
     border: 2px solid #ffcc38;
     border-radius: 12px;
@@ -116,3 +115,137 @@ body {
 
 }
 
+/* ==========================================
+   MEXIAVENTURA - PANTALLA DE MISIÓN OLMECA
+========================================== */
+
+#pantallaMision {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+
+    background:
+        radial-gradient(ellipse at center,
+            rgba(28, 54, 39, 0.45),
+            rgba(5, 15, 12, 0.88));
+}
+/* MARCO GENERAL DE LA MISIÓN */
+
+.panelMision {
+    position: relative;
+
+    width: min(850px, 94vw);
+    aspect-ratio: 1376 / 768;
+
+    padding: 100px 130px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background-image: url("img/marco.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* TÍTULO */
+
+.panelMision h1 {
+    color: #e5c77c;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    letter-spacing: 3px;
+    text-shadow:
+        0 3px 4px #101b15,
+        0 0 12px rgba(218, 181, 91, 0.35);
+    margin-bottom: 22px;
+}
+
+/* TEXTO */
+
+.panelMision p {
+    color: #e2dfc5;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+/* BOTÓN DE MADERA ILUSTRADA */
+
+#comenzarMision {
+    width: 340px;
+    height: 110px;
+
+    margin: 18px 0;
+
+    background-image: url("img/sintexto.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: transparent;
+    border: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 2px 3px #633519;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#comenzarMision:hover {
+    transform: scale(1.05);
+    filter: brightness(1.12);
+}
+
+#comenzarMision:active {
+    transform: scale(0.97);
+}
+.panelMision small {
+    display: block;
+    color: #c9c4a7;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+@media (max-width: 600px) {
+
+    .panelMision {
+        padding: 75px 65px;
+    }
+
+    .panelMision h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .panelMision p {
+        font-size: 12px;
+    }
+
+    #comenzarMision {
+        width: 230px;
+        height: 75px;
+        font-size: 13px;
+    }
+
+    .panelMision small {
+        font-size: 10px;
+    }
+}
