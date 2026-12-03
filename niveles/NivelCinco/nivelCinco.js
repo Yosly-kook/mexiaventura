@@ -73,3 +73,75 @@ function regresarPersonaje() {
 
     personajeEnMovimiento = null;
 }
+
+// ==========================================
+// CONEXIÓN CON LAS RESPUESTAS
+// ==========================================
+
+const opcionesRespuesta = document.querySelectorAll(".opcion");
+const botonSiguiente = document.getElementById("botonSiguiente");
+
+let preguntaRespondida = false;
+
+
+// ==========================================
+// COMPROBAR RESPUESTA
+// ==========================================
+
+function comprobarRespuesta(opcionElegida, respuestaCorrecta) {
+
+    if (preguntaRespondida) return;
+
+    preguntaRespondida = true;
+
+    const esCorrecta = opcionElegida === respuestaCorrecta;
+
+    // Quitar colores anteriores
+    opcionesRespuesta.forEach(opcion => {
+        opcion.classList.remove("correcta", "incorrecta");
+        opcion.disabled = true;
+    });
+
+    // Marcar la respuesta seleccionada
+    const seleccionada = document.querySelector(
+        `.opcion[data-opcion="${opcionElegida}"]`
+    );
+
+    if (esCorrecta) {
+        seleccionada.classList.add("correcta");
+    } else {
+        seleccionada.classList.add("incorrecta");
+
+        // Mostrar también la respuesta correcta
+        const correcta = document.querySelector(
+            `.opcion[data-opcion="${respuestaCorrecta}"]`
+        );
+
+        correcta.classList.add("correcta");
+    }
+
+    // Avanzar al personaje correspondiente
+    avanzarPersonaje(esCorrecta);
+
+    // Mostrar el botón para continuar
+    botonSiguiente.hidden = false;
+}
+
+
+// ==========================================
+// CONTINUAR A LA SIGUIENTE PREGUNTA
+// ==========================================
+
+botonSiguiente.addEventListener("click", () => {
+
+    regresarPersonaje();
+
+    preguntaRespondida = false;
+
+    opcionesRespuesta.forEach(opcion => {
+        opcion.disabled = false;
+        opcion.classList.remove("correcta", "incorrecta");
+    });
+
+    botonSiguiente.hidden = true;
+});
