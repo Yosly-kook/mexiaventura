@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MEXI AVENTURA - Nivel 4</title>
+    <link rel="icon" href="img/logo.png">
+
+    <link rel="stylesheet" href="./Style.css">
+</head>
+<body>
+
+
+
+    <main id="escena3D"></main>
+
+    <script type="module" src="./escena.js"></script>
+      <!-- Menú Flotante Lateral Derecho para el Mapa -->
+    <div class="menu-flotante-mapa">
+      <!-- Botón 1: Menú / Inicio -->
+      <a href="#" class="btn-flotante btn-inicio">
+        <span class="texto-btn">Menú Principal</span>
+        <span class="icono-btn"><img src="img/inicio.png" alt="Inicio" class="img-btn"></span>
+      </a>
+      <!-- Botón 2: Ajustes -->
+      <a href="#" class="btn-flotante btn-ajustes">
+        <span class="texto-btn">Ajustes</span>
+        <span class="icono-btn"><img src="img/Engrane.png" alt="Engrane" class="img-btn"></span>
+      </a>
+      <!-- Botón 3: Logros / Niveles -->
+      <a href="#" class="btn-flotante btn-logros">
+        <span class="texto-btn">Mis Logros</span>
+        <span class="icono-btn"><img src="" alt="Logros" class="img-btn"></span>
+      </a>
+      <!--Botón  4: Piesas recolectadas -->
+      <a href="#" class="btn-flotante btn-piesas">
+        <span class="texto-btn">Mis recolecciones</span>
+        <span class="icono-btn"><img src="" alt="Inicio" class="img-btn"></span>
+      </a>
+    </div>
+
+
+<!-- PANEL DE PISTAS MEXI AVENTURA -->
+<aside id="panelPista" class="panel-pista">
+
+    <div class="titulo-pista">
+        <span>✦</span>
+        PISTA 1
+        <span>✦</span>
+    </div>
+
+
+    <div class="contenido-pista">
+        <h2>Tu primera señal</h2>
+
+        <p class="adivinanza">
+            Tengo un tronco fuerte y muchas ramas. Ve al frente y a la izquierda y
+            bajo mi sombra encontrarás tu siguiente mensaje.
+        </p>
+
+        <div class="separador-pista"></div>
+
+        <h3>Dato histórico</h3>
+
+        <p>
+            Los mexicas aprovecharon los recursos naturales
+            de su entorno para desarrollar su ciudad.
+        </p>
+    </div>
+
+    <button id="minimizarPista" class="btn-minimizar">
+        MINIMIZAR −
+    </button>
+
+</aside>
+
+<!-- BOTÓN PARA VOLVER A ABRIR LA PISTA -->
+<button id="abrirPista" class="btn-abrir-pista" hidden>
+    ✦ PISTA 1
+</button>
+
+<button id="abrirPista2" class="btn-abrir-pista" hidden>
+    ✦ PISTA 2
+</button>
+
+
+<!-- TARJETA DE LA PISTA 2 -->
+<div id="tarjetaPista2" class="tarjeta-pista2" hidden>
+    <div class="contenido-tarjeta2">
+
+        <div class="encabezado-tarjeta2">
+            ✦ PISTA 2 ✦
+        </div>
+
+        <h2>EL SIGUIENTE DESTINO</h2>
+
+        <p class="adivinanza2">
+            «No soy mar, pero tengo agua.
+            Busca cerca de la orilla».
+        </p>
+
+        <div class="separador-tarjeta2"></div>
+
+        <div class="dato-historico2">
+            <span class="icono-historia2">✧</span>
+            <div>
+                <h3>DATO HISTÓRICO</h3>
+                <p>
+                    Tenochtitlan fue fundada sobre un islote
+                    en el lago de Texcoco.
+                </p>
+            </div>
+        </div>
+
+        <button id="continuarPista2" class="btn-continuar2">
+            CONTINUAR
+        </button>
+
+    </div>
+</div>
+
+<!-- ========================================
+     TARJETA DE LA PISTA 3
+======================================== -->
+
+<div id="tarjetaPista3" class="tarjeta-pista3" hidden>
+
+    <div class="contenido-tarjeta3">
+
+        <div class="encabezado-tarjeta3">
+            ✦ PISTA 3 ✦
+        </div>
+
+        <h2>EL SIGUIENTE DESTINO</h2>
+
+        <p class="adivinanza3">
+            «Soy un camino que atraviesa la naturaleza. Sígueme hasta encontrar una piedra grande».
+        </p>
+
+        <div class="separador-tarjeta3"></div>
+
+        <div class="dato-historico3">
+            <span class="icono-historia3">✧</span>
+
+            <div>
+                <h3>DATO HISTÓRICO</h3>
+                <p>
+                  Los mexicas aprovecharon la piedra para construir templos, edificios y otras estructuras.
+                </p>
+            </div>
+        </div>
+
+        <button id="continuarPista3" class="btn-continuar3">
+            CONTINUAR
+        </button>
+
+    </div>
+
+</div>
+
+<button id="abrirPista3" class="btn-abrir-pista3" hidden>
+    ✦ PISTA 3
+</button>
+
+<!-- ================================= -->
+<!-- TARJETA PISTA 4 -->
+<!-- ================================= -->
+
+<div id="tarjetaPista4" class="tarjeta-pista4" hidden>
+
+    <div class="contenido-tarjeta4">
+
+        <div class="encabezado-tarjeta4">
+            ✦ PISTA 4 ✦
+        </div>
+
+        <h2>LA CASA MEXICA</h2>
+
+        <p class="adivinanza4">
+            «Tengo cuatro paredes y un techo;
+            busca cerca de mi entrada».
+        </p>
+
+        <div class="separador-tarjeta4"></div>
+
+        <div class="dato-historico4">
+            <span class="icono-historia4">✧</span>
+
+            <div>
+                <h3>DATO HISTÓRICO</h3>
+                <p>
+                    Las viviendas mexicas se construían con
+                    materiales como adobe, piedra y madera.
+                </p>
+            </div>
+        </div>
+
+        <button id="continuarPista4" class="btn-continuar4">
+            CONTINUAR
+        </button>
+
+    </div>
+</div>
+
+<!-- BOTÓN PARA VOLVER A ABRIR LA PISTA 4 -->
+
+<button id="abrirPista4" class="btn-abrir-pista4" hidden>
+    ✦ PISTA 4
+</button>
+
+</body>
+</html>

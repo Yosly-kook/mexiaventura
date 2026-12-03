@@ -232,8 +232,7 @@
         
         <!-- Botón de Cerrar (Rojo neón) -->
         <button class="cerrar-neon" onclick="cerrarNivel()">CERRAR ✖</button>
-        <button class="iniciar-neon" id="iniciar-neon" onclick="abrirN1()">INICIAR ▶</button>
-
+        <button class="iniciar-neon" id="iniciar-neon">INICIAR ▶</button>
         <!-- IMAGEN FLOTANTE EN LA ESQUINA INFERIOR DERECHA -->
         <img id="imagenNivel" src="" alt="Ilustración" class="img-esquina-derecha">
     </div>
@@ -357,6 +356,9 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <!-- SCRIPT JAVASCRIPT LOCAL -->
     <script src="script.js"></script>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"></script>
+<script type="module" src="3D/escena.js"></script>
 
 </body>
 </html>

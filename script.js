@@ -333,6 +333,16 @@ if (modalNivel) {
     });
 }
 
+// CERRAR AL HACER CLIC FUERA
+const modalNive4 = document.getElementById("modal");
+if (modalNivel) {
+    modalNivel.addEventListener("click", function(event) {
+        if (event.target === this) {
+            cerrarNivel();
+        }
+    });
+}
+
  // ==========================================
  // 5. CONTROL DE SALIDA Y VIDEO FINAL
  // ==========================================
@@ -576,30 +586,26 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 // CONTROL DE LA VENTANA DE AJUSTES
 // ==========================================
+
 const btnAjustesMenu = document.querySelector(".btn-ajustes");
+
 if (btnAjustesMenu) {
     btnAjustesMenu.addEventListener("click", (e) => {
         e.preventDefault();
-        const modal = document.getElementById("modalAjustes");
-        if (modal) {
-            modal.classList.add("activo");
-        }
-    });
-    const btnAjustesMenu = document.querySelector(".btn-ajustes");
-if (btnAjustesMenu) {
-    btnAjustesMenu.addEventListener("click", (e) => {
-        e.preventDefault();
+
         const modal = document.getElementById("modalAjustes");
         const selectPistas = document.getElementById("selectPistas");
-        
-        // Sincronizar el selector desplegable con la pista actual
+
+        // Sincronizar el selector con la pista actual
         if (selectPistas) {
             selectPistas.value = indicePistaActual;
         }
 
-        if (modal) modal.classList.add("activo");
+        // Abrir la ventana de ajustes
+        if (modal) {
+            modal.classList.add("activo");
+        }
     });
-}
 }
 
     // 3. Botón Mis Logros (🏆)
@@ -613,19 +619,6 @@ if (btnAjustesMenu) {
     }
 });
 
-
-
-
-if (botonIniciarOlmeca) {
-    botonIniciarOlmeca.addEventListener('click', () => {
-        // Validamos dinámicamente según el nivel que abrió el usuario
-        if (nivelSeleccionado === 1) {
-            window.location.href = 'Niveles/NivelUno.html'; 
-        } else {
-            alert("¡Este nivel estará disponible muy pronto!");
-        }
-    });
-}
 function ajustarEscalaMapa() {
     const contenedor = document.getElementById("mapaProporcional");
     if (!contenedor) return;
@@ -653,7 +646,7 @@ let nivelSeleccionado = 1; // Variable global para recordar el nivel
 // Asegurarse de llamarla también justo cuando se abre el mapa en tu transición:
 // (Puedes incluir 'ajustarEscalaMapa();' dentro de la función que muestra el mapa).
 
-function abrirNivel(numero) {
+/*function abrirNivel(numero) {
     nivelSeleccionado = numero; // 👈 Asegúrate de guardar aquí el número que se abrió
     const nivel = niveles[numero];
     if (!nivel) return;
@@ -683,5 +676,36 @@ if (botonIniciar) {
             alert("¡Este nivel estará disponible muy pronto!");
         }
     });
-}
+}*/
 
+function abrirNivel(numero) {
+    nivelSeleccionado = numero; // 👈 Asegúrate de guardar aquí el número que se abrió
+    const nivel = niveles[numero];
+    if (!nivel) return;
+    
+    document.getElementById("tituloNivel").textContent = nivel.titulo;
+    document.getElementById("fechaNivel").textContent = nivel.fecha;
+    document.getElementById("textoNivel").textContent = nivel.texto;
+    document.getElementById("datoNivel").textContent = nivel.dato;
+    document.getElementById("tituloFact").textContent = nivel.factTitle || "✦ DATO HISTÓRICO ✦";
+    
+    const imgNivel = document.getElementById("imagenNivel");
+    if (imgNivel) {
+        imgNivel.src = nivel.imagen || "";
+    }
+    document.getElementById("modal").classList.add("activo");
+}
+// Configurar el botón "INICIAR ▶" de la tarjeta
+const botonIniciar = document.getElementById('iniciar-neon');
+
+if (botonIniciar) {
+    botonIniciar.addEventListener('click', () => {
+        // Si es el nivel 1, lo mandamos a su archivo de juego
+        if (nivelSeleccionado === 4) {
+            window.location.href = "Niveles/prueba3D.html";
+        } else {
+            // Para los demás niveles que aún no tienen juego hecho
+            alert("¡Este nivel estará disponible muy pronto!");
+        }
+    });
+}
