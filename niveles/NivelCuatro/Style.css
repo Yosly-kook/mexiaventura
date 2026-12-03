@@ -1,0 +1,1015 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #101b25;
+        }
+
+        #escena3D {
+            width: 100vw;
+            height: 100vh;
+        }
+
+
+
+/* ==========================================
+   MENÚ FLOTANTE LATERAL DERECHO (CORREGIDO)
+   ========================================== */
+.menu-flotante-mapa {
+    position: fixed;
+    top: 100px; /* Ajusta esta altura si quieres subirlo o bajarlo en la pantalla */
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+    align-items: flex-end; /* Mantiene los botones anclados al borde derecho */
+}
+
+.btn-flotante {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 50px;
+    width: 60px; /* Ancho inicial: solo se muestra el ícono */
+    border-radius: 25px 0 0 25px; /* Curva elegante del lado izquierdo */
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    font-size: 14px;
+    background: rgba(11, 19, 14, 0.85); /* Fondo oscuro temático */
+    border: 1px solid rgba(212, 175, 55, 0.6); /* Borde dorado */
+    border-right: none; /* Sin borde en el filo derecho para unirse al borde de la pantalla */
+    box-shadow: -3px 4px 15px rgba(0, 0, 0, 0.6);
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.27), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* EFECTO DESPLEGABLE AL PASAR EL CURSOR */
+.btn-flotante:hover {
+    width: 195px; /* Se despliega hacia la izquierda mostrando el texto */
+    background: rgba(212, 175, 55, 0.25);
+    border-color: #f0c040;
+    box-shadow: 0 0 15px rgba(240, 192, 64, 0.5), inset 0 0 10px rgba(240, 192, 64, 0.2);
+    transform: translateY(-2px);
+}
+
+.icono-btn {
+    position: absolute;
+    right: 0;
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-btn {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.btn-flotante:hover .img-btn {
+    transform: scale(1.1); /* Ligero zoom al icono al desplegar */
+}
+
+.texto-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    margin-right: 68px; /* Espacio para que el texto no tape al icono */
+    color: #f8e7bd;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+}
+
+.btn-flotante:hover .texto-btn {
+    opacity: 1; /* Aparece el texto suavemente al abrirse */
+}
+
+/* Colores temáticos para cada botón */
+.btn-inicio {
+  background: linear-gradient(135deg, #f0c040, #b8861a);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  cursor: pointer;
+}
+.btn-inicio:hover{
+    background: rgba(212, 175, 55, 0.30);
+    border-color: rgba(212, 175, 55, 1);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45), inset 0 0 8px rgba(212, 175, 55, 0.15);
+    transform: translateY(-2px);
+}
+
+.btn-ajustes {
+  background: linear-gradient(135deg, #f0c040, #b8861a);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+
+
+  cursor: pointer;
+}
+.btn-ajustes:hover{
+       background: rgba(212, 175, 55, 0.30);
+    border-color: rgba(212, 175, 55, 1);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45), inset 0 0 8px rgba(212, 175, 55, 0.15);
+    transform: translateY(-2px); 
+}
+.btn-logros {
+  background: linear-gradient(135deg, #f0c040, #b8861a);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  cursor: pointer;
+}
+.btn-logros:hover{
+    background: rgba(212, 175, 55, 0.30);
+    border-color: rgba(212, 175, 55, 1);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45), inset 0 0 8px rgba(212, 175, 55, 0.15);
+    transform: translateY(-2px);
+}
+
+
+/* BRILLO DORADO DEL BOTÓN INICIAR */
+.btn-iniciar {
+    animation:
+        aparecer-abajo 0.7s ease 0.5s backwards,
+        brillo-dorado 2s ease-in-out 1.2s infinite;
+}
+
+/*BRILLO DORADO DEGRADADO EN BTN INICIO DEL MENÚ */
+.btn-iniciar {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    z-index: 1;
+}
+
+.btn-iniciar::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    padding: 4px;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #fff6cc,
+        #d6a333,
+        #fff0a3,
+        #bd841c
+    );
+
+    clip-path: polygon(
+        10% 0, 90% 0, 100% 25%, 100% 75%,
+        90% 100%, 10% 100%, 0 75%, 0 25%
+    );
+
+    z-index: -1;
+    opacity: 0.9;
+    animation: borde-pulsante 2s ease-in-out infinite;
+}
+
+@keyframes borde-pulsante {
+    0%, 100% {
+        filter: drop-shadow(0 0 3px #e3b84c);
+        opacity: 0.75;
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 5px #ffe9a0)
+            drop-shadow(0 0 10px #d9a52e);
+        opacity: 1;
+    }
+
+ }
+ 
+/* ==========================================
+   MEXI AVENTURA - PANEL DE PISTAS PRO
+========================================== */
+
+.panel-pista {
+    position: fixed;
+    top: 250px;
+    left: 25px;
+    width: min(390px, calc(100vw - 45px));
+    max-height: calc(100vh - 270px);
+    overflow-y: auto;
+    z-index: 2000;
+
+    padding: 24px 22px;
+
+    color: #f7e8c5;
+    font-family: 'Cinzel', serif;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(151, 105, 57, 0.22), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.3), transparent 45%),
+        linear-gradient(145deg, #59391f, #382416 55%, #24180f);
+
+    border: 5px solid #b88637;
+    border-radius: 17px;
+
+    outline: 3px solid #50331e;
+    outline-offset: -11px;
+
+    box-shadow:
+        0 0 0 3px #d2a34c,
+        0 0 0 6px #57391f,
+        0 15px 35px rgba(0, 0, 0, 0.7),
+        inset 0 0 25px rgba(0, 0, 0, 0.55);
+
+    animation: entradaPanelMexica 0.5s ease;
+}
+
+/* ADORNO SUPERIOR */
+
+.panel-pista::before {
+    content: "✦  ◆  ✦";
+    display: block;
+    text-align: center;
+
+    color: #36c2b5;
+    font-size: 25px;
+    letter-spacing: 7px;
+
+    margin: 4px 0 17px;
+    text-shadow: 0 0 10px rgba(54, 194, 181, 0.6);
+}
+
+/* ADORNO INFERIOR */
+
+.panel-pista::after {
+    content: "◆  ✧  ◆";
+    display: block;
+    text-align: center;
+
+    color: #d5a84d;
+    font-size: 18px;
+    letter-spacing: 8px;
+    margin-top: 17px;
+}
+
+/* ENCABEZADO TURQUESA */
+
+.titulo-pista {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 8px;
+    margin-bottom: 20px;
+
+    color: #ffe6a3;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    background:
+        linear-gradient(145deg, #218b80, #07534e 70%, #073b37);
+
+    border: 3px solid #d3a345;
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 12px rgba(0, 0, 0, 0.5),
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        0 0 8px rgba(44, 186, 169, 0.3);
+}
+
+.titulo-pista span {
+    color: #f5c34f;
+    margin: 0 12px;
+}
+
+/* TÍTULO DE LA ADIVINANZA */
+
+.contenido-pista h2 {
+    color: #f2bd4e;
+    font-size: 21px;
+    margin: 18px 0 12px;
+    text-shadow: 0 2px 3px #1b1009;
+}
+
+/* TEXTO DE LA ADIVINANZA */
+
+.adivinanza {
+    color: #f8ebd0;
+    font-family: 'Crimson Text', serif;
+    font-size: 21px !important;
+    font-style: italic;
+    line-height: 1.5 !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.5);
+}
+
+/* SEPARADOR DECORATIVO */
+
+.separador-pista {
+    height: 3px;
+    margin: 20px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c79538,
+        #35bdb0,
+        #c79538,
+        transparent
+    );
+
+    position: relative;
+}
+
+.separador-pista::after {
+    content: "◆";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    color: #35bdb0;
+    font-size: 20px;
+    text-shadow: 0 0 8px #35bdb0;
+}
+
+/* DATO HISTÓRICO */
+
+.contenido-pista h3 {
+    color: #42c4b6;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.contenido-pista p:not(.adivinanza) {
+    color: #f1e3c7;
+    font-family: 'Crimson Text', serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* BOTÓN MINIMIZAR */
+
+.btn-minimizar {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+
+    color: #ffe9b5;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        145deg,
+        #23958a,
+        #08615b 60%,
+        #06443f
+    );
+
+    border: 3px solid #d6a746;
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 12px rgba(0,0,0,0.4),
+        0 5px 10px rgba(0,0,0,0.4);
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-minimizar:hover {
+    border-color: #ffe29a;
+    box-shadow:
+        0 0 15px rgba(55, 205, 187, 0.5),
+        inset 0 0 12px rgba(255,255,255,0.1);
+
+    transform: translateY(-2px);
+}
+
+/* BOTÓN PARA VOLVER A ABRIR */
+
+.btn-abrir-pista {
+    position: fixed;
+    top: 250px;
+    left: 25px;
+    width: 190px;
+    z-index: 2000;
+
+    padding: 14px;
+
+    color: #ffe9b5;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    background: linear-gradient(145deg, #218b80, #07534e);
+    border: 3px solid #d3a345;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.btn-abrir-pista:hover {
+    filter: brightness(1.2);
+}
+
+/* OCULTAR ELEMENTOS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ANIMACIÓN */
+
+@keyframes entradaPanelMexica {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+    .panel-pista {
+        top: 230px;
+        left: 12px;
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 245px);
+    }
+
+    .btn-abrir-pista {
+        top: 230px;
+        left: 12px;
+    }
+}
+
+
+/* =====================================
+   BOTÓN PISTA 2 - AZUL ZAFIRO
+===================================== */
+
+#abrirPista2 {
+    position: fixed;
+    top: 315px;
+    left: 25px;
+    width: 190px;
+    z-index: 2001;
+
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        145deg,
+        #10254e,
+        #23518b,
+        #081a3b
+    );
+
+    border: 3px solid #d6ad55;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 0 2px #142b50,
+        0 5px 15px rgba(0, 0, 0, 0.5);
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#abrirPista2:hover {
+    background: linear-gradient(
+        145deg,
+        #2866a9,
+        #17447d
+    );
+
+    box-shadow: 0 0 15px rgba(125, 194, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* POSICIÓN EN CELULARES */
+@media (max-width: 600px) {
+    #abrirPista2 {
+        top: 295px;
+        left: 12px;
+    }
+}
+
+/* POSICIÓN EXCLUSIVA DE PISTA 2 */
+#abrirPista2 {
+    position: fixed;
+    top: 315px;
+    left: 25px;
+    z-index: 2001;
+}
+
+/* AJUSTE PARA PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+    #abrirPista2 {
+        top: 295px;
+        left: 12px;
+    }
+}
+
+
+/* ========================================
+   TARJETA PISTA 2 - AZUL ZAFIRO
+======================================== */
+
+.tarjeta-pista2 {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.contenido-tarjeta2 {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 30px;
+
+    color: #f5e9cf;
+    text-align: center;
+
+    background:
+        linear-gradient(145deg, #17345f, #0b1c39 75%);
+
+    border: 4px solid #d6ad55;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 0 5px #10254e,
+        0 15px 40px rgba(0, 0, 0, 0.65);
+
+    font-family: 'Crimson Text', serif;
+}
+
+.encabezado-tarjeta2 {
+    color: #f5d17b;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.contenido-tarjeta2 h2 {
+    color: #8ed9ed;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.adivinanza2 {
+    font-size: 21px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.separador-tarjeta2 {
+    height: 2px;
+    margin: 25px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6ad55,
+        #54c8d1,
+        #d6ad55,
+        transparent
+    );
+}
+
+.dato-historico2 {
+    display: flex;
+    gap: 12px;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.icono-historia2 {
+    color: #f5d17b;
+    font-size: 25px;
+}
+
+.dato-historico2 h3 {
+    color: #69d8dc;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.dato-historico2 p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.btn-continuar2 {
+    width: 100%;
+    margin-top: 28px;
+    padding: 13px;
+
+    color: #fff2d0;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    background: linear-gradient(145deg, #2866a9, #10254e);
+    border: 2px solid #d6ad55;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.btn-continuar2:hover {
+    filter: brightness(1.3);
+}
+
+
+/* ==========================================
+   CENTRAR PISTA 1 SIN CAMBIAR SUS COLORES
+========================================== */
+
+.panel-pista {
+    position: fixed !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    width: min(480px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+
+    z-index: 5000;
+}
+
+/* ANIMACIÓN DE ENTRADA CENTRADA */
+@keyframes entradaPanelMexica {
+    from {
+        opacity: 0;
+        transform: translate(calc(-50% - 30px), -50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* AJUSTE PARA CELULARES */
+@media (max-width: 600px) {
+    .panel-pista {
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+
+        width: calc(100vw - 30px);
+        max-height: calc(100vh - 30px);
+    }
+}
+/* ========================================
+   ⭐ TARJETA PISTA 3 - MEXI AVENTURA
+   AJUSTADO EXACTAMENTE A LA IMAGEN
+======================================== */
+
+.tarjeta-pista3 {
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.60);
+}
+
+.contenido-tarjeta3 {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 30px;
+    color: #f8f0dc;
+    text-align: center;
+    font-family: 'Crimson Text', serif;
+    background: linear-gradient(180deg, #3b2654, #2a1c3f);
+    border: 3px solid #e8c268;
+    border-radius: 16px;
+    box-shadow:
+        0 0 0 3px #251836,
+        0 0 18px rgba(232, 194, 104, 0.20),
+        0 10px 35px rgba(0, 0, 0, 0.55);
+}
+
+/* DETALLES DECORATIVOS */
+.contenido-tarjeta3::before {
+    content: "✦  ◆  ✦";
+    display: block;
+    color: #60d0cb;
+    font-size: 18px;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+}
+
+.contenido-tarjeta3::after {
+    content: "◆  ✧  ◆";
+    display: block;
+    color: #f0ce70;
+    font-size: 15px;
+    letter-spacing: 7px;
+    margin-top: 18px;
+    text-shadow: 0 0 6px rgba(240, 206, 112, 0.35);
+}
+
+/* ENCABEZADO */
+.encabezado-tarjeta3 {
+    color: #f9d87c;
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: linear-gradient(90deg, #553d70, #402e5c, #553d70);
+    border: 2px solid #e8c268;
+    border-radius: 10px;
+    text-shadow: 0 0 6px rgba(249, 216, 124, 0.25);
+}
+
+/* TÍTULO */
+.contenido-tarjeta3 h2 {
+    color: #74e0e0;
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* ADIVINANZA */
+.adivinanza3 {
+    color: #f6eed9;
+    font-size: 20px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* SEPARADOR */
+.separador-tarjeta3 {
+    height: 2px;
+    margin: 25px 0;
+    background: linear-gradient(90deg, transparent, #e8c268, #60d0cb, #e8c268, transparent);
+    box-shadow: 0 0 4px rgba(232, 194, 104, 0.25);
+}
+
+/* DATO HISTÓRICO */
+.dato-historico3 {
+    display: flex;
+    gap: 12px;
+    text-align: left;
+    align-items: flex-start;
+    padding: 14px;
+    background: rgba(96, 208, 203, 0.08);
+    border: 1px solid rgba(96, 208, 203, 0.35);
+    border-radius: 10px;
+}
+
+.icono-historia3 {
+    color: #f9d87c;
+    font-size: 24px;
+    text-shadow: 0 0 5px rgba(249, 216, 124, 0.3);
+}
+
+.dato-historico3 h3 {
+    color: #74e0e0;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.dato-historico3 p {
+    color: #f6eed9;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* BOTÓN CONTINUAR */
+.btn-continuar3 {
+    width: 100%;
+    margin-top: 28px;
+    padding: 13px;
+    color: #fff6d6;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(180deg, #50386b, #3a2852);
+    border: 2px solid #e8c268;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-continuar3:hover {
+    filter: brightness(1.20);
+    box-shadow: 0 0 12px rgba(232, 194, 104, 0.30);
+}
+
+/* BOTÓN PARA ABRIR PISTA 3 */
+.btn-abrir-pista3 {
+    position: fixed;
+    top: 390px;
+    left: 25px;
+    z-index: 6001;
+    width: 190px;
+    height: 48px;
+    padding: 13px 10px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(180deg, #50386b, #3a2852);
+    border: 2px solid #e8c268;
+    border-radius: 10px;
+    color: #fff6d6;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-abrir-pista3:hover {
+    filter: brightness(1.18);
+    box-shadow: 0 0 10px rgba(232, 194, 104, 0.25);
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .contenido-tarjeta3 {
+        padding: 30px 22px;
+    }
+    .btn-abrir-pista3 {
+        left: 15px;
+        top: 390px;
+    }
+}
+
+/* ========================================
+   🍷 TARJETA PISTA 4 - ROJO VINO
+======================================== */
+
+.tarjeta-pista4 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(480px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    z-index: 5000;
+    padding: 5px;
+    border: 2px solid #c49a45;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        #641f32,
+        #451323,
+        #2c0c18
+    );
+    box-shadow:
+        0 0 0 4px #2c0c18,
+        0 0 25px rgba(196, 154, 69, 0.35);
+}
+
+.contenido-tarjeta4 {
+    padding: 25px;
+    border: 1px solid rgba(212, 175, 100, 0.55);
+    border-radius: 13px;
+    text-align: center;
+    color: #f4e5c8;
+}
+
+/* ENCABEZADO PISTA 4 */
+.encabezado-tarjeta4 {
+    color: #e5bd70;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* TÍTULO */
+.contenido-tarjeta4 h2 {
+    color: #f0d9ae;
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+/* ADIVINANZA */
+.adivinanza4 {
+    color: #f6e8d1;
+    font-family: 'Crimson Text', serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* SEPARADOR */
+.separador-tarjeta4 {
+    width: 65%;
+    height: 1px;
+    margin: 20px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d4af64,
+        transparent
+    );
+}
+
+/* DATO HISTÓRICO */
+.dato-historico4 h3 {
+    color: #e5bd70;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+}
+
+.dato-historico4 p {
+    color: #f3e4cd;
+    font-family: 'Crimson Text', serif;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.icono-historia4 {
+    color: #d4af64;
+    font-size: 23px;
+}
+
+/* BOTÓN CONTINUAR */
+.btn-continuar4 {
+    margin-top: 22px;
+    padding: 12px 28px;
+    border: 1px solid #d4af64;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #8b3045, #571729);
+    color: #fff0d4;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-continuar4:hover {
+    background: #a33d55;
+    box-shadow: 0 0 12px rgba(212, 175, 100, 0.4);
+}
+/* BOTÓN PARA VOLVER A ABRIR */
+.btn-abrir-pista4 {
+    position: fixed;
+    top: 450px;
+    left: 25px;
+    z-index: 6001;
+    width: 190px;
+    height: 48px;
+    padding: 13px 10px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #641f32;
+    border: 2px solid #c49a45;
+    border-radius: 10px;
+    color: #f4e5c8;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-abrir-pista4[hidden],
+.tarjeta-pista4[hidden] {
+    display: none !important;
+}
+
