@@ -443,6 +443,11 @@ while (posicionesArboles.length < 1000 && intentos < 50000) {
     const x = THREE.MathUtils.randFloat(-980, 980);
     const z = THREE.MathUtils.randFloat(-980, 980);
 
+    // Mantener libre el espacio de la casa
+if (Math.abs(x - 600) < 40 && Math.abs(z + 600) < 40) {
+    continue;
+}
+
     // Mantener despejado el camino central
     if (Math.abs(x) < 10) {
         continue;
@@ -604,7 +609,7 @@ function piezaCasa(geometria, material, x, y, z) {
 piezaCasa(
     new THREE.BoxGeometry(18, 0.5, 16),
     piedraCasa,
-    0, 0.1, 0
+    0,-0.23, 0
 );
 
 // ========================================
@@ -792,24 +797,6 @@ for (const x of [-6.2, 6.2]) {
     );
 }
 
-// ========================================
-// ESCALERAS DE LA ENTRADA
-// ========================================
-
-for (let i = 0; i < 4; i++) {
-
-    piezaCasa(
-        new THREE.BoxGeometry(
-            7 - i * 0.3,
-            0.35,
-            1.4
-        ),
-        piedraCasa,
-        0,
-        0.3 + i * 0.35,
-        10 + i * 1.15
-    );
-}
 
 // ========================================
 // DECORACIÓN DE LA ENTRADA
@@ -915,6 +902,55 @@ const luzInterior = new THREE.PointLight(
     2.5,
     20
 );
+
+
+// ========================================
+// ⭐ ESTRELLA DORADA DE LA ÚLTIMA PISTA
+// ========================================
+
+ estrellaCasa = new THREE.Group();
+
+const formaEstrellaCasa = new THREE.Shape();
+
+for (let i = 0; i < 10; i++) {
+    const radio = i % 2 === 0 ? 0.8 : 0.35;
+    const angulo = (i * Math.PI) / 5 - Math.PI / 2;
+
+    const x = Math.cos(angulo) * radio;
+    const y = Math.sin(angulo) * radio;
+
+    if (i === 0) {
+        formaEstrellaCasa.moveTo(x, y);
+    } else {
+        formaEstrellaCasa.lineTo(x, y);
+    }
+}
+
+formaEstrellaCasa.closePath();
+
+const figuraCasa = new THREE.Mesh(
+    new THREE.ShapeGeometry(formaEstrellaCasa),
+    new THREE.MeshBasicMaterial({
+        color: 0xffd700,
+        side: THREE.DoubleSide
+    })
+);
+
+estrellaCasa.add(figuraCasa);
+
+const luzEstrellaCasa = new THREE.PointLight(
+    0xffc928,
+    4,
+    10
+);
+
+estrellaCasa.add(luzEstrellaCasa);
+
+// Colocarla encima de la mesa
+estrellaCasa.position.set(0, 2.8, -3);
+
+casa.add(estrellaCasa);
+
 
 luzInterior.position.set(0, 4, -4);
 casa.add(luzInterior);
@@ -1049,9 +1085,10 @@ estrellaPista = estrella;
     return arbolSagrado;
 }
    let estrellaPista = null;
+let estrellaCasa = null;
 
-
- let pista2Descubierta = false;
+let pista2Descubierta = false;
+let pista5Descubierta = false;
 
 // ========================================
 // COLOCAR EL ARBOL SAGRADO
@@ -1075,10 +1112,6 @@ for (let i = 0; i < 10; i++) {
     const x = Math.cos(angulo) * radio;
     const y = Math.sin(angulo) * radio;
 
-    // Dejar libre el espacio donde construiremos la casa
-if (Math.abs(x - 600) < 40 && Math.abs(z + 600) < 40) {
-    continue;
-}
 
     if (i === 0) {
         formaEstrella3.moveTo(x, y);
@@ -1133,7 +1166,6 @@ const estrellaPista4 = estrellaPista3.clone();
 estrellaPista4.position.set(29, 4.5, 750);
 
 escena.add(estrellaPista4);
-
 
 
 
@@ -1324,57 +1356,70 @@ escena.add(estrellaPista4);
         teclas[evento.key.toLowerCase()] = false;
     });
 
-    // ========================================
-// 🚪 COLISIONES DE LA CASA
+    
+// ========================================
+// 🚪 COLISIONES DE LA CASA Y SUS OBJETOS
 // ========================================
 
 function chocaConCasa(x, z) {
 
     const cx = 600;
     const cz = -600;
+    const radioJugador = 0.65;
 
-    const frente = cz + 8;
-    const fondo = cz - 8;
+    // Convertir posición del jugador a coordenadas locales
+    const px = x - cx;
+    const pz = z - cz;
 
-    // Pared frontal: deja libre la puerta central
-    if (
-        Math.abs(z - frente) < 1.5 &&
-        x > cx - 9 &&
-        x < cx + 9
-    ) {
-        if (x < cx - 2.8 || x > cx + 2.8) {
-            return true;
-        }
+    // Detectar choque con rectángulos
+    function chocaRectangulo(minX, maxX, minZ, maxZ) {
+
+        const puntoX = Math.max(minX, Math.min(px, maxX));
+        const puntoZ = Math.max(minZ, Math.min(pz, maxZ));
+
+        return Math.hypot(px - puntoX, pz - puntoZ) < radioJugador;
     }
 
-    // Pared trasera
-    if (
-        Math.abs(z - fondo) < 1.5 &&
-        x > cx - 9 &&
-        x < cx + 9
-    ) {
+    // PARED TRASERA
+    if (chocaRectangulo(-9, 9, -8.3, -7.7)) return true;
+
+    // PARED IZQUIERDA
+    if (chocaRectangulo(-9.3, -8.7, -8, 8)) return true;
+
+    // PARED DERECHA
+    if (chocaRectangulo(8.7, 9.3, -8, 8)) return true;
+
+    // PARED FRONTAL IZQUIERDA
+    if (chocaRectangulo(-9, -2.7, 7.7, 8.3)) return true;
+
+    // PARED FRONTAL DERECHA
+    if (chocaRectangulo(2.7, 9, 7.7, 8.3)) return true;
+
+    // ========================================
+    // 🪵 MESA INTERIOR
+    // ========================================
+
+    if (chocaRectangulo(-1.75, 1.75, -4, -2)) {
         return true;
     }
 
-    // Paredes laterales
-    if (
-        Math.abs(x - (cx - 9)) < 1.5 &&
-        z > fondo &&
-        z < frente
-    ) {
+    // ========================================
+    // 🏺 VASIJAS INTERIORES
+    // ========================================
+
+    // Vasija izquierda
+    if (chocaRectangulo(-6.8, -5.2, -4.8, -3.2)) {
         return true;
     }
 
-    if (
-        Math.abs(x - (cx + 9)) < 1.5 &&
-        z > fondo &&
-        z < frente
-    ) {
+    // Vasija derecha
+    if (chocaRectangulo(5.2, 6.8, -4.8, -3.2)) {
         return true;
     }
 
     return false;
 }
+
 
     // 8. MOVIMIENTO Y CÁMARA EN TERCERA PERSONA
     function animar() {
@@ -1398,6 +1443,19 @@ if (estrellaPista) {
 
     estrellaPista.scale.setScalar(brillo);
 }
+
+
+// ⭐ ANIMACIÓN DE LA ESTRELLA DE LA CASA
+estrellaCasa.position.y =
+    2.8 + Math.sin(Date.now() * 0.003) * 0.25;
+
+estrellaCasa.rotation.z += 0.02;
+
+const brilloCasa =
+    1 + Math.sin(Date.now() * 0.005) * 0.15;
+
+estrellaCasa.scale.setScalar(brilloCasa);
+
 
         const velocidad = 2.;
 
@@ -1477,6 +1535,35 @@ estrellaPista4.scale.setScalar(brillo4);
             );
         }
 
+
+        // ========================================
+// ⭐ DESCUBRIR LA ÚLTIMA PISTA DE LA CASA
+// ========================================
+
+if (estrellaCasa && !pista5Descubierta) {
+
+    const posicionEstrellaCasa = new THREE.Vector3();
+
+    estrellaCasa.getWorldPosition(posicionEstrellaCasa);
+
+    const distanciaCasa = Math.hypot(
+        jugador.position.x - posicionEstrellaCasa.x,
+        jugador.position.z - posicionEstrellaCasa.z
+    );
+
+    // Detectar cuando el personaje se acerca a la estrella
+    if (distanciaCasa < 4.5) {
+
+        pista5Descubierta = true;
+
+        const tarjeta = document.getElementById("tarjetaPista5");
+        const boton = document.getElementById("abrirPista5");
+
+        if (tarjeta) tarjeta.hidden = false;
+        if (boton) boton.hidden = false;
+    }
+}
+
 // ========================================
 // 🌊 PERSONAJE SUMERGIDO EN EL LAGO
 // ========================================
@@ -1534,6 +1621,7 @@ jugador.position.y +=
         
         renderizador.render(escena, camara);
     }
+
 
     animar();
 
