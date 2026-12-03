@@ -624,6 +624,16 @@ if (botonIniciarOlmeca) {
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
 
+     // ACCESO AL NIVEL 2 - MEXiAVENTURA
+      if (Number(nivel) === 2) {
+
+      cerrarNivel();
+
+        window.location.href =
+         "Niveldos/exploradores_teotihuacan_actualizado/index.html";
+
+          return;
+            }
         // ACCESO DIRECTO AL NIVEL 5
         if (nivel === 5) {
 
