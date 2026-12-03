@@ -1,50 +1,251 @@
-#mensaje {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 12px 25px;
-    border-radius: 10px;
-    font-size: 16px;
-    z-index: 10;
-    display: none;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#dialogo {
-    position: fixed;
-    bottom: 30px;
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #18241c;
+    font-family: Arial, sans-serif;
+}
+
+#juego {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#juego canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* PANEL DE INSTRUCCIONES */
+
+#instrucciones {
+    animation: aparecerDesaparecer 6s ease forwards;
+    position: absolute;
+    top: 22px;
     left: 50%;
     transform: translateX(-50%);
-    width: 500px;
+
+    width: max-content;
     max-width: 90%;
-    background: rgba(35, 48, 29, 0.95);
-    color: white;
-    padding: 25px;
-    border-radius: 18px;
-    border: 2px solid #d4ad60;
-    z-index: 20;
-    display: none;
-    text-align: center;
-}
 
-#dialogo p {
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
+    padding: 12px 22px;
+    background-image:
+    linear-gradient(
+        rgba(5, 15, 11, 0.65),
+        rgba(5, 15, 11, 0.75)
+    ),
+    url("./img/fondo-olmeca.png");
 
-#cerrarDialogo {
-    padding: 10px 25px;
-    border: none;
-    border-radius: 8px;
-    background: #d4ad60;
-    color: #26331e;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff9e6;
+    
+
+    border: 2px solid #ffcc38;
+    border-radius: 12px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
     font-weight: bold;
-    cursor: pointer;
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+
+    box-shadow:
+        0 0 5px #ffcc38,
+        0 0 12px rgba(255, 190, 30, 0.8),
+        0 0 22px rgba(255, 170, 20, 0.35);
+
+    z-index: 2;
 }
 
-#cerrarDialogo:hover {
-    background: #f0d18a;
+#instrucciones::before {
+    content: "✦  ◈  ✦";
+
+    display: block;
+    margin-bottom: 4px;
+
+    color: #ffd34d;
+    font-size: 15px;
+
+    text-shadow:
+        0 0 5px #ffcc38,
+        0 0 12px #ffae00;
+}
+
+/* =================================
+   ENTRADA CINEMATOGRÁFICA
+================================= */
+
+@keyframes aparecerDesaparecer {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+
+    12% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+        visibility: hidden;
+    }
+
+}
+
+/* ==========================================
+   MEXIAVENTURA - PANTALLA DE MISIÓN OLMECA
+========================================== */
+
+#pantallaMision {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+
+    background:
+        radial-gradient(ellipse at center,
+            rgba(28, 54, 39, 0.45),
+            rgba(5, 15, 12, 0.88));
+}
+/* MARCO GENERAL DE LA MISIÓN */
+
+.panelMision {
+    position: relative;
+
+    width: min(850px, 94vw);
+    aspect-ratio: 1376 / 768;
+
+    padding: 100px 130px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background-image: url("img/marco.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* TÍTULO */
+
+.panelMision h1 {
+    color: #e5c77c;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    letter-spacing: 3px;
+    text-shadow:
+        0 3px 4px #101b15,
+        0 0 12px rgba(218, 181, 91, 0.35);
+    margin-bottom: 22px;
+}
+
+/* TEXTO */
+
+.panelMision p {
+    color: #e2dfc5;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+/* BOTÓN DE MADERA ILUSTRADA */
+
+#comenzarMision {
+    width: 340px;
+    height: 110px;
+
+    margin: 18px 0;
+
+    background-image: url("img/sintexto.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: transparent;
+    border: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 2px 3px #633519;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#comenzarMision:hover {
+    transform: scale(1.05);
+    filter: brightness(1.12);
+}
+
+#comenzarMision:active {
+    transform: scale(0.97);
+}
+.panelMision small {
+    display: block;
+    color: #c9c4a7;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+@media (max-width: 600px) {
+
+    .panelMision {
+        padding: 75px 65px;
+    }
+
+    .panelMision h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .panelMision p {
+        font-size: 12px;
+    }
+
+    #comenzarMision {
+        width: 230px;
+        height: 75px;
+        font-size: 13px;
+    }
+
+    .panelMision small {
+        font-size: 10px;
+    }
 }
