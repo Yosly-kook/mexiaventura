@@ -337,16 +337,6 @@ if (modalNivel) {
     });
 }
 
-// CERRAR AL HACER CLIC FUERA
-const modalNive4 = document.getElementById("modal");
-if (modalNivel) {
-    modalNivel.addEventListener("click", function(event) {
-        if (event.target === this) {
-            cerrarNivel();
-        }
-    });
-}
-
  // ==========================================
  // 5. CONTROL DE SALIDA Y VIDEO FINAL
  // ==========================================
@@ -589,7 +579,6 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 // CONTROL DE LA VENTANA DE AJUSTES
 // ==========================================
-
 const btnAjustesMenu = document.querySelector(".btn-ajustes");
 
 if (btnAjustesMenu) {
@@ -604,9 +593,12 @@ if (btnAjustesMenu) {
             selectPistas.value = indicePistaActual;
         }
 
+<<<<<<< HEAD
 
         // Abrir la ventana de ajustes
 
+=======
+>>>>>>> bd56d0f96c546db33044d40bec7b1b1cff303dec
         if (modal) {
             modal.classList.add("activo");
         }
@@ -624,10 +616,13 @@ if (btnAjustesMenu) {
     }
 });
 
+<<<<<<< HEAD
  // ==========================================
  // 7. CINEMÁTICA Y ACCESO AL NIVEL 1
  // ==========================================
 
+=======
+>>>>>>> bd56d0f96c546db33044d40bec7b1b1cff303dec
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
@@ -670,7 +665,11 @@ if (botonIniciarOlmeca) {
         videoCinematicoNivel1.onended = function () {
             escenaVideoNivel1.style.display = "none";
 
+<<<<<<< HEAD
             window.location.href = "Niveles/prueba3D.html";
+=======
+            window.location.href = "Niveles/NivelUno.html";
+>>>>>>> bd56d0f96c546db33044d40bec7b1b1cff303dec
         };
 
         // Si el video no carga
@@ -757,4 +756,8 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", regresarDelBonus);
 } else {
     regresarDelBonus();
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> bd56d0f96c546db33044d40bec7b1b1cff303dec
