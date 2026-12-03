@@ -240,9 +240,9 @@ const niveles = {
     5: {
         titulo: "La Triple Alianza",
         fecha: "1428 d.n.e.",
-        texto: "Tenochtitlan, Texcoco y Tlacopan formaron una alianza política y militar. Juntos expandieron su influencia y establecieron tributos sobre numerosos pueblos.",
+        texto: "Tenochtitlán, Texcoco y Tlacopan formaron una alianza política y militar que cambió el rumbo de Mesoamérica. Juntos derrotaron a Azcapotzalco y comenzaron a expandir su influencia sobre numerosos pueblos.",
         factTitle: "✦ DATO LEGENDARIO ✦",
-        dato: "La alinaza cambió el equilibrio de poder en Mesoamérica, aunque Tenochtitlan llegó a ejercer una posición dominante.",
+        dato: "Aunque las tres ciudades formaban una alianza, Tenochtitlán llegó a ejercer una posición dominante.",
         imagen: "img/Talianza.png"
         
     },
@@ -620,15 +620,27 @@ const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 if (botonIniciarOlmeca) {
 
     botonIniciarOlmeca.addEventListener("click", async function () {
-
+       
         // Comprobar qué nivel seleccionó el jugador
-        if (window.nivelSeleccionado !== 1) {
-            alert("¡Este nivel estará disponible muy pronto!");
+        const nivel = window.nivelSeleccionado;
+
+        // ACCESO DIRECTO AL NIVEL 5
+        if (nivel === 5) {
+
+            // Cerrar la tarjeta del nivel
+            cerrarNivel();
+
+            // Abrir el archivo del Nivel 5
+            window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+
             return;
         }
 
-        // Cerrar la tarjeta del nivel
-        cerrarNivel();
+        // Mantener el acceso actual al Nivel 1
+        if (nivel !== 1) {
+            alert("¡Este nivel estará disponible muy pronto!");
+            return;
+        }
 
         // Comprobar que existen los elementos de la cinemática
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
@@ -709,4 +721,43 @@ if (typeof ajustarEscalaMapa === "function") {
 
     }
 
+}
+// ==========================================
+// REGRESAR DEL BONUS DIRECTAMENTE AL MAPA
+// ==========================================
+
+function regresarDelBonus() {
+
+    const regresarAlMapa = sessionStorage.getItem("regresarAlMapa");
+
+    if (regresarAlMapa !== "true") return;
+
+    // Consumir la indicación para que no se repita al actualizar
+    sessionStorage.removeItem("regresarAlMapa");
+
+    const pantallaInicio = document.getElementById("pantallaInicio");
+    const bienvenida = document.getElementById("escenaBienvenida");
+    const mapa = document.getElementById("pantallaMapa");
+
+    // Ocultar las pantallas anteriores
+    if (pantallaInicio) pantallaInicio.style.display = "none";
+    if (bienvenida) bienvenida.style.display = "none";
+
+    // Mostrar directamente el mapa
+    if (mapa) {
+        mapa.style.display = "block";
+        mapa.style.opacity = "1";
+    }
+
+    // Recuperar la animación de las hojas
+    if (typeof initHojasCanvas === "function") {
+        initHojasCanvas();
+        animarHojasCanvas();
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", regresarDelBonus);
+} else {
+    regresarDelBonus();
 }
