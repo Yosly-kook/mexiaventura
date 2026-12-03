@@ -1,4 +1,3 @@
-
 /* ==========================================
    MEXIAVENTURA - NIVEL 5
    EL ASEDIO DE AZCAPOTZALCO
@@ -346,16 +345,44 @@ body {
     filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
 }
 
-/* Movimiento de avance */
+/* ==========================================
+   AVANCE DE LOS ALIADOS
+========================================== */
 
-.personaje-guerrero.avanzar {
-    transform: translateX(110px);
+/* Arquero: primer personaje */
+#arquero.avanzar {
+    transform: translateX(260px);
 }
 
-.personaje-enemigo.avanzar {
-    transform: translateX(-110px);
+/* Guerrero Águila: segundo personaje */
+#guerreroAguila.avanzar {
+    transform: translateX(600px);
 }
 
+/* Ingeniero: tercer personaje */
+#ingeniero.avanzar {
+    transform: translateX(650px);
+}
+
+
+/* ==========================================
+   AVANCE DE LOS ENEMIGOS
+========================================== */
+
+/* Enemigo 1: primer personaje */
+#enemigoUno.avanzar {
+    transform: translateX(-260px);
+}
+
+/* Enemigo 2: segundo personaje */
+#enemigoDos.avanzar {
+    transform: translateX(-600px);
+}
+
+/* Enemigo 3: tercer personaje */
+#enemigoTres.avanzar {
+    transform: translateX(-650px);
+}
 /* Mensaje central */
 
 .mensaje-escenario {
