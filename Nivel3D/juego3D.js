@@ -159,6 +159,87 @@ const aviso = document.createElement('div');
 aviso.id = 'avisoRecolectar';
 aviso.textContent = 'Presiona E para recolectar';
 document.body.appendChild(aviso);
+// ======================================
+// CRONÓMETRO DE LA MISIÓN
+// ======================================
+
+const cronometro = document.createElement('div');
+
+cronometro.id = 'cronometro';
+cronometro.textContent = '03:00';
+
+document.body.appendChild(cronometro);
+
+const estiloCronometro = document.createElement('style');
+
+estiloCronometro.textContent = `
+
+#cronometro {
+    width: 380px;
+    height: 145px;
+
+    margin: 20px 0;
+
+    background-image: url("../img/interfaz/cronometro.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    background-color: transparent;
+    border: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    text-shadow:
+        0 2px 3px #633519;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#cronometro:hover {
+    transform: scale(1.05);
+    filter: brightness(1.12);
+}
+
+#cronometro:active {
+    transform: scale(0.97);
+}
+`;
+
+document.head.appendChild(estiloCronometro);
+
+// Estado de la misión
+
+let misionIniciada = false;
+let tiempoRestante = 180;
+let misionTerminada = false;
+// ======================================
+// INICIAR MISIÓN
+// ======================================
+
+const botonComenzar = document.getElementById('comenzarMision');
+const pantallaMision = document.getElementById('pantallaMision');
+
+botonComenzar.addEventListener('click', () => {
+
+    if (misionIniciada) return;
+
+    pantallaMision.style.display = 'none';
+
+    cronometro.style.display = 'block';
+
+    misionIniciada = true;
+
+    tiempoRestante = 180;
+
+    reloj.start();
+
+});
 
 // ======================================
 // 8. CREAR LAS DIEZ PIEZAS
@@ -260,7 +341,7 @@ function actualizarRecoleccion() {
 }
 
 function recolectarPieza() {
-
+    if (!misionIniciada || misionTerminada) return;
     if (!piezaCercana) return;
 
     piezaCercana.userData.recolectada = true;
@@ -321,7 +402,7 @@ window.addEventListener('keyup', (evento) => {
 });
 
 function actualizarMovimiento(delta) {
-
+    if (!misionIniciada || misionTerminada) return;
     const direccion = new THREE.Vector3();
 
 // Movimiento con WASD y flechas
@@ -410,7 +491,32 @@ function actualizarCamara() {
         camara.lookAt(objetivoCamara);
     }
 }
+// ======================================
+// ACTUALIZAR CRONÓMETRO
+// ======================================
 
+function actualizarCronometro(delta) {
+
+    if (!misionIniciada || misionTerminada) return;
+
+    tiempoRestante -= delta;
+
+    if (tiempoRestante <= 0) {
+
+        tiempoRestante = 0;
+        misionTerminada = true;
+
+        aviso.textContent = '¡Se terminó el tiempo!';
+        aviso.style.display = 'block';
+
+    }
+
+    const minutos = Math.floor(tiempoRestante / 60);
+    const segundos = Math.floor(tiempoRestante % 60);
+
+    cronometro.textContent =
+        `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+}
 // ======================================
 // 12. ANIMACIÓN
 // ======================================
@@ -421,8 +527,9 @@ function animar() {
 
     const delta = Math.min(reloj.getDelta(), 0.05);
 
-    actualizarMovimiento(delta);
-    actualizarCamara();
+actualizarMovimiento(delta);
+actualizarCamara();
+actualizarCronometro(delta);
 
     piezas.forEach((pieza) => {
 

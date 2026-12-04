@@ -149,7 +149,7 @@ body {
 
     text-align: center;
 
-    background-image: url("img/marco.png");
+    background-image: url("../img/interfaz/marco.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -157,6 +157,7 @@ body {
     border: none;
     outline: none;
     box-shadow: none;
+    
 }
 
 /* TÍTULO */
@@ -179,16 +180,17 @@ body {
     font-family: Georgia, serif;
     font-size: 16px;
     line-height: 1.8;
+    
 }
 /* BOTÓN DE MADERA ILUSTRADA */
 
 #comenzarMision {
-    width: 340px;
-    height: 110px;
+    width: 380px;
+    height: 145px;
 
-    margin: 18px 0;
+    margin: 20px 0;
 
-    background-image: url("img/sintexto.png");
+    background-image: url("../img/interfaz/sintexto.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -200,7 +202,7 @@ body {
     font-family: Georgia, serif;
     font-size: 17px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 
     text-shadow:
         0 2px 3px #633519;
@@ -223,6 +225,7 @@ body {
     color: #c9c4a7;
     font-family: Georgia, serif;
     font-size: 13px;
+    
 }
 @media (max-width: 600px) {
 
@@ -249,3 +252,5 @@ body {
         font-size: 10px;
     }
 }
+
+
