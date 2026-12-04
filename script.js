@@ -95,7 +95,7 @@ vozPersonaje.onended = function () {
              { opacity: 1, duration: 1.2 }
          );
 
-         gsap.fromTo("#personajeIntro",
+         gsap.fromTo("#personaje-bienvenida",
              { opacity: 0, x: -100, scale: 0.85 },
              { opacity: 1, x: 0, scale: 1, duration: 1.3, delay: 0.3 }
          );
@@ -578,6 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 // CONTROL DE LA VENTANA DE AJUSTES
 // ==========================================
+
 const btnAjustesMenu = document.querySelector(".btn-ajustes");
 
 if (btnAjustesMenu) {
@@ -591,6 +592,9 @@ if (btnAjustesMenu) {
         if (selectPistas) {
             selectPistas.value = indicePistaActual;
         }
+
+
+        // Abrir la ventana de ajustes
 
         if (modal) {
             modal.classList.add("activo");
@@ -608,6 +612,14 @@ if (btnAjustesMenu) {
         });
     }
 });
+ // ==========================================
+// 7. CINEMÁTICA Y ACCESO AL NIVEL 1
+// ==========================================
+
+
+function ajustarEscalaMapa() {
+    const contenedor = document.getElementById("mapaProporcional");
+    if (!contenedor) return; }
 
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
@@ -621,10 +633,12 @@ if (botonIniciarOlmeca) {
 
     botonIniciarOlmeca.addEventListener("click", async function () {
 
-        // Obtener el nivel seleccionado
         const nivel = Number(window.nivelSeleccionado);
 
+        // ==================================
         // ACCESO AL NIVEL 2
+        // ==================================
+
         if (nivel === 2) {
 
             cerrarNivel();
@@ -635,7 +649,10 @@ if (botonIniciarOlmeca) {
             return;
         }
 
+        // ==================================
         // ACCESO AL NIVEL 5
+        // ==================================
+
         if (nivel === 5) {
 
             cerrarNivel();
@@ -646,7 +663,10 @@ if (botonIniciarOlmeca) {
             return;
         }
 
-        // LOS DEMÁS NIVELES AÚN NO ESTÁN DISPONIBLES
+        // ==================================
+        // LOS DEMÁS NIVELES NO DISPONIBLES
+        // ==================================
+
         if (nivel !== 1) {
 
             alert("¡Este nivel estará disponible muy pronto!");
@@ -654,7 +674,10 @@ if (botonIniciarOlmeca) {
             return;
         }
 
-        // COMPROBAR LOS ELEMENTOS DEL VIDEO
+        // ==================================
+        // COMPROBAR EL VIDEO DEL NIVEL 1
+        // ==================================
+
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
 
             console.error("No se encontró el contenedor o el video.");
@@ -664,18 +687,22 @@ if (botonIniciarOlmeca) {
             return;
         }
 
-        // CERRAR LA TARJETA
+        // ==================================
+        // CERRAR TARJETA Y MOSTRAR VIDEO
+        // ==================================
+
         cerrarNivel();
 
-        // MOSTRAR EL VIDEO
         escenaVideoNivel1.style.display = "flex";
 
-        // PREPARAR EL VIDEO
         videoCinematicoNivel1.pause();
         videoCinematicoNivel1.currentTime = 0;
         videoCinematicoNivel1.loop = false;
 
-        // CUANDO TERMINE, ABRIR EL NIVEL 1 EN 3D
+        // ==================================
+        // AL TERMINAR EL VIDEO, ABRIR NIVEL 1
+        // ==================================
+
         videoCinematicoNivel1.onended = function () {
 
             escenaVideoNivel1.style.display = "none";
@@ -683,7 +710,10 @@ if (botonIniciarOlmeca) {
             window.location.href = "Nivel3D/uno3d.html";
         };
 
+        // ==================================
         // SI EL VIDEO PRESENTA UN ERROR
+        // ==================================
+
         videoCinematicoNivel1.onerror = function () {
 
             console.error("No se pudo cargar la cinemática.");
@@ -693,7 +723,10 @@ if (botonIniciarOlmeca) {
             alert("No se pudo cargar el video. Revisa su ubicación y formato.");
         };
 
-        // REPRODUCIR EL VIDEO
+        // ==================================
+        // REPRODUCIR VIDEO
+        // ==================================
+
         try {
 
             await videoCinematicoNivel1.play();
