@@ -83,6 +83,179 @@ const botonSiguiente = document.getElementById("botonSiguiente");
 
 let preguntaRespondida = false;
 
+// ==========================================
+// BANCO DE PREGUNTAS - NIVEL 5
+// ==========================================
+
+const preguntas = [
+
+    // ETAPA 1: EL NACIMIENTO DE LA ALIANZA
+
+    {
+        etapa: 1,
+        dificultad: "Fácil",
+        pregunta: "Tres ciudades quieren unirse para ser más fuertes. ¿Qué deberían hacer?",
+        opciones: {
+            A: "Competir entre ellas.",
+            B: "Trabajar juntas y apoyarse.",
+            C: "Separarse.",
+            D: "Atacarse entre sí."
+        },
+        correcta: "B"
+    },
+
+    {
+        etapa: 1,
+        dificultad: "Fácil",
+        pregunta: "¿Cuál de estas ciudades NO pertenecía a la Triple Alianza?",
+        opciones: {
+            A: "Tenochtitlan.",
+            B: "Texcoco.",
+            C: "Tlacopan.",
+            D: "Cholula."
+        },
+        correcta: "D"
+    },
+
+    {
+        etapa: 1,
+        dificultad: "Fácil",
+        pregunta: "Si Tenochtitlan, Texcoco y Tlacopan unieron sus fuerzas, ¿qué ventaja obtuvieron?",
+        opciones: {
+            A: "Tener más apoyo para defenderse y luchar.",
+            B: "Perder sus territorios.",
+            C: "Quedarse sin gobernantes.",
+            D: "Dejar de comerciar."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 1,
+        dificultad: "Fácil",
+        pregunta: "¿Qué significa formar una alianza?",
+        opciones: {
+            A: "Conquistar a todos los pueblos.",
+            B: "Separarse de otras ciudades.",
+            C: "Unirse para alcanzar objetivos en común.",
+            D: "Evitar cualquier colaboración."
+        },
+        correcta: "C"
+    },
+
+    // ETAPA 2: LA ESTRATEGIA CONTRA LOS TEPANECAS
+
+    {
+        etapa: 2,
+        dificultad: "Intermedia",
+        pregunta: "Los tepanecas tenían un gran poder sobre otras ciudades. ¿Qué podían hacer sus adversarios para enfrentarlos?",
+        opciones: {
+            A: "Atacar sin ningún plan.",
+            B: "Unir sus ejércitos y organizarse.",
+            C: "Abandonar sus ciudades.",
+            D: "Pelear entre ellos."
+        },
+        correcta: "B"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Intermedia",
+        pregunta: "Si una ciudad tiene pocos guerreros y otra tiene muchos, ¿qué ventaja tienen al unir sus ejércitos?",
+        opciones: {
+            A: "Se debilitan automáticamente.",
+            B: "Pierden sus armas.",
+            C: "Tienen menos posibilidades de defenderse.",
+            D: "Pueden reunir más guerreros para luchar."
+        },
+        correcta: "D"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Intermedia",
+        pregunta: "¿Por qué era importante planear antes de atacar Azcapotzalco?",
+        opciones: {
+            A: "Para evitar actuar sin organización y aprovechar mejor sus fuerzas.",
+            B: "Para permitir que el enemigo eligiera la estrategia.",
+            C: "Para dividir a los aliados.",
+            D: "Para abandonar la batalla."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Intermedia",
+        pregunta: "Imagina que dos aliados atacan por separado y el enemigo puede derrotarlos uno por uno. ¿Qué sería mejor hacer?",
+        opciones: {
+            A: "Dejar de colaborar.",
+            B: "Dividir todavía más sus fuerzas.",
+            C: "Coordinar sus movimientos y luchar unidos.",
+            D: "Entregar sus territorios."
+        },
+        correcta: "C"
+    },
+
+    // ETAPA 3: LA CAÍDA DE AZCAPOTZALCO
+
+    {
+        etapa: 3,
+        dificultad: "Avanzada",
+        pregunta: "La Triple Alianza logró derrotar a Azcapotzalco. ¿Qué ocurrió después?",
+        opciones: {
+            A: "Los tepanecas dominaron a sus vencedores.",
+            B: "La Triple Alianza fortaleció su poder.",
+            C: "Tenochtitlan desapareció.",
+            D: "Las tres ciudades se separaron inmediatamente."
+        },
+        correcta: "B"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Avanzada",
+        pregunta: "Si tres ciudades vencen a un enemigo poderoso gracias a su unión, ¿qué enseñanza deja este acontecimiento?",
+        opciones: {
+            A: "Que trabajar juntos siempre es una desventaja.",
+            B: "Que la organización no es importante.",
+            C: "Que la cooperación puede ayudar a superar grandes desafíos.",
+            D: "Que es mejor actuar sin pensar."
+        },
+        correcta: "C"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Avanzada",
+        pregunta: "¿Cuál de estas opciones representa una consecuencia de la derrota de Azcapotzalco?",
+        opciones: {
+            A: "El crecimiento de la influencia de la Triple Alianza.",
+            B: "La desaparición de todas las ciudades.",
+            C: "La fundación de Tenochtitlan.",
+            D: "El inicio de la cultura olmeca."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Avanzada",
+        pregunta: "Si la Triple Alianza no hubiera unido sus fuerzas, ¿qué habría sido más difícil?",
+        opciones: {
+            A: "Construir viviendas.",
+            B: "Cultivar alimentos.",
+            C: "Hablar diferentes lenguas.",
+            D: "Enfrentar el poder militar de Azcapotzalco."
+        },
+        correcta: "D"
+    }
+
+];
+
+// Pregunta que se está mostrando
+let preguntaActual = 0;
+
 
 // ==========================================
 // COMPROBAR RESPUESTA
