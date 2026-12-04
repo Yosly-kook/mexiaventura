@@ -632,7 +632,7 @@ if (botonIniciarOlmeca)
        
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
-
+    
         // ACCESO DIRECTO AL NIVEL 5
         if (nivel === 4) {
            cerrarNivel();
