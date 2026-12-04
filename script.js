@@ -337,16 +337,6 @@ if (modalNivel) {
     });
 }
 
-// CERRAR AL HACER CLIC FUERA
-const modalNive4 = document.getElementById("modal");
-if (modalNivel) {
-    modalNivel.addEventListener("click", function(event) {
-        if (event.target === this) {
-            cerrarNivel();
-        }
-    });
-}
-
  // ==========================================
  // 5. CONTROL DE SALIDA Y VIDEO FINAL
  // ==========================================
@@ -604,10 +594,9 @@ if (btnAjustesMenu) {
             selectPistas.value = indicePistaActual;
         }
 
-<<<<<<< HEAD
+
         // Abrir la ventana de ajustes
-=======
->>>>>>> 285526ff8a98b2df8123213cfad52695365773e1
+
         if (modal) {
             modal.classList.add("activo");
         }
@@ -624,20 +613,20 @@ if (btnAjustesMenu) {
         });
     }
 });
-// ==========================================
+ // ==========================================
 // 7. CINEMÁTICA Y ACCESO AL NIVEL 1
 // ==========================================
 
-<<<<<<< HEAD
+
 function ajustarEscalaMapa() {
     const contenedor = document.getElementById("mapaProporcional");
-    if (!contenedor) return;
-=======
+    if (!contenedor) return; }
+
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
-if (botonIniciarOlmeca) {
+if (botonIniciarOlmeca) 
 
     botonIniciarOlmeca.addEventListener("click", async function () {
        
@@ -655,7 +644,6 @@ if (botonIniciarOlmeca) {
 
             return;
         }
->>>>>>> 285526ff8a98b2df8123213cfad52695365773e1
 
         // Mantener el acceso actual al Nivel 1
         if (nivel !== 1) {
@@ -680,40 +668,12 @@ if (botonIniciarOlmeca) {
         // Cuando termine la cinemática, entrar al Nivel 1
         videoCinematicoNivel1.onended = function () {
 
-            escenaVideoNivel1.style.display = "none";
+    escenaVideoNivel1.style.display = "none";
 
-<<<<<<< HEAD
-// Asegurarse de llamarla también justo cuando se abre el mapa en tu transición:
-// (Puedes incluir 'ajustarEscalaMapa();' dentro de la función que muestra el mapa).
+    window.location.href = "Niveles/NivelUno.html";
 
-/*function abrirNivel(numero) {
-    nivelSeleccionado = numero; // 👈 Asegúrate de guardar aquí el número que se abrió
-    const nivel = niveles[numero];
-    if (!nivel) return;
-    
-    document.getElementById("tituloNivel").textContent = nivel.titulo;
-    document.getElementById("fechaNivel").textContent = nivel.fecha;
-    document.getElementById("textoNivel").textContent = nivel.texto;
-    document.getElementById("datoNivel").textContent = nivel.dato;
-    document.getElementById("tituloFact").textContent = nivel.factTitle || "✦ DATO HISTÓRICO ✦";
-    
-    const imgNivel = document.getElementById("imagenNivel");
-    if (imgNivel) {
-        imgNivel.src = nivel.imagen || "";
-    }
-    document.getElementById("modal").classList.add("activo");
-}
-// Configurar el botón "INICIAR ▶" de la tarjeta
-const botonIniciar = document.getElementById('iniciar-neon');
+    };
 
-if (botonIniciar) {
-    botonIniciar.addEventListener('click', () => {
-        // Si es el nivel 1, lo mandamos a su archivo de juego
-        if (nivelSeleccionado === 1) {
-=======
->>>>>>> 285526ff8a98b2df8123213cfad52695365773e1
-            window.location.href = "Niveles/NivelUno.html";
-        };
 
         // Si el video falla
         videoCinematicoNivel1.onerror = function () {
@@ -742,45 +702,8 @@ if (botonIniciar) {
 
             alert("No se pudo reproducir el video.");
         }
-
+ 
     });
-<<<<<<< HEAD
-}*/
-
-function abrirNivel(numero) {
-    nivelSeleccionado = numero; // 👈 Asegúrate de guardar aquí el número que se abrió
-    const nivel = niveles[numero];
-    if (!nivel) return;
-    
-    document.getElementById("tituloNivel").textContent = nivel.titulo;
-    document.getElementById("fechaNivel").textContent = nivel.fecha;
-    document.getElementById("textoNivel").textContent = nivel.texto;
-    document.getElementById("datoNivel").textContent = nivel.dato;
-    document.getElementById("tituloFact").textContent = nivel.factTitle || "✦ DATO HISTÓRICO ✦";
-    
-    const imgNivel = document.getElementById("imagenNivel");
-    if (imgNivel) {
-        imgNivel.src = nivel.imagen || "";
-    }
-    document.getElementById("modal").classList.add("activo");
-}
-// Configurar el botón "INICIAR ▶" de la tarjeta
-const botonIniciar = document.getElementById('iniciar-neon');
-
-if (botonIniciar) {
-    botonIniciar.addEventListener('click', () => {
-        // Si es el nivel 1, lo mandamos a su archivo de juego
-        if (nivelSeleccionado === 4) {
-            window.location.href = "Niveles/prueba3D.html";
-        } else {
-            // Para los demás niveles que aún no tienen juego hecho
-            alert("¡Este nivel estará disponible muy pronto!");
-        }
-    });
-}
-=======
-
-}
 
 
 // ==========================================
@@ -847,4 +770,3 @@ if (document.readyState === "loading") {
 } else {
     regresarDelBonus();
 }
->>>>>>> 285526ff8a98b2df8123213cfad52695365773e1
