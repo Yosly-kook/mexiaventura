@@ -612,14 +612,10 @@ if (btnAjustesMenu) {
         });
     }
 });
- // ==========================================
-// 7. CINEMÁTICA Y ACCESO AL NIVEL 1
+
 // ==========================================
-
-
-function ajustarEscalaMapa() {
-    const contenedor = document.getElementById("mapaProporcional");
-    if (!contenedor) return; }
+// 7. CINEMÁTICA Y ACCESO A LOS NIVELES
+// ==========================================
 
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
@@ -630,128 +626,77 @@ const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 // ==========================================
 
 if (botonIniciarOlmeca) {
-
     botonIniciarOlmeca.addEventListener("click", async function () {
-
 
         const nivel = Number(window.nivelSeleccionado);
 
-        // ==================================
-        // ACCESO AL NIVEL 2
-        // ==================================
-
+        // NIVEL 2: TEOTIHUACÁN
         if (nivel === 2) {
-
-        // ACCESO DIRECTO AL NIVEL 5
-        if (nivel === 4) {
-           cerrarNivel();
-            window.location.href = "Niveles/NivelCuatro/prueba3D.html";
-            return;
-           }
-        if (nivel === 5) {
-
-
             cerrarNivel();
-
             window.location.href =
                 "Niveldos/exploradores_teotihuacan_actualizado/index.html";
-
             return;
         }
 
-        // ==================================
-        // ACCESO AL NIVEL 5
-        // ==================================
-
-        if (nivel === 5) {
-
+        // NIVEL 4
+        if (nivel === 4) {
             cerrarNivel();
+            window.location.href =
+                "Niveles/NivelCuatro/prueba3D.html";
+            return;
+        }
 
+        // NIVEL 5
+        if (nivel === 5) {
+            cerrarNivel();
             window.location.href =
                 "Niveles/NivelCinco/NivelCinco.html";
-
             return;
         }
 
-        // ==================================
-        // LOS DEMÁS NIVELES NO DISPONIBLES
-        // ==================================
-
+        // NIVELES QUE AÚN NO ESTÁN DISPONIBLES
         if (nivel !== 1) {
-
             alert("¡Este nivel estará disponible muy pronto!");
-
             return;
         }
 
-        // ==================================
-        // COMPROBAR EL VIDEO DEL NIVEL 1
-        // ==================================
-
+        // COMPROBAR ELEMENTOS DEL VIDEO
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
-
             console.error("No se encontró el contenedor o el video.");
-
             alert("No se pudo abrir la cinemática del nivel 1.");
-
             return;
         }
 
-        // ==================================
-        // CERRAR TARJETA Y MOSTRAR VIDEO
-        // ==================================
-
+        // MOSTRAR EL VIDEO
         cerrarNivel();
-
         escenaVideoNivel1.style.display = "flex";
 
         videoCinematicoNivel1.pause();
         videoCinematicoNivel1.currentTime = 0;
         videoCinematicoNivel1.loop = false;
 
-        // ==================================
-        // AL TERMINAR EL VIDEO, ABRIR NIVEL 1
-        // ==================================
-
+        // AL TERMINAR EL VIDEO, ABRIR EL NIVEL 1 EN 3D
         videoCinematicoNivel1.onended = function () {
-
             escenaVideoNivel1.style.display = "none";
-
             window.location.href = "Nivel3D/uno3d.html";
         };
 
-        // ==================================
         // SI EL VIDEO PRESENTA UN ERROR
-        // ==================================
-
         videoCinematicoNivel1.onerror = function () {
-
             console.error("No se pudo cargar la cinemática.");
-
             escenaVideoNivel1.style.display = "none";
-
             alert("No se pudo cargar el video. Revisa su ubicación y formato.");
         };
 
-        // ==================================
         // REPRODUCIR VIDEO
-        // ==================================
-
         try {
-
             await videoCinematicoNivel1.play();
-
         } catch (error) {
-
             console.error("Error al reproducir la cinemática:", error);
-
             escenaVideoNivel1.style.display = "none";
-
             alert("No se pudo reproducir el video.");
         }
-
     });
-
 }
 
 // ==========================================
@@ -759,26 +704,19 @@ if (botonIniciarOlmeca) {
 // ==========================================
 
 window.addEventListener("resize", function () {
-
     if (typeof ajustarEscalaMapa === "function") {
         ajustarEscalaMapa();
     }
-
 });
 
 if (typeof ajustarEscalaMapa === "function") {
-
     if (document.readyState === "loading") {
-
         document.addEventListener("DOMContentLoaded", ajustarEscalaMapa);
-
     } else {
-
         ajustarEscalaMapa();
-
     }
-
 }
+
 // ==========================================
 // REGRESAR DEL BONUS DIRECTAMENTE AL MAPA
 // ==========================================
