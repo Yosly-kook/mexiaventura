@@ -634,6 +634,11 @@ if (botonIniciarOlmeca)
         const nivel = window.nivelSeleccionado;
 
         // ACCESO DIRECTO AL NIVEL 5
+        if (nivel === 4) {
+           cerrarNivel();
+            window.location.href = "Niveles/NivelCuatro/prueba3D.html";
+            return;
+           }
         if (nivel === 5) {
 
             // Cerrar la tarjeta del nivel
