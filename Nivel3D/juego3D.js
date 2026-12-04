@@ -173,42 +173,25 @@ document.body.appendChild(cronometro);
 const estiloCronometro = document.createElement('style');
 
 estiloCronometro.textContent = `
+    #cronometro {
+        position: fixed;
+        top: 22px;
+        left: 24px;
+        padding: 15px 35px;
 
-#cronometro {
-    width: 380px;
-    height: 145px;
+        color: #fff0bd;
+        background: rgba(5, 20, 15, 0.9);
 
-    margin: 20px 0;
+        border: 2px solid #c69b43;
+        border-radius: 12px;
 
-    background-image: url("../img/interfaz/cronometro.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: bold;
 
-    background-color: transparent;
-    border: none;
-
-    color: #fff0c5;
-    font-family: Georgia, serif;
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-
-    text-shadow:
-        0 2px 3px #633519;
-
-    cursor: pointer;
-
-    transition: transform 0.2s, filter 0.2s;
-}
-
-#cronometro:hover {
-    transform: scale(1.05);
-    filter: brightness(1.12);
-}
-
-#cronometro:active {
-    transform: scale(0.97);
-}
+        z-index: 10;
+        display: none;
+    }
 `;
 
 document.head.appendChild(estiloCronometro);
@@ -307,7 +290,75 @@ posicionesPiezas.forEach((posicion, indice) => {
     escena.add(pieza);
     piezas.push(pieza);
 });
+// ======================================
+// ÁRBOLES DE LA SELVA OLMECA
+// ======================================
 
+function crearArbol(x, z, escala = 1) {
+
+    const arbol = new THREE.Group();
+
+    // Tronco
+    const tronco = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.4, 3, 8),
+        new THREE.MeshStandardMaterial({
+            color: 0x70452a,
+            roughness: 1
+        })
+    );
+
+    tronco.position.y = 1.5;
+    tronco.castShadow = true;
+    tronco.receiveShadow = true;
+    arbol.add(tronco);
+
+    // Copas del árbol
+    const colores = [0x245c35, 0x347a3e, 0x477d38];
+
+    for (let i = 0; i < 3; i++) {
+
+        const copa = new THREE.Mesh(
+            new THREE.SphereGeometry(1.2 - i * 0.12, 8, 7),
+            new THREE.MeshStandardMaterial({
+                color: colores[i],
+                roughness: 1
+            })
+        );
+
+        copa.position.set(
+            (i - 1) * 0.55,
+            3 + (i % 2) * 0.45,
+            0
+        );
+
+        copa.scale.set(1.2, 1, 1.1);
+        copa.castShadow = true;
+
+        arbol.add(copa);
+    }
+
+    arbol.position.set(x, 0, z);
+    arbol.scale.setScalar(escala);
+
+    escena.add(arbol);
+}
+// ======================================
+// DISTRIBUCIÓN DE ÁRBOLES VISIBLES
+// ======================================
+
+crearArbol(-7, 8, 2.5);
+crearArbol(7, 8, 2.5);
+
+crearArbol(-11, 17, 2.2);
+crearArbol(11, 17, 2.2);
+
+crearArbol(-17, 4, 2);
+crearArbol(17, 4, 2);
+
+crearArbol(-20, 25, 2.5);
+crearArbol(20, 25, 2.5);
+
+console.log("Árboles creados:", 8);
 // ======================================
 // 9. SISTEMA DE RECOLECCIÓN
 // ======================================

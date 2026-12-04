@@ -133,39 +133,75 @@ if (video) {
      });
  }
 
- // Pasar de la bienvenida al mapa
- if (botonExplorarIntro) {
-     botonExplorarIntro.addEventListener("click", function () {
+// ==========================================
+// PASAR DE LA BIENVENIDA AL MAPA
+// ==========================================
+
+if (botonExplorarIntro) {
+    botonExplorarIntro.addEventListener("click", function () {
+
+        // Detener la narración
         const voz = document.getElementById("vozPersonaje");
 
-if (voz) {
-    voz.pause();
-    voz.currentTime = 0;
+        if (voz) {
+            voz.pause();
+            voz.currentTime = 0;
+        }
+
+        // Detener el video de bienvenida
+        const video = document.getElementById("videoBienvenida");
+
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+
+        // Cancelar voces del navegador
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        const bienvenida = document.getElementById("escenaBienvenida");
+        const mapa = document.getElementById("pantallaMapa");
+
+        if (!bienvenida || !mapa) {
+            console.error("No se encontró la bienvenida o el mapa.");
+            return;
+        }
+
+        // Mostrar el mapa
+        function mostrarMapa() {
+            bienvenida.style.display = "none";
+            bienvenida.style.opacity = "1";
+            mapa.style.display = "block";
+
+            // Activar las hojas
+            initHojasCanvas();
+            animarHojasCanvas();
+
+            if (typeof gsap !== "undefined") {
+                gsap.fromTo(
+                    mapa,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 1 }
+                );
+            } else {
+                mapa.style.opacity = "1";
+            }
+        }
+
+        // Transición de pantalla
+        if (typeof gsap !== "undefined") {
+            gsap.to(bienvenida, {
+                opacity: 0,
+                duration: 0.7,
+                onComplete: mostrarMapa
+            });
+        } else {
+            mostrarMapa();
+        }
+    });
 }
-         const bienvenida = document.getElementById("escenaBienvenida");
-         const mapa = document.getElementById("pantallaMapa");
-
-         if (typeof gsap !== "undefined") {
-             gsap.to(bienvenida, {
-                 opacity: 0,
-                 duration: 0.7,
-                 onComplete: function () {
-                     bienvenida.style.display = "none";
-                     bienvenida.style.opacity = "1";
-                     mapa.style.display = "block";
-
-                     gsap.fromTo(mapa,
-                         { opacity: 0 },
-                         { opacity: 1, duration: 1 }
-                     );
-                 }
-             });
-         } else {
-             bienvenida.style.display = "none";
-             mapa.style.display = "block";
-         }
-     });
- }
 
 // ==========================================
 // 2. EFECTO DE PARTÍCULAS AL HACER CLIC
@@ -517,43 +553,6 @@ window.addEventListener('resize', () => {
         initHojasCanvas();
     }
 });
-// Pasar de la bienvenida al mapa
-    if (botonExplorarIntro) {
-        botonExplorarIntro.addEventListener("click", function () {
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            }
-            const bienvenida = document.getElementById("escenaBienvenida");
-            const mapa = document.getElementById("pantallaMapa");
-            if (typeof gsap !== "undefined") {
-                gsap.to(bienvenida, {
-                    opacity: 0,
-                    duration: 0.7,
-                    onComplete: function () {
-                        bienvenida.style.display = "none";
-                        bienvenida.style.opacity = "1";
-                        mapa.style.display = "block";
-                        
-                        // 🍃 AGREGAR ESTAS DOS LÍNEAS AQUÍ:
-                        initHojasCanvas();
-                        animarHojasCanvas();
-
-                        gsap.fromTo(mapa,
-                            { opacity: 0 },
-                            { opacity: 1, duration: 1 }
-                        );
-                    }
-                });
-            } else {
-                bienvenida.style.display = "none";
-                mapa.style.display = "block";
-                
-                // 🍃 Y AGREGAR ESTAS DOS LÍNEAS AQUÍ TAMBIÉN (POR SI NO CARGA GSAP):
-                initHojasCanvas();
-                animarHojasCanvas();
-            }
-        });
-    }
     // ==========================================
 // CONTROL DE LOS BOTONES FLOTANTES DEL MAPA
 // ==========================================
@@ -626,13 +625,30 @@ const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
-if (botonIniciarOlmeca) 
+// ==========================================
+// CONFIGURAR EL BOTÓN INICIAR
+// ==========================================
+
+if (botonIniciarOlmeca) {
 
     botonIniciarOlmeca.addEventListener("click", async function () {
+<<<<<<< HEAD
        
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
     
+=======
+
+
+        const nivel = Number(window.nivelSeleccionado);
+
+        // ==================================
+        // ACCESO AL NIVEL 2
+        // ==================================
+
+        if (nivel === 2) {
+
+>>>>>>> 3eb7821b8bd84d593c0e0d27cda6b1d41a0403b4
         // ACCESO DIRECTO AL NIVEL 5
         if (nivel === 4) {
            cerrarNivel();
@@ -641,57 +657,93 @@ if (botonIniciarOlmeca)
            }
         if (nivel === 5) {
 
-            // Cerrar la tarjeta del nivel
+
             cerrarNivel();
 
-            // Abrir el archivo del Nivel 5
-            window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+            window.location.href =
+                "Niveldos/exploradores_teotihuacan_actualizado/index.html";
 
             return;
         }
 
-        // Mantener el acceso actual al Nivel 1
+        // ==================================
+        // ACCESO AL NIVEL 5
+        // ==================================
+
+        if (nivel === 5) {
+
+            cerrarNivel();
+
+            window.location.href =
+                "Niveles/NivelCinco/NivelCinco.html";
+
+            return;
+        }
+
+        // ==================================
+        // LOS DEMÁS NIVELES NO DISPONIBLES
+        // ==================================
+
         if (nivel !== 1) {
+
             alert("¡Este nivel estará disponible muy pronto!");
+
             return;
         }
 
-        // Comprobar que existen los elementos de la cinemática
+        // ==================================
+        // COMPROBAR EL VIDEO DEL NIVEL 1
+        // ==================================
+
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
+
             console.error("No se encontró el contenedor o el video.");
+
+            alert("No se pudo abrir la cinemática del nivel 1.");
+
             return;
         }
 
-        // Mostrar la escena de video
+        // ==================================
+        // CERRAR TARJETA Y MOSTRAR VIDEO
+        // ==================================
+
+        cerrarNivel();
+
         escenaVideoNivel1.style.display = "flex";
 
-        // Preparar el video
         videoCinematicoNivel1.pause();
         videoCinematicoNivel1.currentTime = 0;
         videoCinematicoNivel1.loop = false;
 
-        // Cuando termine la cinemática, entrar al Nivel 1
+        // ==================================
+        // AL TERMINAR EL VIDEO, ABRIR NIVEL 1
+        // ==================================
+
         videoCinematicoNivel1.onended = function () {
 
-    escenaVideoNivel1.style.display = "none";
+            escenaVideoNivel1.style.display = "none";
 
-    window.location.href = "Niveles/NivelUno.html";
+            window.location.href = "Nivel3D/uno3d.html";
+        };
 
-    };
+        // ==================================
+        // SI EL VIDEO PRESENTA UN ERROR
+        // ==================================
 
-        // Si el video falla
         videoCinematicoNivel1.onerror = function () {
 
             console.error("No se pudo cargar la cinemática.");
 
             escenaVideoNivel1.style.display = "none";
 
-            document.getElementById("pantallaMapa").style.display = "block";
-
             alert("No se pudo cargar el video. Revisa su ubicación y formato.");
         };
 
-        // Reproducir la cinemática
+        // ==================================
+        // REPRODUCIR VIDEO
+        // ==================================
+
         try {
 
             await videoCinematicoNivel1.play();
@@ -702,10 +754,12 @@ if (botonIniciarOlmeca)
 
             escenaVideoNivel1.style.display = "none";
 
-            document.getElementById("pantallaMapa").style.display = "block";
-
             alert("No se pudo reproducir el video.");
         }
+
+    });
+
+}
 
 // ==========================================
 // 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
