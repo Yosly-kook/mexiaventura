@@ -256,16 +256,82 @@ const preguntas = [
 // Pregunta que se está mostrando
 let preguntaActual = 0;
 
+function mostrarPregunta() {
+
+    const pregunta = preguntas[preguntaActual];
+
+    // Número de pregunta
+    document.getElementById("numeroPregunta").textContent =
+        `PREGUNTA ${preguntaActual + 1} DE ${preguntas.length}`;
+
+    // Dificultad
+    document.getElementById("dificultadPregunta").textContent =
+        pregunta.dificultad;
+
+    // Enunciado
+    document.getElementById("pregunta").textContent =
+        pregunta.pregunta;
+
+    // Actualizar las cuatro opciones
+    opcionesRespuesta.forEach(opcion => {
+
+        const letra = opcion.dataset.opcion;
+
+        const textos = opcion.querySelectorAll("span");
+
+        textos[1].textContent = pregunta.opciones[letra];
+
+    });
+    // Actualizar la etapa correspondiente
+    actualizarEtapa();
+}
+
+// ==========================================
+// ACTUALIZAR ETAPA DE LA BATALLA
+// ==========================================
+
+function actualizarEtapa() {
+
+    const etapaActual = preguntas[preguntaActual].etapa;
+
+    // Identificar las tres etapas
+    const etapas = [
+        document.getElementById("etapaUno"),
+        document.getElementById("etapaDos"),
+        document.getElementById("etapaTres")
+    ];
+
+    // Actualizar cuál etapa está activa
+    etapas.forEach((etapa, indice) => {
+
+        etapa.classList.remove("activa", "completada");
+
+        if (indice + 1 < etapaActual) {
+            etapa.classList.add("completada");
+        }
+
+        if (indice + 1 === etapaActual) {
+            etapa.classList.add("activa");
+        }
+
+    });
+
+}
+
 
 // ==========================================
 // COMPROBAR RESPUESTA
 // ==========================================
 
-function comprobarRespuesta(opcionElegida, respuestaCorrecta) {
+
+function comprobarRespuesta(opcionElegida) {
 
     if (preguntaRespondida) return;
 
     preguntaRespondida = true;
+
+    // Obtener la respuesta correcta de la pregunta actual
+    const respuestaCorrecta = preguntas[preguntaActual].correcta;
 
     const esCorrecta = opcionElegida === respuestaCorrecta;
 
@@ -275,14 +341,17 @@ function comprobarRespuesta(opcionElegida, respuestaCorrecta) {
         opcion.disabled = true;
     });
 
-    // Marcar la respuesta seleccionada
+    // Identificar la opción seleccionada
     const seleccionada = document.querySelector(
         `.opcion[data-opcion="${opcionElegida}"]`
     );
 
     if (esCorrecta) {
+
         seleccionada.classList.add("correcta");
+
     } else {
+
         seleccionada.classList.add("incorrecta");
 
         // Mostrar también la respuesta correcta
@@ -300,25 +369,48 @@ function comprobarRespuesta(opcionElegida, respuestaCorrecta) {
     botonSiguiente.hidden = false;
 }
 
-
 // ==========================================
 // CONTINUAR A LA SIGUIENTE PREGUNTA
 // ==========================================
 
 botonSiguiente.addEventListener("click", () => {
 
+    // Regresar al campamento al personaje adelantado
     regresarPersonaje();
 
-    preguntaRespondida = false;
+    // Preparar la siguiente pregunta
+    preguntaActual++;
 
-    opcionesRespuesta.forEach(opcion => {
-        opcion.disabled = false;
-        opcion.classList.remove("correcta", "incorrecta");
-    });
+    // Si todavía hay preguntas
+    if (preguntaActual < preguntas.length) {
 
-    botonSiguiente.hidden = true;
+        preguntaRespondida = false;
+
+        opcionesRespuesta.forEach(opcion => {
+            opcion.disabled = false;
+            opcion.classList.remove("correcta", "incorrecta");
+        });
+
+        botonSiguiente.hidden = true;
+
+        // Mostrar la nueva pregunta
+        mostrarPregunta();
+
+    } else {
+
+        // Ya se respondieron las 12 preguntas
+        botonSiguiente.hidden = true;
+
+        document.getElementById("pregunta").textContent =
+            "¡Has completado las tres etapas del asedio de Azcapotzalco!";
+
+        document.getElementById("opcionesRespuesta").style.display = "none";
+    }
+
 });
 
+// Mostrar la primera pregunta al iniciar el nivel
+mostrarPregunta();
 // ==========================================
 // DETECTAR CUANDO EL JUGADOR ELIGE UNA OPCIÓN
 // ==========================================
@@ -329,8 +421,7 @@ opcionesRespuesta.forEach(opcion => {
 
         const opcionElegida = opcion.dataset.opcion;
 
-        // Por ahora utilizaremos una respuesta de prueba
-        comprobarRespuesta(opcionElegida, "B");
+        comprobarRespuesta(opcionElegida);
 
     });
 
