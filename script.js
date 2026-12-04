@@ -706,7 +706,7 @@ if (botonIniciarOlmeca)
 
             alert("No se pudo reproducir el video.");
         }
-
+    });
 // ==========================================
 // 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
 // ==========================================
