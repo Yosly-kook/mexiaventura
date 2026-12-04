@@ -633,6 +633,7 @@ if (botonIniciarOlmeca) {
 
     botonIniciarOlmeca.addEventListener("click", async function () {
 
+
         const nivel = Number(window.nivelSeleccionado);
 
         // ==================================
@@ -640,6 +641,15 @@ if (botonIniciarOlmeca) {
         // ==================================
 
         if (nivel === 2) {
+
+        // ACCESO DIRECTO AL NIVEL 5
+        if (nivel === 4) {
+           cerrarNivel();
+            window.location.href = "Niveles/NivelCuatro/prueba3D.html";
+            return;
+           }
+        if (nivel === 5) {
+
 
             cerrarNivel();
 
