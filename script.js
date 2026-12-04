@@ -95,7 +95,7 @@ vozPersonaje.onended = function () {
              { opacity: 1, duration: 1.2 }
          );
 
-         gsap.fromTo("#personajeIntro",
+         gsap.fromTo("#personaje-bienvenida",
              { opacity: 0, x: -100, scale: 0.85 },
              { opacity: 1, x: 0, scale: 1, duration: 1.3, delay: 0.3 }
          );
@@ -579,6 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 // CONTROL DE LA VENTANA DE AJUSTES
 // ==========================================
+
 const btnAjustesMenu = document.querySelector(".btn-ajustes");
 
 if (btnAjustesMenu) {
@@ -593,12 +594,9 @@ if (btnAjustesMenu) {
             selectPistas.value = indicePistaActual;
         }
 
-<<<<<<< HEAD
 
         // Abrir la ventana de ajustes
 
-=======
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
         if (modal) {
             modal.classList.add("activo");
         }
@@ -615,7 +613,6 @@ if (btnAjustesMenu) {
         });
     }
 });
-<<<<<<< HEAD
  // ==========================================
 // 7. CINEMÁTICA Y ACCESO AL NIVEL 1
 // ==========================================
@@ -625,45 +622,30 @@ function ajustarEscalaMapa() {
     const contenedor = document.getElementById("mapaProporcional");
     if (!contenedor) return; }
 
-=======
-
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
-<<<<<<< HEAD
 if (botonIniciarOlmeca) 
-=======
-// Configurar el botón INICIAR de la tarjeta
-if (botonIniciarOlmeca) {
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 
     botonIniciarOlmeca.addEventListener("click", async function () {
-
+       
+        // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
 
- HEAD
-     // ACCESO AL NIVEL 2 - MEXiAVENTURA
-      if (Number(nivel) === 2) {
-
-      cerrarNivel();
-
-        window.location.href =
-         "Niveldos/exploradores_teotihuacan_actualizado/index.html";
-
-          return;
-            }
         // ACCESO DIRECTO AL NIVEL 5
-
-        // Acceso al nivel
         if (nivel === 5) {
+
+            // Cerrar la tarjeta del nivel
             cerrarNivel();
+
+            // Abrir el archivo del Nivel 5
             window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+
             return;
         }
 
-        // Por ahora, solo está disponible el nivel 1
+        // Mantener el acceso actual al Nivel 1
         if (nivel !== 1) {
             alert("¡Este nivel estará disponible muy pronto!");
             return;
@@ -675,17 +657,16 @@ if (botonIniciarOlmeca) {
             return;
         }
 
-        // Mostrar la cinemática
-        cerrarNivel();
+        // Mostrar la escena de video
         escenaVideoNivel1.style.display = "flex";
 
+        // Preparar el video
         videoCinematicoNivel1.pause();
         videoCinematicoNivel1.currentTime = 0;
         videoCinematicoNivel1.loop = false;
 
-        // Cuando termine el video, entrar al videojuego 3D
+        // Cuando termine la cinemática, entrar al Nivel 1
         videoCinematicoNivel1.onended = function () {
-<<<<<<< HEAD
 
     escenaVideoNivel1.style.display = "none";
 
@@ -693,36 +674,33 @@ if (botonIniciarOlmeca) {
 
     };
 
-=======
-            escenaVideoNivel1.style.display = "none";
-
-            window.location.href = "Nivel3D/uno3d.html";
-        };
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
-
-        // Si el video no carga
+        // Si el video falla
         videoCinematicoNivel1.onerror = function () {
+
             console.error("No se pudo cargar la cinemática.");
+
             escenaVideoNivel1.style.display = "none";
+
+            document.getElementById("pantallaMapa").style.display = "block";
+
             alert("No se pudo cargar el video. Revisa su ubicación y formato.");
         };
 
-        // Reproducir el video
+        // Reproducir la cinemática
         try {
+
             await videoCinematicoNivel1.play();
+
         } catch (error) {
+
             console.error("Error al reproducir la cinemática:", error);
+
             escenaVideoNivel1.style.display = "none";
+
+            document.getElementById("pantallaMapa").style.display = "block";
+
             alert("No se pudo reproducir el video.");
         }
- 
-    });
-<<<<<<< HEAD
-=======
-
-}
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
-
 
 // ==========================================
 // 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
@@ -787,8 +765,4 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", regresarDelBonus);
 } else {
     regresarDelBonus();
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
