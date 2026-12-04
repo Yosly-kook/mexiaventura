@@ -173,25 +173,42 @@ document.body.appendChild(cronometro);
 const estiloCronometro = document.createElement('style');
 
 estiloCronometro.textContent = `
-    #cronometro {
-        position: fixed;
-        top: 22px;
-        left: 24px;
-        padding: 15px 35px;
 
-        color: #fff0bd;
-        background: rgba(5, 20, 15, 0.9);
+#cronometro {
+    width: 380px;
+    height: 145px;
 
-        border: 2px solid #c69b43;
-        border-radius: 12px;
+    margin: 20px 0;
 
-        font-family: Georgia, serif;
-        font-size: 25px;
-        font-weight: bold;
+    background-image: url("../img/interfaz/cronometro.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 
-        z-index: 10;
-        display: none;
-    }
+    background-color: transparent;
+    border: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    text-shadow:
+        0 2px 3px #633519;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+#cronometro:hover {
+    transform: scale(1.05);
+    filter: brightness(1.12);
+}
+
+#cronometro:active {
+    transform: scale(0.97);
+}
 `;
 
 document.head.appendChild(estiloCronometro);
