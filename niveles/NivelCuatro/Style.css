@@ -1013,3 +1013,43 @@
     display: none !important;
 }
 
+
+
+.contenido-tarjeta5 {
+    width: min(600px, 95%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    text-align: center;
+    color: #174A55;
+    background: linear-gradient(
+        135deg,
+        #D6E0DC,
+        #EEF1E9,
+        #C5D5D1
+    );
+    border: 4px double #8DA9A9;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(23, 74, 85, 0.45);
+}
+
+.encabezado-tarjeta5,
+.contenido-tarjeta5 h2 {
+    color: #174A55;
+}
+
+.dato-historico5 h3 {
+    color: #174A55;
+}
+
+.btn-continuar5 {
+    background: #174A55;
+    color: white;
+    border: 2px solid #8DA9A9;
+}
+
+.btn-abrir-pista5 {
+    background: #174A55;
+    color: white;
+    border: 2px solid #8DA9A9;
+}

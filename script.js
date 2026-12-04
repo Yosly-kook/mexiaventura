@@ -593,6 +593,12 @@ if (btnAjustesMenu) {
             selectPistas.value = indicePistaActual;
         }
 
+<<<<<<< HEAD
+
+        // Abrir la ventana de ajustes
+
+=======
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
         if (modal) {
             modal.classList.add("activo");
         }
@@ -609,13 +615,29 @@ if (btnAjustesMenu) {
         });
     }
 });
+<<<<<<< HEAD
+ // ==========================================
+// 7. CINEMÁTICA Y ACCESO AL NIVEL 1
+// ==========================================
 
+
+function ajustarEscalaMapa() {
+    const contenedor = document.getElementById("mapaProporcional");
+    if (!contenedor) return; }
+
+=======
+
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
+<<<<<<< HEAD
+if (botonIniciarOlmeca) 
+=======
 // Configurar el botón INICIAR de la tarjeta
 if (botonIniciarOlmeca) {
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 
     botonIniciarOlmeca.addEventListener("click", async function () {
 
@@ -663,10 +685,20 @@ if (botonIniciarOlmeca) {
 
         // Cuando termine el video, entrar al videojuego 3D
         videoCinematicoNivel1.onended = function () {
+<<<<<<< HEAD
+
+    escenaVideoNivel1.style.display = "none";
+
+    window.location.href = "Niveles/NivelUno.html";
+
+    };
+
+=======
             escenaVideoNivel1.style.display = "none";
 
             window.location.href = "Nivel3D/uno3d.html";
         };
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 
         // Si el video no carga
         videoCinematicoNivel1.onerror = function () {
@@ -683,10 +715,13 @@ if (botonIniciarOlmeca) {
             escenaVideoNivel1.style.display = "none";
             alert("No se pudo reproducir el video.");
         }
-
+ 
     });
+<<<<<<< HEAD
+=======
 
 }
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
 
 
 // ==========================================
@@ -752,4 +787,8 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", regresarDelBonus);
 } else {
     regresarDelBonus();
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 45a617474d1484fe7749d83c416c99ed20bccf75
