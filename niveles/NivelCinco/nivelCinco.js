@@ -145,3 +145,20 @@ botonSiguiente.addEventListener("click", () => {
 
     botonSiguiente.hidden = true;
 });
+
+// ==========================================
+// DETECTAR CUANDO EL JUGADOR ELIGE UNA OPCIÓN
+// ==========================================
+
+opcionesRespuesta.forEach(opcion => {
+
+    opcion.addEventListener("click", () => {
+
+        const opcionElegida = opcion.dataset.opcion;
+
+        // Por ahora utilizaremos una respuesta de prueba
+        comprobarRespuesta(opcionElegida, "B");
+
+    });
+
+});

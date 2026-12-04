@@ -665,7 +665,7 @@ if (botonIniciarOlmeca) {
         videoCinematicoNivel1.onended = function () {
             escenaVideoNivel1.style.display = "none";
 
-            window.location.href = "Niveles/NivelUno.html";
+            window.location.href = "Nivel3D/uno3d.html";
         };
 
         // Si el video no carga
