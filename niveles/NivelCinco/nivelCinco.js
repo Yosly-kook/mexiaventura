@@ -24,6 +24,106 @@ const personajesEnemigos = [
 let turnoAliado = 0;
 let turnoEnemigo = 0;
 
+// ==========================================
+// SISTEMA DE VIDA DE LOS EJÉRCITOS
+// ==========================================
+
+let vidaAliados = 100;
+let vidaEnemigo = 100;
+
+const vidaMaxima = 100;
+
+function actualizarVida(esCorrecta) {
+
+    if (esCorrecta) {
+
+        // La Triple Alianza daña a Azcapotzalco
+        vidaEnemigo = Math.max(0, vidaEnemigo - 10);
+
+    } else {
+
+        // Azcapotzalco daña a la Triple Alianza
+        vidaAliados = Math.max(0, vidaAliados - 10);
+
+    }
+
+    // Actualizar barra de vida de los aliados
+    document.getElementById("vidaAliados").style.width =
+        `${(vidaAliados / vidaMaxima) * 100}%`;
+
+    document.getElementById("textoVidaAliados").textContent =
+        `${vidaAliados} / ${vidaMaxima}`;
+
+    // Actualizar barra de vida del enemigo
+    document.getElementById("vidaEnemigo").style.width =
+        `${(vidaEnemigo / vidaMaxima) * 100}%`;
+
+    document.getElementById("textoVidaEnemigo").textContent =
+        `${vidaEnemigo} / ${vidaMaxima} · Resistencia`;
+
+}
+
+// ==========================================
+// FINALIZAR BATALLA
+// ==========================================
+
+function finalizarBatalla(motivo) {
+
+    if (batallaTerminada) return;
+
+    batallaTerminada = true;
+
+    const pantalla = document.getElementById("pantallaResultado");
+    const titulo = document.getElementById("tituloResultado");
+    const mensaje = document.getElementById("mensajeResultado");
+    const resultadoAliados = document.getElementById("resultadoAliados");
+    const resultadoEnemigo = document.getElementById("resultadoEnemigo");
+    const botonRevancha = document.getElementById("botonRevancha");
+
+    // Mostrar las vidas finales
+    resultadoAliados.textContent = `${vidaAliados} VIDAS`;
+    resultadoEnemigo.textContent = `${vidaEnemigo} VIDAS`;
+
+    // Ocultar el botón de continuar
+    botonSiguiente.hidden = true;
+
+    // Bloquear las opciones
+    opcionesRespuesta.forEach(opcion => {
+        opcion.disabled = true;
+    });
+
+    // Determinar el resultado
+    if (vidaAliados <= 0) {
+
+        titulo.textContent = "¡AZCAPOTZALCO HA VENCIDO!";
+        mensaje.textContent = "La Triple Alianza ha sido derrotada. El asedio ha terminado.";
+
+    } else if (vidaEnemigo <= 0) {
+
+        titulo.textContent = "¡VICTORIA DE LA TRIPLE ALIANZA!";
+        mensaje.textContent = "Azcapotzalco ha caído ante la fuerza de la alianza.";
+
+    } else if (vidaAliados > vidaEnemigo) {
+
+        titulo.textContent = "¡VICTORIA DE LA TRIPLE ALIANZA!";
+        mensaje.textContent = "La Triple Alianza ha conseguido imponerse en el asedio.";
+
+    } else if (vidaEnemigo > vidaAliados) {
+
+        titulo.textContent = "¡AZCAPOTZALCO HA VENCIDO!";
+        mensaje.textContent = "Azcapotzalco terminó la batalla con mayor resistencia.";
+
+    } else {
+
+        titulo.textContent = "¡LA BATALLA HA TERMINADO EN EMPATE!";
+        mensaje.textContent = "Ambos ejércitos conservan la misma vida. ¡Es hora de una revancha!";
+
+        botonRevancha.hidden = false;
+    }
+
+    // Mostrar pantalla final
+    pantalla.hidden = false;
+}
 // PERSONAJE QUE SE ENCUENTRA ADELANTADO
 
 let personajeEnMovimiento = null;
@@ -82,6 +182,7 @@ const opcionesRespuesta = document.querySelectorAll(".opcion");
 const botonSiguiente = document.getElementById("botonSiguiente");
 
 let preguntaRespondida = false;
+let batallaTerminada = false;
 
 // ==========================================
 // BANCO DE PREGUNTAS - NIVEL 5
@@ -262,7 +363,7 @@ function mostrarPregunta() {
 
     // Número de pregunta
     document.getElementById("numeroPregunta").textContent =
-        `PREGUNTA ${preguntaActual + 1} DE ${preguntas.length}`;
+    preguntaActual + 1;
 
     // Dificultad
     document.getElementById("dificultadPregunta").textContent =
@@ -365,6 +466,14 @@ function comprobarRespuesta(opcionElegida) {
     // Avanzar al personaje correspondiente
     avanzarPersonaje(esCorrecta);
 
+    // Actualizar la vida de los ejércitos
+    actualizarVida(esCorrecta);
+
+    // Comprobar si algún ejército llegó a cero
+    if (vidaAliados <= 0 || vidaEnemigo <= 0) {
+        finalizarBatalla("vida");
+        return;
+}
     // Mostrar el botón para continuar
     botonSiguiente.hidden = false;
 }
@@ -398,13 +507,9 @@ botonSiguiente.addEventListener("click", () => {
 
     } else {
 
-        // Ya se respondieron las 12 preguntas
-        botonSiguiente.hidden = true;
+    // Se completaron las 12 preguntas
+    finalizarBatalla("preguntas");
 
-        document.getElementById("pregunta").textContent =
-            "¡Has completado las tres etapas del asedio de Azcapotzalco!";
-
-        document.getElementById("opcionesRespuesta").style.display = "none";
     }
 
 });
