@@ -361,7 +361,7 @@ body {
 
 /* Ingeniero: tercer personaje */
 #ingeniero.avanzar {
-    transform: translateX(650px);
+    transform: translateX(500px);
 }
 
 
@@ -376,12 +376,12 @@ body {
 
 /* Enemigo 2: segundo personaje */
 #enemigoDos.avanzar {
-    transform: translateX(-600px);
+    transform: translateX(-500px);
 }
 
 /* Enemigo 3: tercer personaje */
 #enemigoTres.avanzar {
-    transform: translateX(-650px);
+    transform: translateX(-600px);
 }
 /* Mensaje central */
 
