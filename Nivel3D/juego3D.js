@@ -1,6 +1,69 @@
 
 import * as THREE from
     'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+
+// ======================================
+// CEIBA 3D DE LA SELVA OLMECA
+// ======================================
+
+const cargadorCeiba = new GLTFLoader();
+
+// Posiciones de las ceibas: X, Z y escala
+const posicionesCeibas = [
+    [0, 18, 10],
+    [15, 25, 9],
+    [-14, 30, 9],
+    [20, -10, 8],
+    [-20, -15, 8]
+];
+
+function cargarCeibas() {
+
+    cargadorCeiba.load(
+        '../img/modelos3d/textured.glb',
+
+        function (resultado) {
+
+            const modeloOriginal = resultado.scene;
+
+            posicionesCeibas.forEach(([x, z, escala]) => {
+
+                // Crear una copia del modelo
+                const ceiba = modeloOriginal.clone(true);
+
+                ceiba.position.set(x, 0, z);
+                ceiba.scale.setScalar(escala);
+
+                // Apoyar la base sobre el terreno
+                const caja = new THREE.Box3().setFromObject(ceiba);
+                ceiba.position.y -= caja.min.y;
+
+                ceiba.traverse(function (objeto) {
+
+                    if (objeto.isMesh) {
+                        objeto.castShadow = true;
+                        objeto.receiveShadow = true;
+                    }
+
+                });
+
+                escena.add(ceiba);
+
+            });
+
+            console.log('¡Todas las ceibas fueron creadas!');
+
+        },
+
+        undefined,
+
+        function (error) {
+            console.error('Error al cargar las ceibas:', error);
+        }
+    );
+}
+
 
 // ======================================
 // 1. CREAR LA ESCENA
@@ -62,7 +125,7 @@ escena.add(luzSol);
 // ======================================
 
 const terreno = new THREE.Mesh(
-    new THREE.PlaneGeometry(200, 200),
+    new THREE.PlaneGeometry(500, 500),
     new THREE.MeshStandardMaterial({
         color: 0x718b5d,
         roughness: 1
@@ -201,6 +264,139 @@ document.head.appendChild(estiloCronometro);
 let misionIniciada = false;
 let tiempoRestante = 180;
 let misionTerminada = false;
+
+
+// ======================================
+// PANTALLAS DE VICTORIA Y DERROTA
+// ======================================
+
+const pantallaFinal = document.createElement('div');
+pantallaFinal.id = 'pantallaFinal';
+
+pantallaFinal.innerHTML = `
+    <div class="panelFinal">
+        <h1 id="tituloFinal"></h1>
+        <p id="mensajeFinal"></p>
+        <button id="botonReintentar">VOLVER A JUGAR</button>
+    </div>
+`;
+
+document.body.appendChild(pantallaFinal);
+
+const estilosFinal = document.createElement('style');
+
+estilosFinal.textContent = `
+    #pantallaFinal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        background: rgba(3, 15, 11, 0.88);
+        z-index: 100;
+        font-family: Georgia, serif;
+    }
+
+    .panelFinal {
+        width: min(90%, 500px);
+        padding: 40px 30px;
+        text-align: center;
+        color: #fff0bd;
+        background: linear-gradient(145deg, #193b2c, #081b15);
+        border: 2px solid #c69b43;
+        border-radius: 18px;
+        box-shadow: 0 0 35px rgba(198, 155, 67, 0.35);
+    }
+
+    .panelFinal h1 {
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+
+    .panelFinal p {
+        margin-bottom: 28px;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    #botonReintentar {
+        padding: 14px 28px;
+        color: #fff0bd;
+        background: #79532c;
+        border: 2px solid #d5b64c;
+        border-radius: 9px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #botonReintentar:hover {
+        background: #a8793e;
+        transform: scale(1.05);
+    }
+`;
+
+document.head.appendChild(estilosFinal);
+
+// Mostrar resultado de la misión
+function mostrarFinal(ganada) {
+
+    misionTerminada = true;
+    aviso.style.display = 'none';
+
+    const titulo = document.getElementById('tituloFinal');
+    const mensaje = document.getElementById('mensajeFinal');
+
+    if (ganada) {
+        titulo.textContent = '¡MISIÓN COMPLETADA!';
+        mensaje.textContent =
+            'Has reunido los 10 fragmentos de piedra. ¡El legado olmeca está en tus manos!';
+    } else {
+        titulo.textContent = '¡TIEMPO AGOTADO!';
+        mensaje.textContent =
+            'No lograste reunir todos los fragmentos. ¡Inténtalo nuevamente!';
+    }
+
+    pantallaFinal.style.display = 'flex';
+}
+
+// Reiniciar la misión
+function reiniciarMision() {
+
+    piezasRecolectadas = 0;
+    tiempoRestante = 180;
+
+    piezas.forEach((pieza, indice) => {
+
+        pieza.userData.recolectada = false;
+
+        pieza.position.set(
+            posicionesPiezas[indice][0],
+            0.85,
+            posicionesPiezas[indice][2]
+        );
+
+        escena.add(pieza);
+    });
+
+    personaje.position.set(0, 0, 0);
+
+    contador.textContent = 'PIEZAS: 0 / 10';
+    cronometro.textContent = '03:00';
+
+    aviso.style.display = 'none';
+    pantallaFinal.style.display = 'none';
+
+    misionTerminada = false;
+    misionIniciada = true;
+
+    reloj.start();
+}
+
+document.getElementById('botonReintentar')
+    .addEventListener('click', reiniciarMision);
+
 // ======================================
 // INICIAR MISIÓN
 // ======================================
@@ -358,6 +554,9 @@ crearArbol(17, 4, 2);
 crearArbol(-20, 25, 2.5);
 crearArbol(20, 25, 2.5);
 
+// CEIBAS DE LA SELVA OLMECA
+cargarCeibas();
+
 console.log("Árboles creados:", 8);
 // ======================================
 // 9. SISTEMA DE RECOLECCIÓN
@@ -407,15 +606,13 @@ function recolectarPieza() {
     piezaCercana = null;
     aviso.style.display = 'none';
 
-    if (piezasRecolectadas === 10) {
+if (piezasRecolectadas === 10) {
 
-        contador.textContent = '¡10 / 10 PIEZAS COMPLETADAS!';
+    contador.textContent = '¡10 / 10 PIEZAS COMPLETADAS!';
 
-        aviso.textContent = '¡Has reunido todos los fragmentos!';
+    mostrarFinal(true);
 
-        aviso.style.display = 'block';
-
-    }
+}
 }
 
 // ======================================
@@ -555,11 +752,12 @@ function actualizarCronometro(delta) {
     if (tiempoRestante <= 0) {
 
         tiempoRestante = 0;
-        misionTerminada = true;
 
-        aviso.textContent = '¡Se terminó el tiempo!';
-        aviso.style.display = 'block';
+        cronometro.textContent = '00:00';
 
+        mostrarFinal(false);
+
+        return;
     }
 
     const minutos = Math.floor(tiempoRestante / 60);
@@ -568,6 +766,7 @@ function actualizarCronometro(delta) {
     cronometro.textContent =
         `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
 }
+
 // ======================================
 // 12. ANIMACIÓN
 // ======================================
