@@ -176,46 +176,59 @@ const estilos = document.createElement('style');
 
 estilos.textContent = `
     #contadorPiezas {
-        position: fixed;
-        top: 22px;
-        right: 24px;
-        padding: 12px 20px;
-        color: #f8e4a0;
-        background: rgba(5, 20, 15, 0.85);
-        border: 1px solid #b9a34e;
-        border-radius: 10px;
-        font-family: Georgia, serif;
-        font-size: 17px;
-        letter-spacing: 1px;
-        box-shadow: 0 0 14px rgba(191, 167, 65, 0.35);
-        z-index: 10;
-        pointer-events: none;
-    }
+    position: fixed;
+    top: 22px;
+    right: 30px;
+    width: 300px;
+    height: 155px;
 
-    #avisoRecolectar {
-        position: fixed;
-        bottom: 12%;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 12px 24px;
-        color: #fff1bd;
-        background: rgba(5, 20, 15, 0.9);
-        border: 1px solid #d5b64c;
-        border-radius: 8px;
-        font-family: Georgia, serif;
-        font-size: 15px;
-        box-shadow: 0 0 16px rgba(212, 177, 65, 0.45);
-        display: none;
-        z-index: 10;
-        pointer-events: none;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+
+    background-image: url("../img/interfaz/recolección.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 0 2px 3px #633519;
+
+    z-index: 10;
+    pointer-events: none;
+}
 `;
 
 document.head.appendChild(estilos);
 
 const contador = document.createElement('div');
 contador.id = 'contadorPiezas';
-contador.textContent = 'PIEZAS: 0 / 10';
+contador.textContent = '0 / 10';
+contador.style.position = 'fixed';
+contador.style.display = 'flex';
+contador.style.alignItems = 'center';
+contador.style.justifyContent = 'center';
+contador.style.textAlign = 'center';
+contador.style.backgroundImage = 'url("../img/interfaz/recolección.png")';
+contador.style.backgroundSize = '100% 100%';
+contador.style.backgroundRepeat = 'no-repeat';
+contador.style.backgroundPosition = 'center';
+contador.style.width = '370px';
+contador.style.height = '155px';
+contador.style.boxSizing = 'border-box';
+contador.style.padding = '0';
 document.body.appendChild(contador);
 
 const aviso = document.createElement('div');
@@ -237,24 +250,40 @@ const estiloCronometro = document.createElement('style');
 
 estiloCronometro.textContent = `
     #cronometro {
-        position: fixed;
-        top: 22px;
-        left: 24px;
-        padding: 15px 35px;
+    position: fixed;
+    top: 20px;
+    left: 22px;
 
-        color: #fff0bd;
-        background: rgba(5, 20, 15, 0.9);
+    width: 280px;
+    height: 125px;
 
-        border: 2px solid #c69b43;
-        border-radius: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
 
-        font-family: Georgia, serif;
-        font-size: 25px;
-        font-weight: bold;
+    padding: 0;
+    margin: 0;
 
-        z-index: 10;
-        display: none;
-    }
+    background-image: url("../img/interfaz/cronómetro.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: #fff0c5;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 0 2px 3px #633519;
+
+    z-index: 10;
+    pointer-events: none;
+}
 `;
 
 document.head.appendChild(estiloCronometro);
@@ -410,7 +439,7 @@ botonComenzar.addEventListener('click', () => {
 
     pantallaMision.style.display = 'none';
 
-    cronometro.style.display = 'block';
+    cronometro.style.display = 'flex';
 
     misionIniciada = true;
 
@@ -775,7 +804,7 @@ function animar() {
 
     requestAnimationFrame(animar);
 
-    const delta = Math.min(reloj.getDelta(), 0.05);
+    const delta = Math.minreloj.getDelta();
 
 actualizarMovimiento(delta);
 actualizarCamara();
