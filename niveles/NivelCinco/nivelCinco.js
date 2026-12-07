@@ -115,11 +115,24 @@ function finalizarBatalla(motivo) {
 
     } else {
 
-        titulo.textContent = "¡LA BATALLA HA TERMINADO EN EMPATE!";
-        mensaje.textContent = "Ambos ejércitos conservan la misma vida. ¡Es hora de una revancha!";
+    titulo.textContent = "¡LA BATALLA HA TERMINADO EN EMPATE!";
+
+    if (!esRevancha) {
+
+        mensaje.textContent =
+            "Ambos ejércitos conservan la misma vida. ¡Es hora de una revancha!";
 
         botonRevancha.hidden = false;
+
+    } else {
+
+        mensaje.textContent =
+            "¡Ningún ejército logró imponerse! La batalla termina en empate definitivo.";
+
+        botonRevancha.hidden = true;
+
     }
+}
 
     // Mostrar pantalla final
     pantalla.hidden = false;
@@ -354,12 +367,103 @@ const preguntas = [
 
 ];
 
+// ==========================================
+// BANCO DE PREGUNTAS - REVANCHA
+// ==========================================
+
+const preguntasRevancha = [
+
+    {
+        etapa: 1,
+        dificultad: "Revancha",
+        pregunta: "Si dos equipos tienen la misma fuerza, ¿qué puede ayudar a uno a ganar?",
+        opciones: {
+            A: "La organización y una buena estrategia.",
+            B: "Dejar de colaborar.",
+            C: "No prepararse.",
+            D: "Separar a sus guerreros."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 1,
+        dificultad: "Revancha",
+        pregunta: "¿Qué ciudad fue una de las integrantes de la Triple Alianza?",
+        opciones: {
+            A: "Cholula.",
+            B: "Tlacopan.",
+            C: "Cempoala.",
+            D: "Tula."
+        },
+        correcta: "B"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Revancha",
+        pregunta: "Si un ejército está en desventaja, ¿qué sería más conveniente?",
+        opciones: {
+            A: "Actuar sin pensar.",
+            B: "Abandonar a sus aliados.",
+            C: "Organizar sus fuerzas y planear sus movimientos.",
+            D: "Dividir sus tropas."
+        },
+        correcta: "C"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Revancha",
+        pregunta: "¿Qué ventaja ofrece una alianza entre varias ciudades?",
+        opciones: {
+            A: "Cada ciudad lucha por separado.",
+            B: "Se eliminan todos los conflictos.",
+            C: "Pierden sus recursos.",
+            D: "Pueden unir sus recursos y fuerzas."
+        },
+        correcta: "D"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Revancha",
+        pregunta: "¿Qué acontecimiento fortaleció el poder de Tenochtitlan y sus aliados?",
+        opciones: {
+            A: "La derrota de Azcapotzalco.",
+            B: "La caída de los olmecas.",
+            C: "La fundación de Cholula.",
+            D: "La llegada de los españoles."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Revancha",
+        pregunta: "¿Qué enseñanza representa la formación de la Triple Alianza?",
+        opciones: {
+            A: "Que competir siempre es mejor.",
+            B: "Que la unión y la cooperación pueden dar fuerza.",
+            C: "Que es mejor evitar los acuerdos.",
+            D: "Que ninguna ciudad necesita aliados."
+        },
+        correcta: "B"
+    }
+
+];
+
+// Banco de preguntas que se utilizará actualmente
+let preguntasActuales = preguntas;
+
+// Identificar si estamos en la revancha
+let esRevancha = false;
 // Pregunta que se está mostrando
 let preguntaActual = 0;
 
 function mostrarPregunta() {
 
-    const pregunta = preguntas[preguntaActual];
+    const pregunta = preguntasActuales[preguntaActual];
 
     // Número de pregunta
     document.getElementById("numeroPregunta").textContent =
@@ -393,7 +497,7 @@ function mostrarPregunta() {
 
 function actualizarEtapa() {
 
-    const etapaActual = preguntas[preguntaActual].etapa;
+    const etapaActual = preguntasActuales[preguntaActual].etapa;
 
     // Identificar las tres etapas
     const etapas = [
@@ -432,7 +536,7 @@ function comprobarRespuesta(opcionElegida) {
     preguntaRespondida = true;
 
     // Obtener la respuesta correcta de la pregunta actual
-    const respuestaCorrecta = preguntas[preguntaActual].correcta;
+    const respuestaCorrecta = preguntasActuales[preguntaActual].correcta;
 
     const esCorrecta = opcionElegida === respuestaCorrecta;
 
@@ -491,7 +595,7 @@ botonSiguiente.addEventListener("click", () => {
     preguntaActual++;
 
     // Si todavía hay preguntas
-    if (preguntaActual < preguntas.length) {
+    if (preguntaActual < preguntasActuales.length) {
 
         preguntaRespondida = false;
 
@@ -529,5 +633,46 @@ opcionesRespuesta.forEach(opcion => {
         comprobarRespuesta(opcionElegida);
 
     });
+
+});
+// ==========================================
+// INICIAR REVANCHA
+// ==========================================
+
+botonRevancha.addEventListener("click", () => {
+
+    // Activar modo revancha
+    esRevancha = true;
+
+    // Cambiar al banco de 6 preguntas
+    preguntasActuales = preguntasRevancha;
+
+    // Reiniciar el contador de preguntas
+    preguntaActual = 0;
+
+    // Permitir que continúe la batalla
+    batallaTerminada = false;
+    preguntaRespondida = false;
+
+    // Cerrar pantalla de resultados
+    document.getElementById("pantallaResultado").hidden = true;
+
+    // Ocultar botón de revancha
+    botonRevancha.hidden = true;
+
+    // Preparar las opciones
+    opcionesRespuesta.forEach(opcion => {
+
+        opcion.disabled = false;
+
+        opcion.classList.remove("correcta", "incorrecta");
+
+    });
+
+    // Ocultar botón siguiente
+    botonSiguiente.hidden = true;
+
+    // Mostrar primera pregunta de revancha
+    mostrarPregunta();
 
 });
