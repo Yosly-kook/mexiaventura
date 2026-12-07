@@ -656,7 +656,7 @@ window.addEventListener('keydown', (evento) => {
 window.addEventListener('keyup', (evento) => {
     teclas[evento.code] = false;
 });
-let velocidad = 7;
+let velocidad = 5;
 const reloj = new THREE.Clock();
 
 window.addEventListener('keydown', (evento) => {
@@ -795,7 +795,6 @@ function actualizarCronometro(delta) {
     cronometro.textContent =
         `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
 }
-
 // ======================================
 // 12. ANIMACIÓN
 // ======================================
@@ -804,17 +803,19 @@ function animar() {
 
     requestAnimationFrame(animar);
 
-    const delta = Math.minreloj.getDelta();
+    // Obtener el tiempo transcurrido entre fotogramas
+    const delta = reloj.getDelta();
 
-actualizarMovimiento(delta);
-actualizarCamara();
-actualizarCronometro(delta);
+    actualizarMovimiento(delta);
+    actualizarCamara();
+    actualizarCronometro(delta);
 
     piezas.forEach((pieza) => {
 
         if (pieza.userData.recolectada) return;
 
         pieza.rotation.y += delta * 0.5;
+
         pieza.position.y = 0.85 + Math.sin(
             performance.now() * 0.002 + pieza.userData.indice
         ) * 0.12;
@@ -825,7 +826,6 @@ actualizarCronometro(delta);
 }
 
 animar();
-
 // ======================================
 // 13. ADAPTAR A LA VENTANA
 // ======================================
