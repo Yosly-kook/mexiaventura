@@ -1,853 +1,645 @@
-// EXPLORADORES DE TEOTIHUACÁN — Día 1
-// Controles: ← → o A/D para moverse; ESPACIO/↑ para saltar.
+ // ==========================================
+ // 1. MENÚ Y BIENVENIDA CINEMATOGRÁFICA
+ // ==========================================
 
-const menu = document.getElementById("menu");
-const game = document.getElementById("game");
-const pauseScreen = document.getElementById("pauseScreen");
-const winScreen = document.getElementById("winScreen");
-const underworldScreen = document.getElementById("underworldScreen");
-const underworldFactTitle = document.getElementById("underworldFactTitle");
-const underworldFact = document.getElementById("underworldFact");
-const world = document.getElementById("world");
-const viewport = document.getElementById("viewport");
-const player = document.getElementById("player");
-const itemsLayer = document.getElementById("itemsLayer");
+ let narracionIntro = null;
+ function iniciarJuego() {
+    // LÍNEA DE SEGURIDAD: Asegurar que la ventana de salir esté cerrada al iniciar
+    const ventana = document.getElementById("ventanaSalir");
+    if (ventana) {
+        ventana.style.display = "none";
+    }
+     const pantallaInicio = document.getElementById("pantallaInicio");
+     const bienvenida = document.getElementById("escenaBienvenida");
+     const texto = document.getElementById("textoNarracion");
+     const botonExplorar = document.getElementById("botonExplorar");
+     const botonOmitir = document.getElementById("botonOmitirIntro");
 
-const hud = {
-  lives: document.getElementById("lives"),
-  score: document.getElementById("score"),
-  fragments: document.getElementById("fragments"),
-  finalScore: document.getElementById("finalScore")
+// Ocultar el menú y mostrar la bienvenida original
+pantallaInicio.style.display = "none";
+bienvenida.style.display = "flex";
+
+// Ocultar continuar mientras habla, pero dejar visible omitir
+if (botonExplorar) botonExplorar.style.display = "none";
+if (botonOmitir) botonOmitir.style.display = "inline-block";
+    
+  // Mostrar el texto original de la bienvenida
+  texto.textContent = "Prepárate para viajar al pasado, descubrir las grandes civilizaciones de México y conocer los acontecimientos que marcaron nuestra historia. ¿Estás listo para comenzar esta aventura?";
+
+
+const vozPersonaje = document.getElementById("vozPersonaje");
+const videoBienvenida = document.getElementById("videoBienvenida");
+const personajeIntro = document.getElementById("personajeIntro");
+
+// Mostrar el video y ocultar la imagen fija
+if (videoBienvenida) {
+    videoBienvenida.style.display = "block";
+    videoBienvenida.loop = false;
+    videoBienvenida.muted = true;
+}
+
+if (personajeIntro) {
+    personajeIntro.style.display = "none";
+}
+
+// Preparar y reproducir la voz
+if (vozPersonaje) {
+    vozPersonaje.pause();
+    vozPersonaje.currentTime = 0;
+
+    
+vozPersonaje.onended = function () {
+    if (videoBienvenida) {
+        videoBienvenida.pause();
+    }
+
+    if (botonExplorar) {
+        botonExplorar.style.display = "inline-block";
+    }
 };
 
-const WORLD_WIDTH = 4800;
-const PLAYER_WIDTH = 62;
-const GROUND_BOTTOM = 22; // porcentaje aproximado del alto del mundo
-const GRAVITY = 0.72;
-const JUMP_POWER = -14.5;
-const SPEED = 4.2;
 
-let x = 100;
-let y = 0;
-let velocityY = 0;
-let onGround = true;
-let cameraX = 0;
-let score = 0;
-let lives = 3;
-let fragments = 0;
-let running = false;
-let paused = false;
-let animationId = null;
-let keys = {};
-let touchLeft = false;
-let touchRight = false;
-let touchJump = false;
-let items = [];
-let hazards = [];
-let damageCooldown = 0;
-let projectiles = [];
-let enemy = null;
-let enemyFireTimer = 180; // 2.5 segundos
-let discoveryTimer = null;
-// CRONÓMETRO DE LA AVENTURA
-let timerRemaining = 20 * 60;
-let timerInterval = null;
-let discoveryPaused = false;
-let evaluationIndex = 0;
-let evaluationCorrect = 0;
-let evaluationAnswered = false;
-let evaluationStarted = false;
-const discoveryCard = document.getElementById("discoveryCard");
-const discoveryTitle = document.getElementById("discoveryTitle");
-const discoveryFact = document.getElementById("discoveryFact");
-const discoveryPoints = document.getElementById("discoveryPoints");
+    // Reproducir el video mientras habla el personaje
+    if (videoBienvenida) {
+        videoBienvenida.currentTime = 0;
 
+        videoBienvenida.play().catch(function (error) {
+            console.error("No se pudo reproducir el video:", error);
+        });
+    }
 
+    // La voz sigue siendo el audio principal
+    vozPersonaje.play().catch(function (error) {
+        console.error("No se pudo reproducir la voz:", error);
 
-function showUnderworldScreen() {
-  running = false;
-  clearInterval(timerInterval);
-  cancelAnimationFrame(animationId);
+        if (videoBienvenida) {
+            videoBienvenida.pause();
+        }
 
-  clearTimeout(discoveryTimer);
-  discoveryCard.classList.add("hidden");
-
-  const randomFact =
-    underworldFacts[Math.floor(Math.random() * underworldFacts.length)];
-
-  underworldFactTitle.textContent = randomFact.title;
-  underworldFact.textContent = randomFact.fact;
-
-  underworldScreen.classList.remove("hidden");
-}
-function groundY() {
-  return viewport.clientHeight * 0.78 - 105;
-}
-
-function buildItems() {
-  items = [];
-  itemsLayer.innerHTML = "";
-
-  const discoveries = [
-    { x: 450, height: 110, image: "pluma_preciosa.png", name: "Pluma preciosa",
-      fact: "Las plumas de aves vistosas fueron apreciadas en Mesoamérica para adornos y vestimentas ceremoniales." },
-    { x: 1350, height: 135, image: "maiz.png", name: "Mazorca de maíz",
-      fact: "El maíz fue uno de los cultivos fundamentales para la alimentación de los pueblos mesoamericanos." },
-    { x: 2200, height: 115, image: "concha.png", name: "Concha de intercambio",
-      fact: "Las conchas marinas podían circular como bienes valiosos en redes de intercambio entre distintas regiones." },
-    { x: 3100, height: 135, image: "obsidiana.png", name: "Pieza de obsidiana",
-      fact: "La obsidiana es un vidrio volcánico que se trabajaba para fabricar herramientas y objetos ceremoniales." },
-    { x: 3950, height: 120, image: "vasija.png", name: "Vasija ceremonial",
-      fact: "La cerámica se utilizaba para preparar, almacenar y servir alimentos, además de cumplir funciones rituales." }
-  ];
-
-  discoveries.forEach((item, index) => {
-    const el = document.createElement("div");
-    el.className = "collectible treasure-item";
-    const img = document.createElement("img");
-    img.src = "assets/" + item.image;
-    img.alt = item.name;
-    el.appendChild(img);
-    el.title = item.name;
-    el.style.left = item.x + "px";
-    el.style.bottom = `calc(12% + ${item.height}px)`;
-    el.style.animationDelay = (index * -0.2) + "s";
-    itemsLayer.appendChild(el);
-    items.push({ x: item.x, height: item.height, type: "fragment",
-      name: item.name, fact: item.fact, el, collected: false });
-  });
-}
-
-
-// CREAR TRAMPAS Y GUARDIÁN
-function buildHazards() {
-  hazards = [];
-  projectiles = [];
-  enemy = null;
-  enemyFireTimer = 150;
-
-  const traps = [760, 1750, 2700, 3650, 4300];
-
-  traps.forEach(position => {
-    const el = document.createElement("div");
-    el.className = "hazard obsidian-spikes";
-
-    const img = document.createElement("img");
-    img.src = "assets/trampa_obsidiana_grande.png";
-    img.alt = "Trampa de puntas de obsidiana";
-
-    el.appendChild(img);
-    el.style.left = position + "px";
-
-    itemsLayer.appendChild(el);
-    hazards.push({
-      x: position,
-      el
+        if (botonExplorar) {
+            botonExplorar.style.display = "inline-block";
+        }
     });
-  });
+} else {
+    console.error("No se encontró el audio vozPersonaje.");
 
-  // GUERRERO ESTÁTICO
-  const guardian = document.createElement("div");
-  guardian.className = "obsidian-guardian";
-
-  const guardianImg = document.createElement("img");
-  guardianImg.src = "assets/guerrero_teotihuacano.png";
-  guardianImg.alt = "Guerrero teotihuacano";
-
-  guardian.appendChild(guardianImg);
-
-  const enemyX = 3300;
-  guardian.style.left = enemyX + "px";
-
-  itemsLayer.appendChild(guardian);
-
-  enemy = {
-    x: enemyX,
-    el: guardian
-  };
+    if (botonExplorar) {
+        botonExplorar.style.display = "inline-block";
+    }
 }
 
+     // Animar la aparición de la escena y del personaje
+     if (typeof gsap !== "undefined") {
+         gsap.fromTo(".contenido-bienvenida",
+             { opacity: 0 },
+             { opacity: 1, duration: 1.2 }
+         );
 
-function fireObsidianDart() {
-  if (!enemy) return;
+         gsap.fromTo("#personaje-bienvenida",
+             { opacity: 0, x: -100, scale: 0.85 },
+             { opacity: 1, x: 0, scale: 1, duration: 1.3, delay: 0.3 }
+         );
 
-  const dart = document.createElement("div");
-  dart.className = "obsidian-dart";
+         gsap.fromTo(".dialogo-bienvenida",
+             { opacity: 0, y: 25 },
+             { opacity: 1, y: 0, duration: 1, delay: 0.6 }
+         );
+     }
 
-  const img = document.createElement("img");
-  img.src = "assets/flecha_obsidiana.png";
-  img.alt = "Flecha de obsidiana";
+ }
 
-  dart.appendChild(img);
-  dart.style.left = (enemy.x - 25) + "px";
+ // Omitir la narración y mostrar el botón para continuar
+ const botonOmitirIntro = document.getElementById("botonOmitirIntro");
+ const botonExplorarIntro = document.getElementById("botonExplorar");
 
-  itemsLayer.appendChild(dart);
+ if (botonOmitirIntro) {
+     botonOmitirIntro.addEventListener("click", function () {
+        
+        const voz = document.getElementById("vozPersonaje");
 
-  projectiles.push({
-    x: enemy.x - 25,
-    el: dart
-  });
+if (voz) {
+    voz.pause();
+    voz.currentTime = 0;
 }
+const video = document.getElementById("videoBienvenida");
 
-function updateProjectiles() {
-  if (!enemy) return;
-
-  enemyFireTimer--;
-
-  if (enemyFireTimer <= 0) {
-    fireObsidianDart();
-    enemyFireTimer = 150;
-  }
-
-  const playerCenter = x + PLAYER_WIDTH / 2;
-
-  for (let i = projectiles.length - 1; i >= 0; i--) {
-    const arrow = projectiles[i];
-
-    arrow.x -= 7;
-    arrow.el.style.left = arrow.x + "px";
-
-    const closeX = Math.abs(playerCenter - arrow.x) < 38;
-    const closeY = y < 95;
-
-    if (closeX && closeY && damageCooldown <= 0) {
-
-// DATOS HISTÓRICOS DEL INFRAMUNDO
-const underworldFacts = [
-  {
-    title: "El misterio de las cuevas",
-    fact: "En distintas tradiciones mesoamericanas, las cuevas se relacionaban con el origen de la vida y la fertilidad. En Teotihuacán también se han encontrado espacios subterráneos de importancia ritual."
-  },
-  {
-    title: "Los colores de los murales",
-    fact: "Los habitantes de Teotihuacán decoraron edificios con murales de colores. Sus pinturas nos permiten conocer aspectos de sus actividades y creencias."
-  },
-  {
-    title: "El valor de la obsidiana",
-    fact: "La obsidiana era un vidrio volcánico muy apreciado. Se utilizaba para fabricar herramientas y participaba en las redes de intercambio."
-  },
-  {
-    title: "Una ciudad monumental",
-    fact: "Teotihuacán fue una de las grandes ciudades de Mesoamérica. Sus enormes pirámides y avenidas muestran una organización urbana impresionante."
-  },
-  {
-    title: "Las prácticas funerarias",
-    fact: "Los entierros y las ofrendas encontrados por los arqueólogos ayudan a investigar las costumbres y creencias de los antiguos habitantes."
-  }
-];
-
-function showUnderworldScreen() {
-  running = false;
-  cancelAnimationFrame(animationId);
-
-  clearTimeout(discoveryTimer);
-  discoveryCard.classList.add("hidden");
-
-  const randomFact =
-    underworldFacts[Math.floor(Math.random() * underworldFacts.length)];
-
-  underworldFactTitle.textContent = randomFact.title;
-  underworldFact.textContent = randomFact.fact;
-
-  underworldScreen.classList.remove("hidden");
+if (video) {
+    video.pause();
+    video.currentTime = 0;
 }
+         if (botonExplorarIntro) {
+             botonExplorarIntro.style.display = "inline-block";
+         }
+     });
+ }
 
-      damagePlayer();
-      arrow.el.remove();
-      projectiles.splice(i, 1);
-      continue;
+ // Pasar de la bienvenida al mapa
+ if (botonExplorarIntro) {
+     botonExplorarIntro.addEventListener("click", function () {
+        const voz = document.getElementById("vozPersonaje");
+
+if (voz) {
+    voz.pause();
+    voz.currentTime = 0;
+}
+         const bienvenida = document.getElementById("escenaBienvenida");
+         const mapa = document.getElementById("pantallaMapa");
+
+         if (typeof gsap !== "undefined") {
+             gsap.to(bienvenida, {
+                 opacity: 0,
+                 duration: 0.7,
+                 onComplete: function () {
+                     bienvenida.style.display = "none";
+                     bienvenida.style.opacity = "1";
+                     mapa.style.display = "block";
+
+                     gsap.fromTo(mapa,
+                         { opacity: 0 },
+                         { opacity: 1, duration: 1 }
+                     );
+                 }
+             });
+         } else {
+             bienvenida.style.display = "none";
+             mapa.style.display = "block";
+         }
+     });
+ }
+
+// ==========================================
+// 2. EFECTO DE PARTÍCULAS AL HACER CLIC
+// ==========================================
+document.addEventListener("click", function(event) {
+    // Solo generar particulas en la pantalla de inicio
+    const pantallaInicio = document.getElementById("pantallaInicio");
+    if (pantallaInicio.style.display === "none") return;
+
+    const figuras = ["✦", "✧", "◇", "◆", "⬡", "❖", "◈", "☽", "◉"];
+    for (let i = 0; i < 7; i++) {
+        const decoracion = document.createElement("div");
+        decoracion.classList.add("decoracion");
+        
+        const figuraAleatoria = figuras[Math.floor(Math.random() * figuras.length)];
+        decoracion.textContent = figuraAleatoria;
+
+        const movimientoX = (Math.random() - 0.5) * 160;
+        const movimientoY = (Math.random() - 0.5) * 120;
+
+        decoracion.style.setProperty("--movimiento-x", movimientoX + "px");
+        decoracion.style.setProperty("--movimiento-y", movimientoY + "px");
+        decoracion.style.left = event.clientX + movimientoX + "px";
+        decoracion.style.top = event.clientY + movimientoY + "px";
+
+        document.getElementById("decoraciones").appendChild(decoracion);
+
+        setTimeout(function() {
+            decoracion.remove();
+        }, 1800);
+    }
+});
+
+
+// ==========================================
+// 3. INFORMACIÓN DE LOS NIVELES
+// ==========================================
+
+const niveles = {
+    1: {
+        titulo: "El auge de la cultura olmeca",
+        fecha: "1200–400 a.n.e.(fecha aproximada)",
+        texto: "Los olmecas construyeron centros ceremoniales, cultivaron maíz y crearon esculturas monumentales incluidas las famosas cabezas colosales. Su cultura influyó en otros pueblos mesoamericanos.",
+        factTitle: "✦ DATO LEGENDARIO ✦",
+        dato: "Son considerados una de las primeras grandes civilizaciones mesoamericanas.",
+        imagen: "img/olmeca.png"
+    },
+    2: {
+        titulo: "El esplendor de Teotihuacán",
+        fecha: "100–650 d.n.e.(fecha aproximado)",
+        texto: "Teotihuacán fue una gran ciudad con impresionantes pirámides, barrios organizados y extensas redes comerciales que conectaban distintas regiones.",
+        factTitle: "✦ DATO LEGENDARIO ✦",
+        dato: "Su nombre en náhuatl suele interpretarse como <<Lugar donde fueron hechos los dioses>>.",
+        imagen: "img/teoticuacán.png"
+    },
+    3: {
+        titulo: "La transformación de las ciudades mayas",
+        fecha: "800–900 d.n.e.",
+        texto: "Numerosas ciudades mayas de las tierras bajas del sur perdieron población y poder. Las sequías, los conflictos y otros factores contribuyeron a estos cambios.",
+        factTitle: "✦ DATO LEGENDARIO ✦",
+        dato: "La civilización maya no desapareció: sus pueblos y culturas continúan vivos.",
+        imagen: "img/maya.png"
+    },
+    4: {
+        titulo: "La fundación de Tenochtitlan",
+        fecha: "1325 d.n.e.(fecha tradicional)",
+        texto: "Los mexicas fundaron México-Tenochtitlan en un islote del lago de Texcoco. La tradición relata la señal de un águila sobre un nopal como símbolo de su destino.",
+        factTitle: "✦ DATO LEGENDARIO ✦",
+        dato: "La ciudad se convirtió en un importante centro político y económico de un poderoso imperio.",
+        imagen: "img/fundación.png"
+    },
+    5: {
+        titulo: "La Triple Alianza",
+        fecha: "1428 d.n.e.",
+        texto: "Tenochtitlán, Texcoco y Tlacopan formaron una alianza política y militar que cambió el rumbo de Mesoamérica. Juntos derrotaron a Azcapotzalco y comenzaron a expandir su influencia sobre numerosos pueblos.",
+        factTitle: "✦ DATO LEGENDARIO ✦",
+        dato: "Aunque las tres ciudades formaban una alianza, Tenochtitlán llegó a ejercer una posición dominante.",
+        imagen: "img/Talianza.png"
+        
+    },
+    7: {
+        titulo: "La alianza de Tlaxcala",
+        fecha: "Septiembre de 1519",
+        texto: "Tras enfrentamientos con los españoles, los tlaxcaltecas establecieron una alianza con Hernán Cortés y participaron en las campañas contra los mexicas.",
+        factTitle: "✦ CLAVE HISTÓRICA ✦",
+        dato: "La Conquista involucró alianzas indígenas, rivalidades políticas y diversos intereses.",
+        imagen: "img/alianza.png"
+    },
+    8: {
+        titulo: "El encuentro en Tenochtitlan",
+        fecha: "8 de noviembre de 1519",
+        texto: "Moctezuma Xocoyotzin recibió a Hernán Cortés en la capital mexica. El encuentro dio paso a una relación tensa que pronto se transformaría en conflicto.",
+        factTitle: "✦ CLAVE HISTÓRICA ✦",
+        dato: "Tenochtitlan impresionó por sus calzadas, canales y grandes construcciones.",
+        imagen: "img/encuentro.png"
+    },
+    9: {
+        titulo: "La matanza en el Templo Mayor",
+        fecha: "Mayo de 1520",
+        texto: "Durante la fiesta de Tóxcatl, las tropas de Pedro de Alvarado atacaron a participantes mexicas, provocando una grave crisis y aumentó la resistencia contra los españoles.",
+        factTitle: "✦ CLAVE HISTÓRICA ✦",
+        dato: "El ataque agravó el conflicto dentro de Tenochtitlan.",
+        imagen: "img/matanza.png"
+    },
+    10: {
+        titulo: "La Noche Triste",
+        fecha: "30 de junio–1 de julio de 1520",
+        texto: "Los españoles y sus aliados intentaron escapar de Tenochtitlan durante la noche, pero fueron descubiertos mientras cruzaban las calzadas y sufrieron grandes pérdidas.",
+        factTitle: "✦ CLAVE HISTÓRICA ✦",
+        dato: "Cuitláhuac asumió el liderazgo mexica tras la muerte de Moctezuma.",
+        imagen:"img/nochetriste.png"
+    },
+    11: {
+        titulo: "La caída de Tenochtitlan",
+        fecha: "13 de agosto de 1521",
+        texto: "Después de un asedio por tierra y agua, las fuerzas españolas y sus aliados indígenas conquistaron Tenochtitlan. Las epidemias, la falta de alimentos y los combates contribuyeron a la caída. Cuauhtémoc fue capturado.",
+        factTitle: "✦ FINAL DE CAMPAÑA ✦",
+        dato: "La caída de Tenochtitlan puso fin al Imperio Mexica e inició la colonización española, transformando radicalmente la región.",
+        imagen: "img/Caída.png"
+    }
+};
+
+
+
+
+// ==========================================
+// 4. FUNCIONES PARA EL MODAL
+// ==========================================
+function abrirNivel(numero) {
+
+    // Si se presiona la estrella del bonus
+    if (numero === 6) {
+        window.location.href = "Niveles/Bonus/Index.html";
+        return;
     }
 
-    if (arrow.x < cameraX - 100 || arrow.x < 0) {
-      arrow.el.remove();
-      projectiles.splice(i, 1);
+    const nivel = niveles[numero];
+    if (!nivel) return;
+
+    window.nivelSeleccionado = numero;
+
+    document.getElementById("tituloNivel").textContent = nivel.titulo;
+    document.getElementById("fechaNivel").textContent = nivel.fecha;
+    document.getElementById("textoNivel").textContent = nivel.texto;
+    document.getElementById("datoNivel").textContent = nivel.dato;
+    document.getElementById("tituloFact").textContent =
+        nivel.factTitle || "✦ DATO HISTÓRICO ✦";
+
+    const imgNivel = document.getElementById("imagenNivel");
+
+    if (imgNivel) {
+        imgNivel.src = nivel.imagen || "";
     }
-  }
+
+    document.getElementById("modal").classList.add("activo");
 }
 
-
-
-
-  
-
-
-function damagePlayer() {
-  if (damageCooldown > 0) return;
-
-  lives--;
-  damageCooldown = 90;
-  x = Math.max(0, x - 65);
-
-  player.classList.add("hurt");
-  updateHud();
-  function updateTimerDisplay() {
-  const minutes = Math.floor(timerRemaining / 60);
-  const seconds = timerRemaining % 60;
-
-  document.getElementById("gameTimer").textContent =
-    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+function cerrarNivel() {
+    document.getElementById("modal").classList.remove("activo");
 }
 
-function startGameTimer() {
-  clearInterval(timerInterval);
+// CERRAR AL HACER CLIC FUERA
+const modalNivel = document.getElementById("modal");
+if (modalNivel) {
+    modalNivel.addEventListener("click", function(event) {
+        if (event.target === this) {
+            cerrarNivel();
+        }
+    });
+}
 
-  timerRemaining = 20 * 60;
-  updateTimerDisplay();
+ // ==========================================
+ // 5. CONTROL DE SALIDA Y VIDEO FINAL
+ // ==========================================
 
-  timerInterval = setInterval(() => {
-    if (paused || discoveryPaused) return;
+const botonSalir = document.getElementById("botonSalir");
+const ventanaSalir = document.getElementById("ventanaSalir");
+const botonQuedarse = document.getElementById("botonQuedarse");
+const confirmarSalir = document.getElementById("confirmarSalir");
 
-    timerRemaining--;
-    updateTimerDisplay();
+const escenaDespedida = document.getElementById("escenaDespedida");
+const videoFinal = document.getElementById("videoDespedidaPablito");
 
-    if (timerRemaining <= 0) {
-      clearInterval(timerInterval);
-      showUnderworldScreen();
+// Abrir la ventana de confirmación
+if (botonSalir && ventanaSalir) {
+    botonSalir.addEventListener("click", function(event) {
+        event.stopPropagation();
+        ventanaSalir.style.display = "flex";
+    });
+}
+
+// Cerrar la confirmación y continuar jugando
+if (botonQuedarse && ventanaSalir) {
+    botonQuedarse.addEventListener("click", function() {
+        ventanaSalir.style.display = "none";
+    });
+}
+
+// Confirmar salida y reproducir únicamente el video final
+if (confirmarSalir && ventanaSalir && escenaDespedida && videoFinal) {
+    confirmarSalir.addEventListener("click", async function() {
+        detenerTodaLaMusica();
+
+        // Cerrar la ventana de confirmación
+        ventanaSalir.style.display = "none";
+
+        // Ocultar las pantallas del juego
+        const elementosOcultar = [
+            "pantallaInicio",
+            "escenaBienvenida",
+            "pantallaMapa"
+        ];
+
+        elementosOcultar.forEach(function(id) {
+            const elemento = document.getElementById(id);
+            if (elemento) {
+                elemento.style.display = "none";
+            }
+        });
+
+        // Detener el audio de bienvenida
+        const vozBienvenida = document.getElementById("vozPersonaje");
+        if (vozBienvenida) {
+            vozBienvenida.pause();
+            vozBienvenida.currentTime = 0;
+        }
+        // Detener la música y los audios del juego
+        document.querySelectorAll("audio").forEach(function(audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+
+        // Detener los videos anteriores, excepto la despedida
+        document.querySelectorAll("video").forEach(function(video) {
+            if (video.id !== "videoDespedidaPablito") {
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+
+        // Cancelar cualquier voz del navegador
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        // Mostrar únicamente la escena del video
+        escenaDespedida.style.display = "flex";
+        escenaDespedida.style.opacity = "1";
+
+        // Preparar el video desde el principio
+        videoFinal.pause();
+        videoFinal.currentTime = 0;
+        videoFinal.loop = false;
+        videoFinal.controls = false;
+        videoFinal.muted = false;
+        videoFinal.playsInline = true;
+        videoFinal.style.display = "block";
+
+        // Reproducir la despedida
+        try {
+            await videoFinal.play();
+        } catch (error) {
+            console.error("No se pudo reproducir el video final:", error);
+        }
+    });
+}
+
+// ==========================================
+// 6. EFECTO CANVAS DE HOJAS VERDES CAYENDO
+// ==========================================
+let canvasHojas = null;
+let ctxHojas = null;
+let widthHojas = 0, heightHojas = 0;
+let arrayHojas = [];
+const cantidadHojas = 30; // Cantidad de hojas en pantalla
+
+// Paleta de tonos verdes mesoamericanos
+const coloresHojasVerdes = ['#2e8b57', '#228b22', '#32cd32', '#10b981', '#006400'];
+
+function initHojasCanvas() {
+    canvasHojas = document.getElementById('leaf-canvas');
+    if (!canvasHojas) return;
+
+    ctxHojas = canvasHojas.getContext('2d');
+    const contenedor = document.getElementById('pantallaMapa');
+    
+    widthHojas = contenedor ? contenedor.clientWidth : window.innerWidth;
+    heightHojas = contenedor ? contenedor.clientHeight : window.innerHeight;
+    
+    canvasHojas.width = widthHojas;
+    canvasHojas.height = heightHojas;
+    arrayHojas = [];
+
+    for (let i = 0; i < cantidadHojas; i++) {
+        arrayHojas.push({
+            x: Math.random() * widthHojas,
+            y: Math.random() * heightHojas - heightHojas,
+            size: Math.random() * 12 + 8,
+            color: coloresHojasVerdes[Math.floor(Math.random() * coloresHojasVerdes.length)],
+            speedY: Math.random() * 3 + 2,
+            speedX: Math.random() * 1.5 - 0.75,
+            rotation: Math.random() * 360,
+            rotationSpeed: Math.random() * 1.5 - 0.75,
+            oscillation: Math.random() * 0.02 + 0.01,
+            phase: Math.random() * Math.PI * 2
+        });
     }
-  }, 1000);
-}
-if (lives <= 0) {
-  showUnderworldScreen();
 }
 
- 
+function dibujaHoja(l) {
+    if (!ctxHojas) return;
+    ctxHojas.save();
+    const currentX = l.x + Math.sin(l.phase) * 25;
+    ctxHojas.translate(currentX, l.y);
+    ctxHojas.rotate(l.rotation * Math.PI / 180);
+
+    ctxHojas.fillStyle = l.color;
+    ctxHojas.beginPath();
+    ctxHojas.moveTo(0, 0);
+    ctxHojas.quadraticCurveTo(l.size, -l.size, 0, -l.size * 2);
+    ctxHojas.quadraticCurveTo(-l.size, -l.size, 0, 0);
+    ctxHojas.fill();
+
+    ctxHojas.restore();
 }
 
-
-function checkHazards() {
-  if (damageCooldown > 0) return;
-
-  hazards.forEach(hazard => {
-    const playerLeft = x;
-    const playerRight = x + PLAYER_WIDTH;
-
-    const trapLeft = hazard.x;
-    const trapRight = hazard.x + 90;
-
-    // Comprobar si Pablito está sobre la trampa horizontalmente
-    const overlapX =
-      playerRight > trapLeft &&
-      playerLeft < trapRight;
-
-    // Si está suficientemente cerca del suelo,
-    // las puntas pueden alcanzarlo.
-    const touchingSpikes = y < 75;
-
-    if (overlapX && touchingSpikes) {
-      damagePlayer();
-    }
-  });
-}
-
-
-
-
-// Decoración animada del escenario: aves, mariposas, banderines y habitantes.
-// Estos elementos son decorativos; no alteran colisiones ni la lógica de recolección.
-function buildAmbientScene() {
-  const layer = document.getElementById("ambientLayer");
-  if (!layer || layer.dataset.ready === "true") return;
-  layer.dataset.ready = "true";
-
-  const decorations = [
-    { emoji: "🦋", left: 250, top: "32%", className: "ambient-butterfly butterfly-a" },
-    { emoji: "🦋", left: 720, top: "48%", className: "ambient-butterfly butterfly-b" },
-    { emoji: "🦋", left: 1510, top: "35%", className: "ambient-butterfly butterfly-c" },
-    { emoji: "🦋", left: 2850, top: "42%", className: "ambient-butterfly butterfly-d" },
-    { emoji: "🐦", left: 3550, top: "17%", className: "ambient-bird bird-d" },
-    { emoji: "🌺", left: 4200, top: "74%", className: "ambient-flower flower-c" },
-    { emoji: "🐦", left: 560, top: "15%", className: "ambient-bird bird-a" },
-    { emoji: "🕊️", left: 1260, top: "22%", className: "ambient-bird bird-b" },
-    { emoji: "🐦", left: 1950, top: "18%", className: "ambient-bird bird-c" },
-    { emoji: "🌺", left: 930, top: "73%", className: "ambient-flower flower-a" },
-    { emoji: "🌼", left: 1680, top: "75%", className: "ambient-flower flower-b" },
-    { emoji: "🧺", left: 1130, top: "72%", className: "ambient-market market-a" },
-    { emoji: "🧑🏽‍🌾", left: 1190, top: "66%", className: "ambient-person person-a" },
-    { emoji: "🧑🏾‍🍳", left: 430, top: "66%", className: "ambient-person person-b" }
-  ];
-
-  decorations.forEach(item => {
-    const el = document.createElement("span");
-    el.className = item.className;
-    el.textContent = item.emoji;
-    el.style.left = item.left + "px";
-    el.style.top = item.top;
-    layer.appendChild(el);
-  });
-
-  // Banderines pequeños que se mueven con el viento.
-  [350, 1040, 1840, 2600, 3350, 4200].forEach((left, i) => {
-    const flag = document.createElement("span");
-    flag.className = "ambient-flag flag-" + i;
-    flag.style.left = left + "px";
-    flag.style.top = (i % 2 ? "28%" : "38%");
-    flag.textContent = "☀";
-    layer.appendChild(flag);
-  });
-}
-
-
-function resetGame() {
-  x = 100;
-  y = 0;
-  velocityY = 0;
-  onGround = true;
-  cameraX = 0;
-
-  score = 0;
-  lives = 3;
-  fragments = 0;
-
-  keys = {};
-evaluationIndex = 0;
-evaluationCorrect = 0;
-evaluationAnswered = false;
-evaluationStarted = false;
-
-document.getElementById("evaluationScreen").classList.add("hidden");
-  paused = false;
-  running = true;
-  damageCooldown = 0;
-  discoveryPaused = false;
-startGameTimer();
-
-  player.style.left = x + "px";
-  player.style.bottom = "12%";
-  player.classList.remove("facing-left", "jumping", "walking", "hurt");
-
-  buildItems();
-  buildHazards();
-  buildAmbientScene();
-  updateHud();
-
-  menu.classList.add("hidden");
-  pauseScreen.classList.add("hidden");
-  winScreen.classList.add("hidden");
-  underworldScreen.classList.add("hidden");
-  game.classList.remove("hidden");
-
-  cancelAnimationFrame(animationId);
-  loop();
-}
-
-
-
-function updateHud() {
-  hud.lives.textContent = lives;
-  hud.score.textContent = score;
-  hud.fragments.textContent = fragments + "/5";
-
-}
-// ACTUALIZAR EL CRONÓMETRO EN PANTALLA
-function updateTimerDisplay() {
-  const minutes = Math.floor(timerRemaining / 60);
-  const seconds = timerRemaining % 60;
-
-  document.getElementById("gameTimer").textContent =
-    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
-
-// INICIAR LOS 20 MINUTOS
-function startGameTimer() {
-  clearInterval(timerInterval);
-
-  timerRemaining = 20 * 60;
-  updateTimerDisplay();
-
-  timerInterval = setInterval(() => {
-    if (!running || paused || discoveryPaused) return;
-
-    timerRemaining--;
-    updateTimerDisplay();
-
-    if (timerRemaining <= 0) {
-      clearInterval(timerInterval);
-      showUnderworldScreen();
-    }
-  }, 1000);
-}
-
-function jump() {
-  if (!running || paused || !onGround) return;
-  velocityY = JUMP_POWER;
-  onGround = false;
-  player.classList.add("jumping");
-}
-function showDiscovery(item) {
-  const discoveryCard = document.getElementById("discoveryCard");
-  const discoveryTitle = document.getElementById("discoveryTitle");
-  const discoveryFact = document.getElementById("discoveryFact");
-  const discoveryPoints = document.getElementById("discoveryPoints");
-
-  if (!discoveryCard || !discoveryTitle || !discoveryFact || !discoveryPoints) {
-    console.error("Faltan elementos de la tarjeta de descubrimiento en HTML");
-    return;
-  }
-
-  clearTimeout(discoveryTimer);
-
-  discoveryTitle.textContent = "¡Encontraste " + item.name.toLowerCase() + "!";
-  discoveryFact.textContent = item.fact;
-  discoveryPoints.textContent = "+100 puntos";
-
-  discoveryCard.classList.remove("hidden");
-  discoveryCard.classList.remove("discovery-reveal");
-
-  void discoveryCard.offsetWidth;
-
-  discoveryCard.classList.add("discovery-reveal");
-
-  discoveryTimer = setTimeout(() => {
-    discoveryCard.classList.add("hidden");
-  }, 6000);
-}
-function collectNearby() {
-  const playerCenter = x + PLAYER_WIDTH / 2;
-
-  items.forEach(item => {
-    if (item.collected) return;
-
-    const closeX = Math.abs(playerCenter - item.x) < 48;
-    const closeY = Math.abs(y - item.height) < 60;
-
-    if (closeX && closeY) {
-      item.collected = true;
-
-      // Giro y chispas
-      item.el.classList.add("collecting");
-
-      fragments++;
-      score += 100;
-
-      // Mostrar la tarjeta después de la animación
-      setTimeout(() => {
-        item.el.remove();
-        showDiscovery(item);
-      }, 800);
-
-      if (fragments === 5) {
-        // Continúa hasta el altar.
-      }
-
-      updateHud();
-    }
-  });
-}
-
-
-function updatePlayer() {
-  const left = keys.ArrowLeft || keys.a || touchLeft;
-  const right = keys.ArrowRight || keys.d || touchRight;
-  if (left) {
-    x -= SPEED;
-    player.classList.add("facing-left");
-  }
-  if (right) {
-    x += SPEED;
-    player.classList.remove("facing-left");
-  }
-  x = Math.max(0, Math.min(WORLD_WIDTH - PLAYER_WIDTH, x));
-
-  if (!onGround) {
-    velocityY += GRAVITY;
-    y -= velocityY;
-    if (y <= 0) {
-      y = 0;
-      velocityY = 0;
-      onGround = true;
-      player.classList.remove("jumping");
-    }
-  }
-
-  player.style.left = x + "px";
-  player.style.bottom = `calc(12% + ${y}px)`;
-  player.classList.toggle("walking", !!(left || right) && onGround);
-  if (damageCooldown > 0) {
-  damageCooldown--;
-
-  if (damageCooldown === 0) {
-    player.classList.remove("hurt");
-  }
-}
-
-checkHazards();
-updateProjectiles();
-  collectNearby();
-
-  cameraX = Math.max(0, Math.min(WORLD_WIDTH - viewport.clientWidth, x - viewport.clientWidth * 0.35));
-  world.style.transform = `translateX(${-cameraX}px)`;
-
-  if (fragments === 5 && x > WORLD_WIDTH - 260 && !evaluationStarted) {
-  startEvaluation();
-}
-}
-
-function loop() {
-  if (!running || paused) return;
-  updatePlayer();
-  animationId = requestAnimationFrame(loop);
-}
-const evaluationQuestions = [
-  {
-    question: "¿Para qué se apreciaban las plumas de aves vistosas en Mesoamérica?",
-    options: [
-      "Para adornos y vestimentas ceremoniales",
-      "Para construir viviendas",
-      "Para cultivar maíz"
-    ],
-    answer: 0,
-    explanation: "Se utilizaban en adornos y vestimentas ceremoniales."
-  },
-  {
-    question: "¿Por qué era importante el maíz para los pueblos mesoamericanos?",
-    options: [
-      "Porque fabricaban herramientas con él",
-      "Porque era fundamental para su alimentación",
-      "Porque servía para construir templos"
-    ],
-    answer: 1,
-    explanation: "El maíz fue uno de los cultivos fundamentales para su alimentación."
-  },
-  {
-    question: "¿Qué podían representar las conchas marinas en las redes de intercambio?",
-    options: [
-      "Bienes valiosos",
-      "Armas de guerra",
-      "Material para escribir"
-    ],
-    answer: 0,
-    explanation: "Las conchas podían circular como bienes valiosos entre regiones."
-  },
-  {
-    question: "¿Qué es la obsidiana?",
-    options: [
-      "Una especie de madera",
-      "Un vidrio volcánico",
-      "Una piedra caliza"
-    ],
-    answer: 1,
-    explanation: "La obsidiana es un vidrio volcánico utilizado para fabricar herramientas y objetos ceremoniales."
-  },
-  {
-    question: "¿Qué funciones podía tener la cerámica?",
-    options: [
-      "Preparar, almacenar y servir alimentos, además de usos rituales",
-      "Únicamente construir caminos",
-      "Solamente fabricar ropa"
-    ],
-    answer: 0,
-    explanation: "La cerámica tenía usos cotidianos y también funciones rituales."
-  }
-];
-
-function startEvaluation() {
-  if (evaluationStarted) return;
-
-  evaluationStarted = true;
-  running = false;
-  cancelAnimationFrame(animationId);
-
-  evaluationIndex = 0;
-  evaluationCorrect = 0;
-
-  document.getElementById("evaluationScreen").classList.remove("hidden");
-  showEvaluationQuestion();
-}
-
-function showEvaluationQuestion() {
-  const question = evaluationQuestions[evaluationIndex];
-
-  evaluationAnswered = false;
-
-  document.getElementById("evaluationProgress").textContent =
-    `Pregunta ${evaluationIndex + 1} de ${evaluationQuestions.length}`;
-
-  document.getElementById("evaluationQuestion").textContent =
-    question.question;
-
-  document.getElementById("evaluationFeedback").textContent = "";
-
-  const optionsContainer = document.getElementById("evaluationOptions");
-  optionsContainer.innerHTML = "";
-
-  document.getElementById("evaluationNextBtn").classList.add("hidden");
-
-  question.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      if (evaluationAnswered) return;
-
-      evaluationAnswered = true;
-
-      if (index === question.answer) {
-        evaluationCorrect++;
-        document.getElementById("evaluationFeedback").textContent =
-          "¡Correcto! " + question.explanation;
-      } else {
-        document.getElementById("evaluationFeedback").textContent =
-          "Respuesta incorrecta. " + question.explanation;
-      }
-
-      document.getElementById("evaluationNextBtn").classList.remove("hidden");
+function animarHojasCanvas() {
+    if (!ctxHojas || !canvasHojas) return;
+    ctxHojas.clearRect(0, 0, widthHojas, heightHojas);
+
+    arrayHojas.forEach(l => {
+        l.y += l.speedY;
+        l.x += l.speedX;
+        l.rotation += l.rotationSpeed;
+        l.phase += l.oscillation;
+
+        if (l.y > heightHojas + 20) {
+            l.y = -30;
+            l.x = Math.random() * widthHojas;
+        }
+        dibujaHoja(l);
     });
 
-    optionsContainer.appendChild(button);
-  });
+    requestAnimationFrame(animarHojasCanvas);
 }
 
-function nextEvaluationQuestion() {
-  if (!evaluationAnswered) return;
-
-  evaluationIndex++;
-
-  if (evaluationIndex < evaluationQuestions.length) {
-    showEvaluationQuestion();
-  } else {
-    document.getElementById("evaluationScreen").classList.add("hidden");
-    evaluationStarted = false;
-
-    if (evaluationCorrect === evaluationQuestions.length) {
-      finishGame();
-    } else {
-      evaluationIndex = 0;
-      evaluationCorrect = 0;
-
-      document.getElementById("evaluationFeedback").textContent =
-        "Necesitas responder correctamente las cinco preguntas para entregar la ofrenda.";
-
-      document.getElementById("evaluationProgress").textContent =
-        "Evaluación no superada";
-
-      document.getElementById("evaluationQuestion").textContent =
-        "¡Repasa tus descubrimientos e inténtalo nuevamente!";
-
-      document.getElementById("evaluationOptions").innerHTML = "";
-
-      const retry = document.createElement("button");
-      retry.textContent = "VOLVER A INTENTAR";
-      retry.addEventListener("click", startEvaluation);
-
-      document.getElementById("evaluationOptions").appendChild(retry);
-      document.getElementById("evaluationScreen").classList.remove("hidden");
-      evaluationStarted = true;
+window.addEventListener('resize', () => {
+    if (canvasHojas && canvasHojas.offsetParent !== null) {
+        initHojasCanvas();
     }
-  }
-}
-function finishGame() {
-  running = false;
-  clearInterval(timerInterval);
-  hud.finalScore.textContent = score;
-  winScreen.classList.remove("hidden");
-  cancelAnimationFrame(animationId);
-}
-
-function pauseGame() {
-  if (!running) return;
-  paused = true;
-  pauseScreen.classList.remove("hidden");
-  cancelAnimationFrame(animationId);
-}
-
-function resumeGame() {
-  if (!running) return;
-  paused = false;
-  pauseScreen.classList.add("hidden");
-  loop();
-}
-
-document.getElementById("startBtn").addEventListener("click", resetGame);
-document.getElementById("evaluationNextBtn")
-  .addEventListener("click", nextEvaluationQuestion);
-document.getElementById("pauseBtn").addEventListener("click", pauseGame);
-document.getElementById("resumeBtn").addEventListener("click", resumeGame);
-document.getElementById("restartBtn").addEventListener("click", resetGame);
-document.getElementById("playAgainBtn").addEventListener("click", resetGame);
-document.getElementById("underworldRetryBtn")
-  .addEventListener("click", resetGame);
-
-document.addEventListener("keydown", event => {
-  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-  if (["ArrowLeft","ArrowRight","ArrowUp"," "].includes(event.key)) event.preventDefault();
-  keys[key] = true;
-  if (event.key === " " || event.key === "ArrowUp" || key === "w") jump();
-  if (event.key === "Escape" && !game.classList.contains("hidden")) {
-    paused ? resumeGame() : pauseGame();
-  }
 });
-document.addEventListener("keyup", event => {
-  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-  keys[key] = false;
-});
+// Pasar de la bienvenida al mapa
+    if (botonExplorarIntro) {
+        botonExplorarIntro.addEventListener("click", function () {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+            const bienvenida = document.getElementById("escenaBienvenida");
+            const mapa = document.getElementById("pantallaMapa");
+            if (typeof gsap !== "undefined") {
+                gsap.to(bienvenida, {
+                    opacity: 0,
+                    duration: 0.7,
+                    onComplete: function () {
+                        bienvenida.style.display = "none";
+                        bienvenida.style.opacity = "1";
+                        mapa.style.display = "block";
+                        
+                        // 🍃 AGREGAR ESTAS DOS LÍNEAS AQUÍ:
+                        initHojasCanvas();
+                        animarHojasCanvas();
 
-function holdButton(id, setter) {
-  const btn = document.getElementById(id);
-  const start = e => { e.preventDefault(); setter(true); };
-  const end = e => { e.preventDefault(); setter(false); };
-  btn.addEventListener("pointerdown", start);
-  ["pointerup","pointerleave","pointercancel"].forEach(type => btn.addEventListener(type, end));
+                        gsap.fromTo(mapa,
+                            { opacity: 0 },
+                            { opacity: 1, duration: 1 }
+                        );
+                    }
+                });
+            } else {
+                bienvenida.style.display = "none";
+                mapa.style.display = "block";
+                
+                // 🍃 Y AGREGAR ESTAS DOS LÍNEAS AQUÍ TAMBIÉN (POR SI NO CARGA GSAP):
+                initHojasCanvas();
+                animarHojasCanvas();
+            }
+        });
+    }
+    // ==========================================
+// CONTROL DE LOS BOTONES FLOTANTES DEL MAPA
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Botón Menú Principal (🏠)
+    const btnMenuPrincipal = document.querySelector(".btn-inicio");
+    if (btnMenuPrincipal) {
+        btnMenuPrincipal.addEventListener("click", (e) => {
+            e.preventDefault(); // Evita que salte como enlace vacío
+            
+            // Si ya tienes tu ventana de salida o quieres regresar directo al inicio:
+            const pantallaMapa = document.getElementById("pantallaMapa");
+            const pantallaInicio = document.getElementById("pantallaInicio");
+            
+            if (pantallaMapa) pantallaMapa.style.display = "none";
+            if (pantallaInicio) pantallaInicio.style.display = "flex";
+            
+            // Reiniciar estado de música si lo deseas
+            enPantallaInicio = true;
+            reproducirMusicaActual();
+        });
+    }
+// ==========================================
+// CONTROL DE LA VENTANA DE AJUSTES
+// ==========================================
+
+const btnAjustesMenu = document.querySelector(".btn-ajustes");
+
+if (btnAjustesMenu) {
+    btnAjustesMenu.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const modal = document.getElementById("modalAjustes");
+        const selectPistas = document.getElementById("selectPistas");
+
+        // Sincronizar el selector con la pista actual
+        if (selectPistas) {
+            selectPistas.value = indicePistaActual;
+        }
+
+
+        // Abrir la ventana de ajustes
+
+        if (modal) {
+            modal.classList.add("activo");
+        }
+    });
 }
-holdButton("leftBtn", value => touchLeft = value);
-holdButton("rightBtn", value => touchRight = value);
-document.getElementById("jumpBtn").addEventListener("pointerdown", event => {
-  event.preventDefault(); jump();
+
+    // 3. Botón Mis Logros (🏆)
+    const btnLogros = document.querySelector(".btn-logros");
+    if (btnLogros) {
+        btnLogros.addEventListener("click", (e) => {
+            e.preventDefault();
+            
+            // Aquí puedes programar que se abra una ventana con las estrellas acumuladas.
+        });
+    }
 });
+ // ==========================================
+// 7. CINEMÁTICA Y ACCESO AL NIVEL 1
+// ==========================================
 
-// Si agregas tu imagen, guárdala como assets/pablito.png.
-// El juego la detecta automáticamente; mientras tanto muestra un personaje provisional.
-const pablitoImage = new Image();
-pablitoImage.onload = () => player.classList.add("with-image");
-pablitoImage.onerror = () => console.info("Agrega assets/pablito.png para usar tu personaje.");
-pablitoImage.src = "assets/pablito.png";
-// INTRODUCCIÓN AUTOMÁTICA EN VIDEO
-const cinematicIntro = document.getElementById("cinematicIntro");
-const introVideo = document.getElementById("introVideo");
-const introSoundBtn = document.getElementById("introSoundBtn");
 
-function finishVideoIntro() {
-  cinematicIntro.classList.add("fade-out");
+function ajustarEscalaMapa() {
+    const contenedor = document.getElementById("mapaProporcional");
+    if (!contenedor) return; }
 
-  setTimeout(() => {
-    cinematicIntro.classList.add("hidden");
-    menu.classList.remove("hidden");
-  }, 1200);
-}
-
-// Al terminar el video aparece el menú
-introVideo.addEventListener("ended", finishVideoIntro);
-
-// Activar o desactivar el sonido
-introSoundBtn.addEventListener("click", () => {
-  introVideo.muted = !introVideo.muted;
-
-  introSoundBtn.textContent = introVideo.muted
-    ? "🔇 Activar sonido"
-    : "🔊 Silenciar";
-});
-
-// Reproducción automática
-introVideo.play().catch(error => {
-  console.warn("El navegador necesita iniciar el video manualmente:", error);
-  introSoundBtn.textContent = "▶ Reproducir introducción";
-  introSoundBtn.onclick = () => {
-    introVideo.muted = false;
-    introVideo.play();
-    introSoundBtn.textContent = "🔊 Silenciar";
-  };
-});
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");
 
-if (botonIniciarOlmeca) {
+if (botonIniciarOlmeca) 
 
     botonIniciarOlmeca.addEventListener("click", async function () {
        
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
+        console.log("Nivel seleccionado:", nivel);
 
         // ACCESO DIRECTO AL NIVEL 5
+        if (nivel === 4) {
+           cerrarNivel();
+            window.location.href = "Niveles/NivelCuatro/prueba3D.html";
+            return;
+           }
         if (nivel === 5) {
 
             // Cerrar la tarjeta del nivel
@@ -858,13 +650,22 @@ if (botonIniciarOlmeca) {
 
             return;
         }
+        // ACCESO DIRECTO AL NIVEL 2
+    if (nivel === 2) {
+    cerrarNivel();
+
+    window.location.href =
+        "Niveldos/exploradores_teotihuacan_actualizado/index.html";
+
+    return;
+    }
 
         // Mantener el acceso actual al Nivel 1
         if (nivel !== 1) {
             alert("¡Este nivel estará disponible muy pronto!");
             return;
         }
-
+ 
         // Comprobar que existen los elementos de la cinemática
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
             console.error("No se encontró el contenedor o el video.");
@@ -882,10 +683,12 @@ if (botonIniciarOlmeca) {
         // Cuando termine la cinemática, entrar al Nivel 1
         videoCinematicoNivel1.onended = function () {
 
-            escenaVideoNivel1.style.display = "none";
+    escenaVideoNivel1.style.display = "none";
 
-            window.location.href = "Niveles/NivelUno.html";
-        };
+    window.location.href = "Nivel3D/uno3d.html";
+
+
+    };
 
         // Si el video falla
         videoCinematicoNivel1.onerror = function () {
@@ -914,7 +717,69 @@ if (botonIniciarOlmeca) {
 
             alert("No se pudo reproducir el video.");
         }
-
     });
 
+// ==========================================
+// 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
+// ==========================================
+
+window.addEventListener("resize", function () {
+
+    if (typeof ajustarEscalaMapa === "function") {
+        ajustarEscalaMapa();
+    }
+
+});
+
+if (typeof ajustarEscalaMapa === "function") {
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", ajustarEscalaMapa);
+
+    } else {
+
+        ajustarEscalaMapa();
+
+    }
+
+}
+// ==========================================
+// REGRESAR DEL BONUS DIRECTAMENTE AL MAPA
+// ==========================================
+
+function regresarDelBonus() {
+
+    const regresarAlMapa = sessionStorage.getItem("regresarAlMapa");
+
+    if (regresarAlMapa !== "true") return;
+
+    // Consumir la indicación para que no se repita al actualizar
+    sessionStorage.removeItem("regresarAlMapa");
+
+    const pantallaInicio = document.getElementById("pantallaInicio");
+    const bienvenida = document.getElementById("escenaBienvenida");
+    const mapa = document.getElementById("pantallaMapa");
+
+    // Ocultar las pantallas anteriores
+    if (pantallaInicio) pantallaInicio.style.display = "none";
+    if (bienvenida) bienvenida.style.display = "none";
+
+    // Mostrar directamente el mapa
+    if (mapa) {
+        mapa.style.display = "block";
+        mapa.style.opacity = "1";
+    }
+
+    // Recuperar la animación de las hojas
+    if (typeof initHojasCanvas === "function") {
+        initHojasCanvas();
+        animarHojasCanvas();
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", regresarDelBonus);
+} else {
+    regresarDelBonus();
 }

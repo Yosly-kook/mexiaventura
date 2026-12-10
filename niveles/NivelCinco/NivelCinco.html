@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MexiAventura - El asedio de Azcapotzalco</title>
+
+    <link rel="stylesheet" href="nivelCinco.css">
+</head>
+
+<body>
+
+    <main class="juego-nivel-cinco">
+
+        <!-- =================================
+             BARRA SUPERIOR
+        ================================== -->
+
+        <nav class="barra-superior">
+
+            <a href="../../Index.html" class="volver-mapa">
+                ‹ Volver al mapa
+            </a>
+
+            <div class="informacion-epoca">
+                <span>♢ EL ORIGEN DE UN IMPERIO</span>
+                <span class="fecha">1428 d. C.</span>
+            </div>
+
+        </nav>
+
+
+        <!-- =================================
+             TITULO DEL NIVEL
+        ================================== -->
+
+        <header class="encabezado-batalla">
+
+            <span class="categoria">
+                ESTRATEGIA · HISTORIA · CONOCIMIENTO
+            </span>
+
+            <h1>El asedio de Azcapotzalco</h1>
+
+            <p>
+                Tres ciudades. Una alianza. El comienzo de una nueva historia.
+            </p>
+
+        </header>
+
+
+        <!-- =================================
+             CAMPO DE BATALLA
+        ================================== -->
+
+        <section class="campo-batalla">
+
+            <!-- BARRA DE VIDA SUPERIOR -->
+
+            <div class="panel-superior">
+
+                <!-- VIDA DE LA TRIPLE ALIANZA -->
+
+                <div class="estado-aliados">
+
+                    <h2>♢ TRIPLE ALIANZA</h2>
+
+                    <div class="barra-vida">
+                        <div
+                            id="vidaAliados"
+                            class="vida-progreso aliados">
+                        </div>
+                    </div>
+
+                    <div class="datos-vida">
+                        <span>Vida de la alianza</span>
+                        <span id="textoVidaAliados">100 / 100</span>
+                    </div>
+
+                </div>
+
+
+                <!-- NÚMERO DEL NIVEL -->
+
+                <div class="numero-nivel">
+
+                    <span>NIVEL</span>
+                    <strong>5</strong>
+
+                </div>
+
+
+                <!-- VIDA DE AZCAPOTZALCO -->
+
+                <div class="estado-enemigo">
+
+                    <h2>♜ AZCAPOTZALCO</h2>
+
+                    <div class="barra-vida">
+                        <div
+                            id="vidaEnemigo"
+                            class="vida-progreso enemigo">
+                        </div>
+                    </div>
+
+                    <div class="datos-vida">
+                        <span></span>
+                        <span id="textoVidaEnemigo">100 / 100 · Resistencia</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ESCENARIO DE LA BATALLA -->
+
+            <div class="escenario-batalla">
+
+                <span class="etiqueta-campamento">
+                    CAMPAMENTO ALIADO
+                </span>
+
+                <span class="etiqueta-fortaleza">
+                    FORTALEZA TEPANECA
+                </span>
+
+
+                <!-- PERSONAJES ALIADOS -->
+
+                <div class="grupo-personajes aliados-personajes">
+
+                    <div class="personaje-guerrero" id="guerreroAguila">
+                        <img src="recursos/guerrero aguila.png" alt="Guerrero Águila" class="imagen-personaje">
+                        <p>Guerrero Águila</p>
+                    </div>
+
+                    <div class="personaje-guerrero" id="ingeniero">
+                         <img src="recursos/ingeniero.png" alt="Ingeniero" class="imagen-personaje">
+                        <p>Ingeniero</p>
+                    </div>
+
+                    <div class="personaje-guerrero" id="arquero">
+                        <img src="recursos/arquero.png" alt="Arquero" class="imagen-personaje">
+                    </div>
+
+                </div>
+
+
+                <!-- PERSONAJES ENEMIGOS -->
+
+                <div class="grupo-personajes enemigos-personajes">
+
+                    <div class="personaje-enemigo" id="enemigoUno">
+                        <img src="recursos/enemigo1.png"
+                            alt="Guerrero de Azcapotzalco"
+                            class="imagen-personaje">
+                    </div>
+
+                    <div class="personaje-enemigo" id="enemigoDos">
+                        <img src="recursos/enemigo2.png"
+                            alt="Guerrero de Azcapotzalco"
+                            class="imagen-personaje">
+                    </div>
+
+                    <div class="personaje-enemigo" id="enemigoTres">
+                        <img src="recursos/enemigo3.png"
+                            alt="Guerrero de Azcapotzalco"
+                            class="imagen-personaje">
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJE DEL ESCENARIO -->
+
+                <div class="mensaje-escenario">
+                    El conocimiento es tu mejor estrategia
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ETAPAS DE LA BATALLA
+        ================================== -->
+
+        <section class="etapas-batalla">
+
+            <div class="etapa activa" id="etapaUno">
+                <span>1</span>
+                El nacimiento de la alianza
+            </div>
+
+            <div class="linea-etapa"></div>
+
+            <div class="etapa" id="etapaDos">
+                <span>2</span>
+                La estrategia contra los tepanecas
+            </div>
+
+            <div class="linea-etapa"></div>
+
+            <div class="etapa" id="etapaTres">
+                <span>3</span>
+                La caída de Azcapotzalco
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ZONA DE PREGUNTAS
+        ================================== -->
+
+        <section class="zona-preguntas">
+
+            <div class="encabezado-pregunta">
+
+                <span class="progreso-preguntas">
+                    PREGUNTA <span id="numeroPregunta">1</span> DE 12
+                </span>
+
+                <span class="dificultad" id="dificultadPregunta">
+                    ● Dificultad inicial
+                </span>
+
+            </div>
+
+
+            <h2 id="pregunta">
+                ¡Prepárate para defender a la Triple Alianza!
+            </h2>
+
+
+            <!-- OPCIONES DE RESPUESTA -->
+
+            <div id="opcionesRespuesta" class="opciones-respuesta">
+
+                <button class="opcion" data-opcion="A">
+                    <span>A</span>
+                    <span>Opción A</span>
+                </button>
+
+                <button class="opcion" data-opcion="B">
+                    <span>B</span>
+                    <span>Opción B</span>
+                </button>
+
+                <button class="opcion" data-opcion="C">
+                    <span>C</span>
+                    <span>Opción C</span>
+                </button>
+
+                <button class="opcion" data-opcion="D">
+                    <span>D</span>
+                    <span>Opción D</span>
+                </button>
+
+            </div>
+
+
+            <!-- MENSAJES DE RESPUESTA -->
+
+            <p id="mensajeRespuesta"></p>
+
+
+            <!-- BOTÓN PARA CONTINUAR -->
+
+            <button id="botonSiguiente" hidden>
+                Siguiente pregunta →
+            </button>
+
+        </section>
+
+
+        <!-- =================================
+             PIE DE PÁGINA
+        ================================== -->
+
+        <footer class="pie-pagina">
+
+            <span>♢ Aprende del pasado. Construye tu estrategia.</span>
+
+            <span>
+                ♢ Unidades inspiradas en la historia; no son recreaciones exactas.
+            </span>
+
+        </footer>
+
+    </main>
+
+        <!-- =================================
+        PANTALLA FINAL DE BATALLA
+    ================================== -->
+
+    <div id="pantallaResultado" class="pantalla-resultado" hidden>
+
+        <div class="contenido-resultado">
+
+            <span class="ornamento-resultado">✦ ◈ ✦</span>
+
+            <h1 id="tituloResultado">
+                FIN DE LA BATALLA
+            </h1>
+
+            <p id="mensajeResultado"></p>
+
+            <div class="vidas-finales">
+
+                <div>
+                    <h3>TRIPLE ALIANZA</h3>
+                    <span id="resultadoAliados">100 VIDAS</span>
+                </div>
+
+                <div>
+                    <h3>AZCAPOTZALCO</h3>
+                    <span id="resultadoEnemigo">100 VIDAS</span>
+                </div>
+
+            </div>
+
+            <button id="botonRevancha" hidden>
+                ⚔ JUGAR REVANCHA
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="nivelCinco.js"></script>
+
+</body>
+</html>

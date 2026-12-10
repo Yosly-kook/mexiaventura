@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploradores de Teotihuacán</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+  
+<section id="menu" class="overlay menu-screen">
+
+  <div class="intro-glow"></div>
+  <div class="intro-particles"></div>
+
+  <div class="intro-content">
+
+    <div class="intro-brand">
+      <span class="intro-kicker">UNA AVENTURA POR EL MÉXICO ANTIGUO</span>
+
+      <h1>
+        EXPLORADORES
+        <span>DE TEOTIHUACÁN</span>
+      </h1>
+
+      <div class="intro-divider">
+        <span></span> ✦ <span></span>
+      </div>
+
+      <p>
+        Una ciudad milenaria guarda secretos.
+        ¿Estás listo para descubrirlos?
+      </p>
+    </div>
+
+
+    <div class="intro-actions">
+      <button id="startBtn" class="primary-btn">
+        <span>▶</span> INICIAR AVENTURA
+      </button>
+
+      <p class="controls-note">
+        ← → MOVER &nbsp; · &nbsp; ESPACIO SALTAR
+      </p>
+    </div>
+
+    <div class="intro-edition">
+      <span>✦</span> NIVEL 01 · TEOTIHUACÁN <span>✦</span>
+    </div>
+
+  </div>
+</section>
+
+
+    <section id="game" class="game-screen hidden">
+      <header class="hud">
+        <div class="hud-title">EXPLORADORES <small>TEOTIHUACÁN</small></div>
+        <div class="hud-stat"><span>❤️</span><strong id="lives">3</strong></div>
+        <div class="hud-stat"><span>✦</span><strong id="score">0</strong></div>
+        <div class="hud-stat"><span>🗺️</span><strong id="fragments">0/5</strong></div>
+        <button id="pauseBtn" class="pause-btn" aria-label="Pausar">Ⅱ</button>
+      </header>
+
+      <div id="viewport" class="viewport">
+        <div id="world" class="world">
+          <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+          <div class="sky-sun"></div>
+          <div class="distant-hills"></div>
+          <div class="pyramid pyramid-back"></div>
+          <div class="pyramid pyramid-front"></div>
+          <div class="cloud cloud-one"></div>
+          <div class="cloud cloud-two"></div>
+          <div class="world-decor decor-one">🌵</div>
+          <div class="world-decor decor-two">🌿</div>
+          <div class="world-decor decor-three">🪴</div>
+          <div class="ground"></div>
+          <div id="itemsLayer"></div>
+          <div id="player" class="player" aria-label="Pablito">
+            <div class="player-shadow"></div>
+            <div class="player-art" id="playerArt">
+              <span class="placeholder-hair"></span>
+              <span class="placeholder-face"></span>
+              <span class="placeholder-body"></span>
+              <span class="placeholder-leg leg-one"></span>
+              <span class="placeholder-leg leg-two"></span>
+            </div>
+          </div>
+          <div class="signpost">CALZADA<br>DE LOS MUERTOS</div>
+        </div>
+      </div>
+
+      <div id="discoveryCard" class="discovery-card hidden" role="status" aria-live="polite">
+        <div class="discovery-heading" id="discoveryTitle">¡Descubrimiento!</div>
+        <p id="discoveryFact"></p>
+        <strong id="discoveryPoints">+100 puntos</strong>
+      </div>
+      <div class="mobile-controls">
+        <button id="leftBtn">◀</button><button id="jumpBtn">▲</button><button id="rightBtn">▶</button>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay hidden">
+      <div class="menu-card compact">
+        <p class="eyebrow">EXPEDICIÓN EN PAUSA</p>
+        <h2>¡Tómate un respiro!</h2>
+        <button id="resumeBtn" class="primary-btn">CONTINUAR</button>
+        <button id="restartBtn" class="secondary-btn">REINICIAR NIVEL</button>
+      </div>
+    </section>
+
+    <section id="winScreen" class="overlay hidden">
+      <div class="menu-card compact">
+        <p class="eyebrow">¡EXPEDICIÓN COMPLETADA!</p>
+        <h2>¡Llegaste al Altar del Sol!</h2>
+        <p>Has reunido los cinco objetos históricos y alcanzado el final de la Calzada. ¡Nivel 1 completado!</p>
+        <p class="level-unlocked">✦ ¡Segundo nivel desbloqueado! ✦</p>
+        <p class="final-score">Puntuación: <strong id="finalScore">0</strong></p>
+        <button id="playAgainBtn" class="primary-btn">VOLVER A EXPLORAR</button>
+      </div>
+    </section>
+
+<!-- VIAJE AL INFRAMUNDO -->
+<section id="underworldScreen" class="overlay underworld-screen hidden">
+  <div class="underworld-card">
+    <div class="cave-portal">
+      <span>✦</span>
+    </div>
+
+    <p class="underworld-kicker">EL ÚLTIMO VIAJE</p>
+    <h2>El viaje al inframundo</h2>
+
+    <p class="underworld-description">
+      La aventura de Pablito ha llegado a su fin...
+      Una antigua cueva guarda secretos de una ciudad milenaria.
+    </p>
+
+    <div class="memory-card">
+      <span class="memory-label">✦ SECRETOS DE LA MEMORIA ✦</span>
+      <h3 id="underworldFactTitle">Un secreto de Teotihuacán</h3>
+      <p id="underworldFact"></p>
+    </div>
+
+    <button id="underworldRetryBtn" class="primary-btn">
+      VOLVER A INTENTAR
+    </button>
+  </div>
+</section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
