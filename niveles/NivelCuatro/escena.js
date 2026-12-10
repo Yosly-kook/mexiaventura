@@ -11,6 +11,12 @@ let estrellaCasa = null;
 let pista2Descubierta = false;
 let pista5Descubierta = false;
 
+// ========================================
+// GRAN TENOCHTITLAN
+// ========================================
+
+let granTenochtitlan = null;
+
 console.log("¡Three.js está funcionando en MEXI AVENTURA!");
 
 const contenedor = document.getElementById("escena3D");
@@ -447,6 +453,11 @@ while (posicionesArboles.length < 90 && intentos < 10000) {
     if (Math.hypot(x - 100, z + 130) < 85) {
         continue;
     }
+
+// Reservar espacio para la Gran Tenochtitlan
+if (Math.hypot(x - 80, z - 150) < 65) {
+    continue;
+}
 
     // Evitar la zona de la roca
     if (Math.hypot(x - 180, z - 100) < 15) {
@@ -1169,12 +1180,16 @@ renderizador.domElement.addEventListener("click", (evento) => {
             true
         );
 
+        console.log("Estrella revisada:", elemento.pista,
+            "Intersecciones:", intersecciones.length);
+
         if (intersecciones.length > 0) {
 
             mostrarPista(elemento.pista);
             break;
         }
     }
+
 });
 
 // ========================================
@@ -1389,7 +1404,7 @@ for (let i = 2; i <= 5; i++) {
     pluma2.rotation.z = 0.25;
 
     // COLOCAR EXPLORADOR EN EL ESCENARIO
-    jugador.position.set(-175, 0, 112);
+    jugador.position.set(-130, 0, 112);
 
     escena.add(jugador);
 
@@ -1707,4 +1722,8 @@ document.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && ventanaMapa) {
         ventanaMapa.hidden = true;
     }
+});
+
+document.addEventListener("click", () => {
+    console.log("EL DOCUMENTO DETECTÓ UN CLIC");
 });
