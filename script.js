@@ -645,8 +645,47 @@ if (botonIniciarOlmeca)
             // Cerrar la tarjeta del nivel
             cerrarNivel();
 
-            // Abrir el archivo del Nivel 5
-            window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+            // Ocultar el mapa
+            document.getElementById("pantallaMapa").style.display = "none";
+
+            // Mostrar las instrucciones del Nivel 5
+            const instrucciones = document.getElementById("escenaInstruccionesNivel5");
+
+            if (instrucciones) {
+                instrucciones.style.display = "flex";
+                instrucciones.style.opacity = "1";
+                // Animación cinematográfica de las instrucciones
+                if (typeof gsap !== "undefined") {
+
+                    gsap.fromTo(".contenido-instrucciones-nivel5",
+                        { opacity: 0 },
+                        { opacity: 1, duration: 1.2 }
+                    );
+
+                    gsap.fromTo(".subtitulo-instrucciones-nivel5",
+                        { opacity: 0, y: -25 },
+                        { opacity: 1, y: 0, duration: 1, delay: 0.2 }
+                    );
+
+                    gsap.fromTo(".personaje-instrucciones-nivel5",
+                        { opacity: 0, x: -100, scale: 0.85 },
+                        { opacity: 1, x: 0, scale: 1, duration: 1.3, delay: 0.4 }
+                    );
+
+                    gsap.fromTo(".dialogo-instrucciones-nivel5",
+                        { opacity: 0, y: 30 },
+                        { opacity: 1, y: 0, duration: 1, delay: 0.8 }
+                    );
+
+                    gsap.fromTo(
+                        ".boton-comenzar-nivel5, .boton-omitir-nivel5",
+                        { opacity: 0, y: 20 },
+                        { opacity: 1, y: 0, duration: 0.8, delay: 1.2, stagger: 0.2 }
+                    );
+                }
+            } else {
+                console.error("No se encontró la introducción del Nivel 5.");
+            }
 
             return;
         }
@@ -782,4 +821,29 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", regresarDelBonus);
 } else {
     regresarDelBonus();
+}
+// ==========================================
+// INTRODUCCIÓN Y ACCESO AL NIVEL 5
+// ==========================================
+
+const botonBatallaNivel5 = document.getElementById("botonComenzarNivel5");
+const botonOmitirNivel5 = document.getElementById("botonOmitirInstrucciones5");
+
+function entrarAlNivel5() {
+
+    const instrucciones = document.getElementById("escenaInstruccionesNivel5");
+
+    if (instrucciones) {
+        instrucciones.style.display = "none";
+    }
+
+    window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+}
+
+if (botonBatallaNivel5) {
+    botonBatallaNivel5.addEventListener("click", entrarAlNivel5);
+}
+
+if (botonOmitirNivel5) {
+    botonOmitirNivel5.addEventListener("click", entrarAlNivel5);
 }
