@@ -632,6 +632,7 @@ if (botonIniciarOlmeca)
        
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
+        console.log("Nivel seleccionado:", nivel);
 
         // ACCESO DIRECTO AL NIVEL 5
         if (nivel === 4) {
@@ -649,13 +650,22 @@ if (botonIniciarOlmeca)
 
             return;
         }
+        // ACCESO DIRECTO AL NIVEL 2
+    if (nivel === 2) {
+    cerrarNivel();
+
+    window.location.href =
+        "Niveldos/exploradores_teotihuacan_actualizado/index.html";
+
+    return;
+    }
 
         // Mantener el acceso actual al Nivel 1
         if (nivel !== 1) {
             alert("¡Este nivel estará disponible muy pronto!");
             return;
         }
-
+ 
         // Comprobar que existen los elementos de la cinemática
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
             console.error("No se encontró el contenedor o el video.");
@@ -675,7 +685,7 @@ if (botonIniciarOlmeca)
 
     escenaVideoNivel1.style.display = "none";
 
-    window.location.href = "Niveles/NivelUno.html";
+    window.location.href = "Nivel3D/uno3d.html";
 
     };
 
