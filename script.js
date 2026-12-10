@@ -47,50 +47,26 @@ let hazards = [];
 let damageCooldown = 0;
 let projectiles = [];
 let enemy = null;
-let enemyFireTimer = 150; // 2.5 segundos
+let enemyFireTimer = 180; // 2.5 segundos
 let discoveryTimer = null;
+// CRONÓMETRO DE LA AVENTURA
+let timerRemaining = 20 * 60;
+let timerInterval = null;
+let discoveryPaused = false;
+let evaluationIndex = 0;
+let evaluationCorrect = 0;
+let evaluationAnswered = false;
+let evaluationStarted = false;
 const discoveryCard = document.getElementById("discoveryCard");
 const discoveryTitle = document.getElementById("discoveryTitle");
 const discoveryFact = document.getElementById("discoveryFact");
 const discoveryPoints = document.getElementById("discoveryPoints");
 
-function showDiscovery(item) {
-  if (!discoveryCard) return;
-  discoveryTitle.textContent = "¡Encontraste " + item.name.toLowerCase() + "!";
-  discoveryFact.textContent = item.fact;
-  discoveryPoints.textContent = "+100 puntos";
-  discoveryCard.classList.remove("hidden");
- discoveryTimer = setTimeout(() => {
-  discoveryCard.classList.add("hidden");
-}, 1500);
-  discoveryTimer = setTimeout(() => discoveryCard.classList.add("hidden"), 4200);
-}
-// DATOS HISTÓRICOS DEL INFRAMUNDO
-const underworldFacts = [
-  {
-    title: "El misterio de las cuevas",
-    fact: "En distintas tradiciones mesoamericanas, las cuevas se relacionaban con el origen de la vida y la fertilidad."
-  },
-  {
-    title: "Los colores de los murales",
-    fact: "Los habitantes de Teotihuacán decoraron edificios con murales de colores que nos ayudan a conocer su cultura."
-  },
-  {
-    title: "El valor de la obsidiana",
-    fact: "La obsidiana era un vidrio volcánico utilizado para fabricar herramientas y objetos ceremoniales."
-  },
-  {
-    title: "Una ciudad monumental",
-    fact: "Teotihuacán fue una de las grandes ciudades de Mesoamérica, famosa por sus enormes pirámides y avenidas."
-  },
-  {
-    title: "Las prácticas funerarias",
-    fact: "Los entierros y las ofrendas encontrados por los arqueólogos ayudan a investigar las antiguas costumbres."
-  }
-];
+
 
 function showUnderworldScreen() {
   running = false;
+  clearInterval(timerInterval);
   cancelAnimationFrame(animationId);
 
   clearTimeout(discoveryTimer);
@@ -304,9 +280,36 @@ function damagePlayer() {
 
   player.classList.add("hurt");
   updateHud();
+  function updateTimerDisplay() {
+  const minutes = Math.floor(timerRemaining / 60);
+  const seconds = timerRemaining % 60;
+
+  document.getElementById("gameTimer").textContent =
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function startGameTimer() {
+  clearInterval(timerInterval);
+
+  timerRemaining = 20 * 60;
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    if (paused || discoveryPaused) return;
+
+    timerRemaining--;
+    updateTimerDisplay();
+
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      showUnderworldScreen();
+    }
+  }, 1000);
+}
 if (lives <= 0) {
   showUnderworldScreen();
 }
+
  
 }
 
@@ -394,11 +397,19 @@ function resetGame() {
   score = 0;
   lives = 3;
   fragments = 0;
-  keys = {};
 
+  keys = {};
+evaluationIndex = 0;
+evaluationCorrect = 0;
+evaluationAnswered = false;
+evaluationStarted = false;
+
+document.getElementById("evaluationScreen").classList.add("hidden");
   paused = false;
   running = true;
   damageCooldown = 0;
+  discoveryPaused = false;
+startGameTimer();
 
   player.style.left = x + "px";
   player.style.bottom = "12%";
@@ -427,6 +438,34 @@ function updateHud() {
   hud.fragments.textContent = fragments + "/5";
 
 }
+// ACTUALIZAR EL CRONÓMETRO EN PANTALLA
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerRemaining / 60);
+  const seconds = timerRemaining % 60;
+
+  document.getElementById("gameTimer").textContent =
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+// INICIAR LOS 20 MINUTOS
+function startGameTimer() {
+  clearInterval(timerInterval);
+
+  timerRemaining = 20 * 60;
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    if (!running || paused || discoveryPaused) return;
+
+    timerRemaining--;
+    updateTimerDisplay();
+
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      showUnderworldScreen();
+    }
+  }, 1000);
+}
 
 function jump() {
   if (!running || paused || !onGround) return;
@@ -434,7 +473,34 @@ function jump() {
   onGround = false;
   player.classList.add("jumping");
 }
+function showDiscovery(item) {
+  const discoveryCard = document.getElementById("discoveryCard");
+  const discoveryTitle = document.getElementById("discoveryTitle");
+  const discoveryFact = document.getElementById("discoveryFact");
+  const discoveryPoints = document.getElementById("discoveryPoints");
 
+  if (!discoveryCard || !discoveryTitle || !discoveryFact || !discoveryPoints) {
+    console.error("Faltan elementos de la tarjeta de descubrimiento en HTML");
+    return;
+  }
+
+  clearTimeout(discoveryTimer);
+
+  discoveryTitle.textContent = "¡Encontraste " + item.name.toLowerCase() + "!";
+  discoveryFact.textContent = item.fact;
+  discoveryPoints.textContent = "+100 puntos";
+
+  discoveryCard.classList.remove("hidden");
+  discoveryCard.classList.remove("discovery-reveal");
+
+  void discoveryCard.offsetWidth;
+
+  discoveryCard.classList.add("discovery-reveal");
+
+  discoveryTimer = setTimeout(() => {
+    discoveryCard.classList.add("hidden");
+  }, 6000);
+}
 function collectNearby() {
   const playerCenter = x + PLAYER_WIDTH / 2;
 
@@ -446,20 +512,28 @@ function collectNearby() {
 
     if (closeX && closeY) {
       item.collected = true;
-      item.el.remove();
+
+      // Giro y chispas
+      item.el.classList.add("collecting");
 
       fragments++;
       score += 100;
-      showDiscovery(item);
+
+      // Mostrar la tarjeta después de la animación
+      setTimeout(() => {
+        item.el.remove();
+        showDiscovery(item);
+      }, 800);
 
       if (fragments === 5) {
-        // Con los cinco objetos, continúa hasta el altar al final del recorrido.
+        // Continúa hasta el altar.
       }
 
       updateHud();
     }
   });
 }
+
 
 function updatePlayer() {
   const left = keys.ArrowLeft || keys.a || touchLeft;
@@ -503,9 +577,9 @@ updateProjectiles();
   cameraX = Math.max(0, Math.min(WORLD_WIDTH - viewport.clientWidth, x - viewport.clientWidth * 0.35));
   world.style.transform = `translateX(${-cameraX}px)`;
 
-  if (fragments === 5 && x > WORLD_WIDTH - 260) {
-    finishGame();
-  }
+  if (fragments === 5 && x > WORLD_WIDTH - 260 && !evaluationStarted) {
+  startEvaluation();
+}
 }
 
 function loop() {
@@ -513,9 +587,157 @@ function loop() {
   updatePlayer();
   animationId = requestAnimationFrame(loop);
 }
+const evaluationQuestions = [
+  {
+    question: "¿Para qué se apreciaban las plumas de aves vistosas en Mesoamérica?",
+    options: [
+      "Para adornos y vestimentas ceremoniales",
+      "Para construir viviendas",
+      "Para cultivar maíz"
+    ],
+    answer: 0,
+    explanation: "Se utilizaban en adornos y vestimentas ceremoniales."
+  },
+  {
+    question: "¿Por qué era importante el maíz para los pueblos mesoamericanos?",
+    options: [
+      "Porque fabricaban herramientas con él",
+      "Porque era fundamental para su alimentación",
+      "Porque servía para construir templos"
+    ],
+    answer: 1,
+    explanation: "El maíz fue uno de los cultivos fundamentales para su alimentación."
+  },
+  {
+    question: "¿Qué podían representar las conchas marinas en las redes de intercambio?",
+    options: [
+      "Bienes valiosos",
+      "Armas de guerra",
+      "Material para escribir"
+    ],
+    answer: 0,
+    explanation: "Las conchas podían circular como bienes valiosos entre regiones."
+  },
+  {
+    question: "¿Qué es la obsidiana?",
+    options: [
+      "Una especie de madera",
+      "Un vidrio volcánico",
+      "Una piedra caliza"
+    ],
+    answer: 1,
+    explanation: "La obsidiana es un vidrio volcánico utilizado para fabricar herramientas y objetos ceremoniales."
+  },
+  {
+    question: "¿Qué funciones podía tener la cerámica?",
+    options: [
+      "Preparar, almacenar y servir alimentos, además de usos rituales",
+      "Únicamente construir caminos",
+      "Solamente fabricar ropa"
+    ],
+    answer: 0,
+    explanation: "La cerámica tenía usos cotidianos y también funciones rituales."
+  }
+];
 
+function startEvaluation() {
+  if (evaluationStarted) return;
+
+  evaluationStarted = true;
+  running = false;
+  cancelAnimationFrame(animationId);
+
+  evaluationIndex = 0;
+  evaluationCorrect = 0;
+
+  document.getElementById("evaluationScreen").classList.remove("hidden");
+  showEvaluationQuestion();
+}
+
+function showEvaluationQuestion() {
+  const question = evaluationQuestions[evaluationIndex];
+
+  evaluationAnswered = false;
+
+  document.getElementById("evaluationProgress").textContent =
+    `Pregunta ${evaluationIndex + 1} de ${evaluationQuestions.length}`;
+
+  document.getElementById("evaluationQuestion").textContent =
+    question.question;
+
+  document.getElementById("evaluationFeedback").textContent = "";
+
+  const optionsContainer = document.getElementById("evaluationOptions");
+  optionsContainer.innerHTML = "";
+
+  document.getElementById("evaluationNextBtn").classList.add("hidden");
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (evaluationAnswered) return;
+
+      evaluationAnswered = true;
+
+      if (index === question.answer) {
+        evaluationCorrect++;
+        document.getElementById("evaluationFeedback").textContent =
+          "¡Correcto! " + question.explanation;
+      } else {
+        document.getElementById("evaluationFeedback").textContent =
+          "Respuesta incorrecta. " + question.explanation;
+      }
+
+      document.getElementById("evaluationNextBtn").classList.remove("hidden");
+    });
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+function nextEvaluationQuestion() {
+  if (!evaluationAnswered) return;
+
+  evaluationIndex++;
+
+  if (evaluationIndex < evaluationQuestions.length) {
+    showEvaluationQuestion();
+  } else {
+    document.getElementById("evaluationScreen").classList.add("hidden");
+    evaluationStarted = false;
+
+    if (evaluationCorrect === evaluationQuestions.length) {
+      finishGame();
+    } else {
+      evaluationIndex = 0;
+      evaluationCorrect = 0;
+
+      document.getElementById("evaluationFeedback").textContent =
+        "Necesitas responder correctamente las cinco preguntas para entregar la ofrenda.";
+
+      document.getElementById("evaluationProgress").textContent =
+        "Evaluación no superada";
+
+      document.getElementById("evaluationQuestion").textContent =
+        "¡Repasa tus descubrimientos e inténtalo nuevamente!";
+
+      document.getElementById("evaluationOptions").innerHTML = "";
+
+      const retry = document.createElement("button");
+      retry.textContent = "VOLVER A INTENTAR";
+      retry.addEventListener("click", startEvaluation);
+
+      document.getElementById("evaluationOptions").appendChild(retry);
+      document.getElementById("evaluationScreen").classList.remove("hidden");
+      evaluationStarted = true;
+    }
+  }
+}
 function finishGame() {
   running = false;
+  clearInterval(timerInterval);
   hud.finalScore.textContent = score;
   winScreen.classList.remove("hidden");
   cancelAnimationFrame(animationId);
@@ -536,6 +758,8 @@ function resumeGame() {
 }
 
 document.getElementById("startBtn").addEventListener("click", resetGame);
+document.getElementById("evaluationNextBtn")
+  .addEventListener("click", nextEvaluationQuestion);
 document.getElementById("pauseBtn").addEventListener("click", pauseGame);
 document.getElementById("resumeBtn").addEventListener("click", resumeGame);
 document.getElementById("restartBtn").addEventListener("click", resetGame);
@@ -576,63 +800,42 @@ const pablitoImage = new Image();
 pablitoImage.onload = () => player.classList.add("with-image");
 pablitoImage.onerror = () => console.info("Agrega assets/pablito.png para usar tu personaje.");
 pablitoImage.src = "assets/pablito.png";
+// INTRODUCCIÓN AUTOMÁTICA EN VIDEO
 const cinematicIntro = document.getElementById("cinematicIntro");
-const cinematicImage = document.getElementById("cinematicImage");
-const cinematicText = document.getElementById("cinematicText");
+const introVideo = document.getElementById("introVideo");
+const introSoundBtn = document.getElementById("introSoundBtn");
 
-
-
-const introScenes = [
-  {
-    position: "0% 0%",
-    text: "Hace siglos, una gran ciudad dominaba el Valle de México..."
-  },
-  {
-    position: "100% 0%",
-    text: "Sus caminos conectaban templos y grandes misterios."
-  },
-  {
-    position: "0% 100%",
-    text: "Sus habitantes dejaron huellas de una civilización extraordinaria."
-  },
-  {
-    position: "100% 100%",
-    text: "Ahora, sus secretos esperan ser descubiertos..."
-  }
-];
-
-let introTimer;
-let currentScene = 0;
-
-function showIntroScene() {
-  if (currentScene >= introScenes.length) {
-    finishIntro();
-    return;
-  }
-
-  const scene = introScenes[currentScene];
-
-  cinematicText.style.opacity = "0";
+function finishVideoIntro() {
+  cinematicIntro.classList.add("fade-out");
 
   setTimeout(() => {
-    cinematicImage.style.backgroundPosition = scene.position;
-    cinematicImage.style.transform = "scale(1.18)";
-    cinematicText.textContent = scene.text;
-    cinematicText.style.opacity = "1";
-
-    currentScene++;
-    introTimer = setTimeout(showIntroScene, 5000);
-  }, 800);
+    cinematicIntro.classList.add("hidden");
+    menu.classList.remove("hidden");
+  }, 1200);
 }
 
-function finishIntro() {
-  clearTimeout(introTimer);
-  cinematicIntro.classList.add("hidden");
-  menu.classList.remove("hidden");
-}
+// Al terminar el video aparece el menú
+introVideo.addEventListener("ended", finishVideoIntro);
 
+// Activar o desactivar el sonido
+introSoundBtn.addEventListener("click", () => {
+  introVideo.muted = !introVideo.muted;
 
-showIntroScene();
+  introSoundBtn.textContent = introVideo.muted
+    ? "🔇 Activar sonido"
+    : "🔊 Silenciar";
+});
+
+// Reproducción automática
+introVideo.play().catch(error => {
+  console.warn("El navegador necesita iniciar el video manualmente:", error);
+  introSoundBtn.textContent = "▶ Reproducir introducción";
+  introSoundBtn.onclick = () => {
+    introVideo.muted = false;
+    introVideo.play();
+    introSoundBtn.textContent = "🔊 Silenciar";
+  };
+});
 const botonIniciarOlmeca = document.getElementById("iniciar-neon");
 const escenaVideoNivel1 = document.getElementById("escenaVideoNivel1");
 const videoCinematicoNivel1 = document.getElementById("videoNivel1");

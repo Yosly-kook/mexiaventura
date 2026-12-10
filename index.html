@@ -9,18 +9,27 @@
 <body>
   <main class="game-shell">
    
-<!-- INTRODUCCIÓN CINEMATOGRÁFICA -->
+<!-- INTRODUCCIÓN EN VIDEO -->
 <section id="cinematicIntro" class="cinematic-intro">
-  <div class="cinematic-scene">
-  <div id="cinematicImage" class="cinematic-image"></div>
-</div>
-   
 
-  <div class="cinematic-text" id="cinematicText">
-    Hace siglos...
-  </div>
+  <video
+    id="introVideo"
+    class="intro-video"
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+  >
+    <source src="videos/Intro_teotihuacan.mp4" type="video/mp4">
+  </video>
+
+  <div class="cinematic-vignette"></div>
+
+  <button id="introSoundBtn" class="intro-sound">
+    🔇 Activar sonido
+  </button>
+
 </section>
-  
  
 <section id="menu" class="overlay menu-screen hidden">
 
@@ -67,6 +76,11 @@
         <div class="hud-stat"><span>❤️</span><strong id="lives">3</strong></div>
         <div class="hud-stat"><span>✦</span><strong id="score">0</strong></div>
         <div class="hud-stat"><span>🗺️</span><strong id="fragments">0/5</strong></div>
+        <div class="hud-timer">
+  <span>☀</span>
+  <small>TIEMPO RESTANTE</small>
+  <strong id="gameTimer">20:00</strong>
+</div>
         <button id="pauseBtn" class="pause-btn" aria-label="Pausar">Ⅱ</button>
       </header>
 
@@ -107,6 +121,32 @@
         <button id="leftBtn">◀</button><button id="jumpBtn">▲</button><button id="rightBtn">▶</button>
       </div>
     </section>
+
+<!-- EVALUACIÓN: EL DESAFÍO DEL CONOCIMIENTO -->
+<section id="evaluationScreen" class="overlay evaluation-screen hidden">
+  <div class="evaluation-card">
+    <p class="evaluation-kicker">✦ PRUEBA DE SABIDURÍA ✦</p>
+    <h2>El desafío del conocimiento</h2>
+    <p class="evaluation-intro">
+      Has descubierto los secretos de Teotihuacán.
+      Demuestra lo que aprendiste antes de entregar la ofrenda.
+    </p>
+
+    <div class="evaluation-progress" id="evaluationProgress">
+      Pregunta 1 de 5
+    </div>
+
+    <h3 id="evaluationQuestion">¿Qué aprendiste durante el recorrido?</h3>
+
+    <div id="evaluationOptions" class="evaluation-options"></div>
+
+    <p id="evaluationFeedback" aria-live="polite"></p>
+
+    <button id="evaluationNextBtn" class="primary-btn hidden">
+      SIGUIENTE PREGUNTA
+    </button>
+  </div>
+</section>
 
     <section id="pauseScreen" class="overlay hidden">
       <div class="menu-card compact">
