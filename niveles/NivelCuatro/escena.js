@@ -1,6 +1,16 @@
 
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 
+// ========================================
+// VARIABLES GLOBALES DE LAS PISTAS
+// ========================================
+
+let estrellaPista = null;
+let estrellaCasa = null;
+
+let pista2Descubierta = false;
+let pista5Descubierta = false;
+
 console.log("¡Three.js está funcionando en MEXI AVENTURA!");
 
 const contenedor = document.getElementById("escena3D");
@@ -46,8 +56,8 @@ if (contenedor) {
     const luzAmbiente = new THREE.AmbientLight(0xffffff, 1);
     escena.add(luzAmbiente);
 
-    // 5. CREAR TERRENO
-    const geometriaTerreno = new THREE.PlaneGeometry(2000, 2000);
+    // 5. CREAR TERRENO DE 500 X 500
+    const geometriaTerreno = new THREE.PlaneGeometry(500, 500);
 
     const materialTerreno = new THREE.MeshStandardMaterial({
         color: 0x397d32
@@ -62,280 +72,273 @@ if (contenedor) {
     escena.add(terreno);
 
 
-// ========================================
-// CAMINO DE TIERRA
-// ========================================
+    // ========================================
+    // CAMINO DE TIERRA
+    // ========================================
 
-const geometriaCamino = new THREE.PlaneGeometry(5, 2000);
+    const geometriaCamino = new THREE.PlaneGeometry(5, 500);
 
-const materialCamino = new THREE.MeshStandardMaterial({
-    color: 0x9b754b,
-    roughness: 1
-});
+    const materialCamino = new THREE.MeshStandardMaterial({
+        color: 0x9b754b,
+        roughness: 1
+    });
 
-const camino = new THREE.Mesh(
-    geometriaCamino,
-    materialCamino
-);
-
-camino.rotation.x = -Math.PI / 2;
-camino.position.set(0, 0.03, 0);
-
-escena.add(camino);
-
-
-
-// ========================================
-// 🌊 LAGO DE TEXCOCO - PISTA 2
-// ========================================
-
-const lago = new THREE.Group();
-const relojLago = new THREE.Clock();
-
-// AGUA
-const geometriaAgua = new THREE.CircleGeometry(65, 80);
-
-const materialAgua = new THREE.MeshStandardMaterial({
-    color: 0x168fa8,
-    roughness: 0.25,
-    metalness: 0.15,
-    transparent: true,
-    opacity: 0.88
-});
-
-const agua = new THREE.Mesh(
-    geometriaAgua,
-    materialAgua
-);
-
-agua.rotation.x = -Math.PI / 2;
-agua.position.y = 0.08;
-
-lago.add(agua);
-
-// ORILLA DE ARENA
-const geometriaOrilla = new THREE.RingGeometry(65, 72, 80);
-
-const materialOrilla = new THREE.MeshStandardMaterial({
-    color: 0xc2a16a,
-    roughness: 1
-});
-
-const orilla = new THREE.Mesh(
-    geometriaOrilla,
-    materialOrilla
-);
-
-orilla.rotation.x = -Math.PI / 2;
-orilla.position.y = 0.06;
-
-lago.add(orilla);
-
-// COLOCAR EL LAGO
-lago.position.set(350, 0, 250);
-
-escena.add(lago);
-
-
-// ========================================
-// 🪨 ROCA NATURAL ANTIGUA - PISTA 3
-// ========================================
-
-const rocaPista3 = new THREE.Group();
-
-// Material de piedra envejecida
-const materialRoca3 = new THREE.MeshStandardMaterial({
-    color: 0x716b60,
-    roughness: 1,
-    flatShading: true
-});
-
-// Forma irregular de la roca
-const geometriaRoca3 = new THREE.IcosahedronGeometry(3.2, 2);
-const verticesRoca3 = geometriaRoca3.attributes.position;
-
-for (let i = 0; i < verticesRoca3.count; i++) {
-    const x = verticesRoca3.getX(i);
-    const y = verticesRoca3.getY(i);
-    const z = verticesRoca3.getZ(i);
-
-    const deformacion =
-        1 +
-        0.10 * Math.sin(x * 1.7 + y * 0.8) *
-        Math.cos(z * 1.4) +
-        0.06 * Math.sin(z * 2.1 + x * 0.7);
-
-    verticesRoca3.setXYZ(
-        i,
-        x * deformacion,
-        y * deformacion,
-        z * deformacion
-    );
-}
-
-// Ajustar la superficie y apoyar la roca en el suelo
-geometriaRoca3.computeVertexNormals();
-geometriaRoca3.computeBoundingBox();
-
-geometriaRoca3.translate(
-    0,
-    -geometriaRoca3.boundingBox.min.y,
-    0
-);
-
-const rocaPrincipal3 = new THREE.Mesh(
-    geometriaRoca3,
-    materialRoca3
-);
-
-rocaPrincipal3.scale.set(1.15, 0.85, 1.1);
-rocaPrincipal3.position.y = 0.04;
-
-rocaPista3.add(rocaPrincipal3);
-
-// Colocar la roca junto al camino
-rocaPista3.position.set(20, 0, 750);
-
-escena.add(rocaPista3);
-
-
-
-
- // ========================================
- // PIRÁMIDE MEXICA 3D
- // ========================================
-
-const piramide = new THREE.Group();
-
-// Materiales en tonos cafés
-const piedra = new THREE.MeshStandardMaterial({
-    color: 0x8B6545,
-    roughness: 1
-});
-
-const piedraOscura = new THREE.MeshStandardMaterial({
-    color: 0x5C3D2E,
-    roughness: 1
-});
-
-const temploMaterial = new THREE.MeshStandardMaterial({
-    color: 0x70452F,
-    roughness: 1
-});
-
-// Función para crear niveles
-function crearNivel(ancho, profundidad, altura, y) {
-
-    const geometria = new THREE.BoxGeometry(
-        ancho,
-        altura,
-        profundidad
+    const camino = new THREE.Mesh(
+        geometriaCamino,
+        materialCamino
     );
 
-    const nivel = new THREE.Mesh(geometria, piedra);
+    camino.rotation.x = -Math.PI / 2;
+    camino.position.set(0, 0.03, 0);
 
-    nivel.position.y = y;
-    piramide.add(nivel);
-}
+    escena.add(camino);
 
-// Crear los cuatro niveles
-crearNivel(28, 28, 3, 1.5);
-crearNivel(22, 22, 3, 4.5);
-crearNivel(16, 16, 3, 7.5);
-crearNivel(10, 10, 2.5, 10.25);
 
-// Templo superior
-const templo = new THREE.Mesh(
-    new THREE.BoxGeometry(8, 4, 7),
-    temploMaterial
-);
+    // ========================================
+    // LAGO DE TEXCOCO - PISTA 2
+    // ========================================
 
-templo.position.y = 13.5;
-piramide.add(templo);
+    const lago = new THREE.Group();
+    const relojLago = new THREE.Clock();
 
-// Techo del templo
-const techo = new THREE.Mesh(
-    new THREE.ConeGeometry(6, 3, 4),
-    piedraOscura
-);
+    // AGUA
+    const geometriaAgua = new THREE.CircleGeometry(65, 80);
 
-techo.position.set(0, 17, 0);
-techo.rotation.y = Math.PI / 4;
-piramide.add(techo);
+    const materialAgua = new THREE.MeshStandardMaterial({
+        color: 0x168fa8,
+        roughness: 0.25,
+        metalness: 0.15,
+        transparent: true,
+        opacity: 0.88
+    });
 
-// Escalinata centrada en la cara frontal
-for (let i = 0; i < 10; i++) {
-    const escalon = new THREE.Mesh(
-        new THREE.BoxGeometry(2, 0.5, 5),
-        piedraOscura
+    const agua = new THREE.Mesh(
+        geometriaAgua,
+        materialAgua
     );
 
-    escalon.position.set(
-        16 + i * 1.1,
-        2.95 - i * 0.3,
+    agua.rotation.x = -Math.PI / 2;
+    agua.position.y = 0.08;
+
+    lago.add(agua);
+
+    // ORILLA DE ARENA
+    const geometriaOrilla = new THREE.RingGeometry(65, 72, 80);
+
+    const materialOrilla = new THREE.MeshStandardMaterial({
+        color: 0xc2a16a,
+        roughness: 1
+    });
+
+    const orilla = new THREE.Mesh(
+        geometriaOrilla,
+        materialOrilla
+    );
+
+    orilla.rotation.x = -Math.PI / 2;
+    orilla.position.y = 0.06;
+
+    lago.add(orilla);
+
+    // LAGO EN LA PARTE SUPERIOR DERECHA
+    lago.position.set(100, 0, -130);
+
+    escena.add(lago);
+
+
+    // ========================================
+    // ROCA NATURAL ANTIGUA - PISTA 3
+    // ========================================
+
+    const rocaPista3 = new THREE.Group();
+
+    const materialRoca3 = new THREE.MeshStandardMaterial({
+        color: 0x716b60,
+        roughness: 1,
+        flatShading: true
+    });
+
+    const geometriaRoca3 = new THREE.IcosahedronGeometry(3.2, 2);
+    const verticesRoca3 = geometriaRoca3.attributes.position;
+
+    for (let i = 0; i < verticesRoca3.count; i++) {
+        const x = verticesRoca3.getX(i);
+        const y = verticesRoca3.getY(i);
+        const z = verticesRoca3.getZ(i);
+
+        const deformacion =
+            1 +
+            0.10 * Math.sin(x * 1.7 + y * 0.8) *
+            Math.cos(z * 1.4) +
+            0.06 * Math.sin(z * 2.1 + x * 0.7);
+
+        verticesRoca3.setXYZ(
+            i,
+            x * deformacion,
+            y * deformacion,
+            z * deformacion
+        );
+    }
+
+    geometriaRoca3.computeVertexNormals();
+    geometriaRoca3.computeBoundingBox();
+
+    geometriaRoca3.translate(
+        0,
+        -geometriaRoca3.boundingBox.min.y,
         0
     );
 
-    piramide.add(escalon);
-}
-
-// Colocar la pirámide en el escenario
-piramide.position.set(30, 0, -35);
-
-escena.add(piramide);
-
-
-
-
-// ========================================
-// VEGETACIÓN DEL ESCENARIO
-// ========================================
-
-// MATERIALES
-const materialTronco = new THREE.MeshStandardMaterial({
-    color: 0x654321
-});
-
-const materialHojas = new THREE.MeshStandardMaterial({
-    color: 0x286b32
-});
-
-const materialArbusto = new THREE.MeshStandardMaterial({
-    color: 0x438b38
-});
-
-// ========================================
-// FUNCIÓN PARA CREAR ÁRBOLES
-// ========================================
-
-function crearArbol(x, z, tamaño = 1) {
-
-    const arbol = new THREE.Group();
-
-    const tronco = new THREE.Mesh(
-        new THREE.CylinderGeometry(
-            0.18 * tamaño,
-            0.25 * tamaño,
-            2 * tamaño,
-            8
-        ),
-        materialTronco
+    const rocaPrincipal3 = new THREE.Mesh(
+        geometriaRoca3,
+        materialRoca3
     );
 
-    tronco.position.y = tamaño;
-    arbol.add(tronco);
+    rocaPrincipal3.scale.set(1.15, 0.85, 1.1);
+    rocaPrincipal3.position.y = 0.04;
 
-    const copa = new THREE.Mesh(
-        new THREE.SphereGeometry(1 * tamaño, 10, 8),
-        materialHojas
+    rocaPista3.add(rocaPrincipal3);
+
+    // ROCA EN EL LADO DERECHO
+    rocaPista3.position.set(180, 0, 100);
+
+    escena.add(rocaPista3);
+
+
+    // ========================================
+    // PIRÁMIDE MEXICA 3D
+    // ========================================
+
+    const piramide = new THREE.Group();
+
+    const piedra = new THREE.MeshStandardMaterial({
+        color: 0x8B6545,
+        roughness: 1
+    });
+
+    const piedraOscura = new THREE.MeshStandardMaterial({
+        color: 0x5C3D2E,
+        roughness: 1
+    });
+
+    const temploMaterial = new THREE.MeshStandardMaterial({
+        color: 0x70452F,
+        roughness: 1
+    });
+
+    // FUNCIÓN PARA CREAR NIVELES
+    function crearNivel(ancho, profundidad, altura, y) {
+
+        const geometria = new THREE.BoxGeometry(
+            ancho,
+            altura,
+            profundidad
+        );
+
+        const nivel = new THREE.Mesh(geometria, piedra);
+
+        nivel.position.y = y;
+        piramide.add(nivel);
+    }
+
+    // CREAR LOS CUATRO NIVELES
+    crearNivel(28, 28, 3, 1.5);
+    crearNivel(22, 22, 3, 4.5);
+    crearNivel(16, 16, 3, 7.5);
+    crearNivel(10, 10, 2.5, 10.25);
+
+    // TEMPLO SUPERIOR
+    const templo = new THREE.Mesh(
+        new THREE.BoxGeometry(8, 4, 7),
+        temploMaterial
     );
 
-    copa.position.y = 2.3 * tamaño;
-    arbol.add(copa);
+    templo.position.y = 13.5;
+    piramide.add(templo);
 
-    arbol.position.set(x, 0, z);
-    escena.add(arbol);
-}
+    // TECHO DEL TEMPLO
+    const techo = new THREE.Mesh(
+        new THREE.ConeGeometry(6, 3, 4),
+        piedraOscura
+    );
+
+    techo.position.set(0, 17, 0);
+    techo.rotation.y = Math.PI / 4;
+    piramide.add(techo);
+
+    // ESCALINATA
+    for (let i = 0; i < 10; i++) {
+
+        const escalon = new THREE.Mesh(
+            new THREE.BoxGeometry(2, 0.5, 5),
+            piedraOscura
+        );
+
+        escalon.position.set(
+            16 + i * 1.1,
+            2.95 - i * 0.3,
+            0
+        );
+
+        piramide.add(escalon);
+    }
+
+    // PIRÁMIDE EN LA PARTE IZQUIERDA INFERIOR
+    piramide.position.set(-150, 0, 100);
+
+    escena.add(piramide);
+
+
+    // ========================================
+    // VEGETACIÓN DEL ESCENARIO
+    // ========================================
+
+    const materialTronco = new THREE.MeshStandardMaterial({
+        color: 0x654321
+    });
+
+    const materialHojas = new THREE.MeshStandardMaterial({
+        color: 0x286b32
+    });
+
+    const materialArbusto = new THREE.MeshStandardMaterial({
+        color: 0x438b38
+    });
+
+
+    // ========================================
+    // FUNCIÓN PARA CREAR ÁRBOLES
+    // ========================================
+
+    function crearArbol(x, z, tamaño = 1) {
+
+        const arbol = new THREE.Group();
+
+        const tronco = new THREE.Mesh(
+            new THREE.CylinderGeometry(
+                0.18 * tamaño,
+                0.25 * tamaño,
+                2 * tamaño,
+                8
+            ),
+            materialTronco
+        );
+
+        tronco.position.y = tamaño;
+        arbol.add(tronco);
+
+        const copa = new THREE.Mesh(
+            new THREE.SphereGeometry(1 * tamaño, 10, 8),
+            materialHojas
+        );
+
+        copa.position.y = 2.3 * tamaño;
+        arbol.add(copa);
+
+        arbol.position.set(x, 0, z);
+        escena.add(arbol);
+    }
+
 
 // ========================================
 // FUNCIÓN PARA CREAR ARBUSTOS
@@ -354,102 +357,99 @@ function crearArbusto(x, z, tamaño = 1) {
     escena.add(arbusto);
 }
 
+
 // ========================================
 // ÁRBOLES INICIALES
+// DISTRIBUIDOS EN EL TERRENO 500 X 500
 // ========================================
 
-crearArbol(-50, -8, 1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
+// Zona izquierda
+crearArbol(-220, -180, 1.5);
+crearArbol(-190, -130, 1.3);
+crearArbol(-220, -70, 1.7);
+crearArbol(-190, -20, 1.5);
+crearArbol(-220, 50, 1.2);
+crearArbol(-190, 180, 1.6);
 
-crearArbol(-20, -50, 1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
+// Zona superior
+crearArbol(-130, -210, 1.4);
+crearArbol(-70, -220, 1.5);
+crearArbol(0, -220, 1.5);
+crearArbol(60, -210, 1.3);
+crearArbol(190, -210, 1.6);
 
-crearArbol(20, -15, 1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
+// Zona derecha
+crearArbol(220, -150, 1.5);
+crearArbol(210, -70, 1.3);
+crearArbol(220, 20, 1.7);
+crearArbol(220, 180, 1.5);
 
-crearArbol(30, 15, 1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
+// Zona inferior
+crearArbol(-210, 220, 1.5);
+crearArbol(-140, 210, 1.3);
+crearArbol(-70, 220, 1.7);
+crearArbol(40, 220, 1.5);
+crearArbol(150, 210, 1.2);
 
-crearArbol(-90, 35,1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
-
-crearArbol(-6, -8, 1.5);
-crearArbol(7, -12, 1.3);
-crearArbol(-8, 5, 1.7);
-crearArbol(8, 8, 1.5);
-crearArbol(-10, 15, 1.2);
-crearArbol(10, 20, 1.6);
-crearArbol(-7, 25, 1.4);
-crearArbol(6, 30, 1.5);
 
 // ========================================
 // ARBUSTOS INICIALES
 // ========================================
 
-crearArbusto(-3.5, -5, 1.2);
-crearArbusto(3.5, -8, 1);
-crearArbusto(-4, 3, 1.3);
-crearArbusto(4, 10, 1.2);
-crearArbusto(-3.5, 18, 1);
-crearArbusto(3.5, 25, 1.3);
-crearArbusto(-5, 32, 1.2);
-crearArbusto(5, 35, 1);
+// Zona izquierda
+crearArbusto(-205, -100, 1.2);
+crearArbusto(-180, 30, 1);
+crearArbusto(-205, 120, 1.3);
+
+// Zona superior
+crearArbusto(-110, -195, 1.2);
+crearArbusto(-20, -200, 1);
+crearArbusto(100, -190, 1.3);
+
+// Zona derecha
+crearArbusto(195, -110, 1.2);
+crearArbusto(190, 80, 1);
+crearArbusto(200, 140, 1.3);
+
+// Zona inferior
+crearArbusto(-150, 195, 1.2);
+crearArbusto(-50, 195, 1);
+crearArbusto(80, 195, 1.3);
+crearArbusto(170, 190, 1);
 
 
- 
- 
- // ========================================
- // 1000 ÁRBOLES EN TODO EL TERRENO
- // ========================================
+// ========================================
+// ÁRBOLES ALEATORIOS EN EL TERRENO 500 X 500
+// ========================================
 
 const posicionesArboles = [];
 let intentos = 0;
 
-while (posicionesArboles.length < 1000 && intentos < 50000) {
+while (posicionesArboles.length < 90 && intentos < 10000) {
 
     intentos++;
 
-    // Posiciones aleatorias por todo el terreno
-    const x = THREE.MathUtils.randFloat(-980, 980);
-    const z = THREE.MathUtils.randFloat(-980, 980);
-
-    // Mantener libre el espacio de la casa
-if (Math.abs(x - 600) < 40 && Math.abs(z + 600) < 40) {
-    continue;
-}
+    // Mantener los árboles dentro del terreno
+    const x = THREE.MathUtils.randFloat(-235, 235);
+    const z = THREE.MathUtils.randFloat(-235, 235);
 
     // Mantener despejado el camino central
-    if (Math.abs(x) < 10) {
+    if (Math.abs(x) < 9) {
+        continue;
+    }
+
+    // Evitar la zona de la pirámide
+    if (Math.hypot(x + 150, z - 100) < 30) {
+        continue;
+    }
+
+    // Evitar la zona del lago
+    if (Math.hypot(x - 100, z + 130) < 85) {
+        continue;
+    }
+
+    // Evitar la zona de la roca
+    if (Math.hypot(x - 180, z - 100) < 15) {
         continue;
     }
 
@@ -460,7 +460,7 @@ if (Math.abs(x - 600) < 40 && Math.abs(z + 600) < 40) {
             arbol.z - z
         );
 
-        return distancia < 25;
+        return distancia < 18;
     });
 
     if (ocupado) {
@@ -475,68 +475,7 @@ if (Math.abs(x - 600) < 40 && Math.abs(z + 600) < 40) {
     crearArbol(x, z, tamaño);
 }
 
-console.log("Árboles creados:", posicionesArboles.length);
-
-
-
-
-   
-      
-function crearArbolSagrado(x, z) {
-
-    const arbolSagrado = new THREE.Group();
-
-    // MATERIALES
-    const troncoMaterial = new THREE.MeshStandardMaterial({
-        color: 0x59351f,
-        roughness: 1
-    });
-
-    const raizMaterial = new THREE.MeshStandardMaterial({
-        color: 0x704326,
-        roughness: 1
-    });
-
-    // TRONCO PRINCIPAL
-    const tronco = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.1, 1.8, 9, 12),
-        troncoMaterial
-    );
-
-    tronco.position.y = 4.5;
-    arbolSagrado.add(tronco);
-
-    // TRONCO SUPERIOR
-    const troncoSuperior = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.7, 1.1, 4, 10),
-        troncoMaterial
-    );
-
-    troncoSuperior.position.set(0.3, 9.5, 0);
-    troncoSuperior.rotation.z = -0.12;
-    arbolSagrado.add(troncoSuperior);
-
-    // RAICES
-    for (let i = 0; i < 8; i++) {
-
-        const angulo = (i / 8) * Math.PI * 2;
-
-        const raiz = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.12, 0.65, 5, 8),
-            raizMaterial
-        );
-
-        raiz.position.set(
-            Math.cos(angulo) * 2,
-            0.35,
-            Math.sin(angulo) * 2
-        );
-
-        raiz.rotation.z = Math.cos(angulo) * 0.7;
-        raiz.rotation.x = Math.sin(angulo) * 0.7;
-
-        arbolSagrado.add(raiz);
-    }
+console.log("Árboles aleatorios creados:", posicionesArboles.length);
 
 
 // ========================================
@@ -958,31 +897,45 @@ casa.add(luzInterior);
 // ========================================
 // UBICACIÓN DE LA CASA
 // ========================================
-
-casa.position.set(600, 0, -600);
+casa.position.set(80, 0, 150);
 escena.add(casa);
 
 console.log("🏡 ¡Casa prehispánica construida!");
 
 
-    // COLOCAR EL ARBOL SAGRADO EN EL TERRENO
+// ========================================
+// 🌳 ÁRBOL SAGRADO - PISTA 2
+// ========================================
 
+// HOJAS DEL ÁRBOL
+const hojasOscuras = new THREE.MeshStandardMaterial({
+    color: 0x174d2b,
+    roughness: 1
+});
 
-    // HOJAS
-    const hojasOscuras = new THREE.MeshStandardMaterial({
-        color: 0x174d2b,
-        roughness: 1
-    });
+const hojasMedias = new THREE.MeshStandardMaterial({
+    color: 0x246b36,
+    roughness: 1
+});
 
-    const hojasMedias = new THREE.MeshStandardMaterial({
-        color: 0x267a3d,
-        roughness: 1
-    });
+const hojasClaras = new THREE.MeshStandardMaterial({
+    color: 0x368b45,
+    roughness: 1
+});
 
-    const hojasClaras = new THREE.MeshStandardMaterial({
-        color: 0x439b45,
-        roughness: 1
-    });
+// FUNCIÓN PARA CREAR EL ÁRBOL SAGRADO
+function crearArbolSagrado(x, z) {
+
+    const arbolSagrado = new THREE.Group();
+
+    // TRONCO
+    const troncoSagrado = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.5, 2.2, 10, 12),
+        materialTronco
+    );
+
+    troncoSagrado.position.y = 5;
+    arbolSagrado.add(troncoSagrado);
 
     // COPA GIGANTE
     const capas = [
@@ -1009,92 +962,75 @@ console.log("🏡 ¡Casa prehispánica construida!");
         arbolSagrado.add(hojas);
     });
 
-    // ========================================
-// ⭐ ESTRELLA DORADA DE LA PISTA
-// ========================================
+    // ESTRELLA DORADA DE LA PISTA
+    const estrella = new THREE.Group();
 
-const estrella = new THREE.Group();
+    const formaEstrella = new THREE.Shape();
 
-// Dibujar estrella de cinco puntas
-const formaEstrella = new THREE.Shape();
+    for (let i = 0; i < 10; i++) {
 
-for (let i = 0; i < 10; i++) {
+        const radio = i % 2 === 0 ? 1.2 : 0.5;
+        const angulo = (i * Math.PI) / 5 - Math.PI / 2;
 
-    const radio = i % 2 === 0 ? 1.2 : 0.5;
-    const angulo = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = Math.cos(angulo) * radio;
+        const py = Math.sin(angulo) * radio;
 
-    const px = Math.cos(angulo) * radio;
-    const py = Math.sin(angulo) * radio;
-
-    if (i === 0) {
-        formaEstrella.moveTo(px, py);
-    } else {
-        formaEstrella.lineTo(px, py);
+        if (i === 0) {
+            formaEstrella.moveTo(px, py);
+        } else {
+            formaEstrella.lineTo(px, py);
+        }
     }
-}
 
-formaEstrella.closePath();
+    formaEstrella.closePath();
 
-const geometriaEstrella = new THREE.ShapeGeometry(formaEstrella);
+    const figuraEstrella = new THREE.Mesh(
+        new THREE.ShapeGeometry(formaEstrella),
+        new THREE.MeshBasicMaterial({
+            color: 0xffd700,
+            side: THREE.DoubleSide
+        })
+    );
 
-const materialEstrella = new THREE.MeshBasicMaterial({
-    color: 0xffd700,
-    side: THREE.DoubleSide
-});
+    estrella.add(figuraEstrella);
 
-const figuraEstrella = new THREE.Mesh(
-    geometriaEstrella,
-    materialEstrella
-);
+    // LUZ DORADA
+    const luzEstrella = new THREE.PointLight(
+        0xffc928,
+        5,
+        18
+    );
 
-estrella.add(figuraEstrella);
+    estrella.add(luzEstrella);
 
-// Luz dorada
-const luzEstrella = new THREE.PointLight(
-    0xffc928,
-    5,
-    18
-);
+    // HALO LUMINOSO
+    const halo = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5, 16, 16),
+        new THREE.MeshBasicMaterial({
+            color: 0xffd700,
+            transparent: true,
+            opacity: 0.15
+        })
+    );
 
-estrella.add(luzEstrella);
+    estrella.add(halo);
 
-// Halo luminoso
-const halo = new THREE.Mesh(
-    new THREE.SphereGeometry(1.5, 16, 16),
-    new THREE.MeshBasicMaterial({
-        color: 0xffd700,
-        transparent: true,
-        opacity: 0.15
-    })
-);
+    estrella.position.set(0, 5.5, 1.9);
 
-estrella.add(halo);
+    arbolSagrado.add(estrella);
 
-// Posición sobre el árbol
-estrella.position.set(0,5.5,1.9);
+    // GUARDAR REFERENCIA PARA ANIMARLA
+    estrellaPista = estrella;
 
-arbolSagrado.add(estrella);
-
-// Guardar referencia para animarla
-estrellaPista = estrella;
-
-    // COLOCAR EN EL ESCENARIO
+    // COLOCAR ÁRBOL EN EL ESCENARIO
     arbolSagrado.position.set(x, 0, z);
     escena.add(arbolSagrado);
 
     return arbolSagrado;
 }
-   let estrellaPista = null;
-let estrellaCasa = null;
 
-let pista2Descubierta = false;
-let pista5Descubierta = false;
-
-// ========================================
-// COLOCAR EL ARBOL SAGRADO
-// ========================================
-
-    crearArbolSagrado(-650, -400);
+// COLOCAR EL ÁRBOL SAGRADO
+crearArbolSagrado(-180, -160);
 
 
 // ========================================
@@ -1152,7 +1088,7 @@ const halo3 = new THREE.Mesh(
 estrellaPista3.add(halo3);
 
 // Colocar cerca de la orilla del lago
-estrellaPista3.position.set(425, 4.5, 250);
+estrellaPista3.position.set(150, 4.5, -130);
 
 escena.add(estrellaPista3);
  
@@ -1163,9 +1099,122 @@ escena.add(estrellaPista3);
 
 const estrellaPista4 = estrellaPista3.clone();
 
-estrellaPista4.position.set(29, 4.5, 750);
+estrellaPista4.position.set(180, 4.5, 100);
 
 escena.add(estrellaPista4);
+
+
+// ========================================
+// ⭐ DETECTAR CLICS EN LAS ESTRELLAS
+// ========================================
+
+const raycaster = new THREE.Raycaster();
+const puntero = new THREE.Vector2();
+
+const tarjetas = {
+    2: document.getElementById("tarjetaPista2"),
+    3: document.getElementById("tarjetaPista3"),
+    4: document.getElementById("tarjetaPista4"),
+    5: document.getElementById("tarjetaPista5")
+};
+
+const botonesAbrir = {
+    2: document.getElementById("abrirPista2"),
+    3: document.getElementById("abrirPista3"),
+    4: document.getElementById("abrirPista4"),
+    5: document.getElementById("abrirPista5")
+};
+
+// Estrellas relacionadas con cada tarjeta
+const estrellasPistas = [
+    { estrella: estrellaPista, pista: 2 },
+    { estrella: estrellaPista3, pista: 3 },
+    { estrella: estrellaPista4, pista: 4 },
+    { estrella: estrellaCasa, pista: 5 }
+];
+
+// Función para mostrar una tarjeta
+function mostrarPista(numero) {
+
+    const tarjeta = tarjetas[numero];
+
+    if (tarjeta) {
+        tarjeta.hidden = false;
+    }
+
+    if (botonesAbrir[numero]) {
+        botonesAbrir[numero].hidden = true;
+    }
+}
+
+// Detectar clic sobre las estrellas
+renderizador.domElement.addEventListener("click", (evento) => {
+
+    const rect = renderizador.domElement.getBoundingClientRect();
+
+    puntero.x =
+        ((evento.clientX - rect.left) / rect.width) * 2 - 1;
+
+    puntero.y =
+        -((evento.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(puntero, camara);
+
+    for (const elemento of estrellasPistas) {
+
+        if (!elemento.estrella) continue;
+
+        const intersecciones = raycaster.intersectObject(
+            elemento.estrella,
+            true
+        );
+
+        if (intersecciones.length > 0) {
+
+            mostrarPista(elemento.pista);
+            break;
+        }
+    }
+});
+
+// ========================================
+// BOTONES PARA VOLVER A ABRIR LAS PISTAS
+// ========================================
+
+for (let i = 2; i <= 5; i++) {
+
+    const boton = botonesAbrir[i];
+
+    if (boton) {
+        boton.addEventListener("click", () => {
+            mostrarPista(i);
+        });
+    }
+}
+
+// ========================================
+// BOTONES CONTINUAR
+// ========================================
+
+for (let i = 2; i <= 5; i++) {
+
+    const botonContinuar = document.getElementById(
+        `continuarPista${i}`
+    );
+
+    if (botonContinuar) {
+
+        botonContinuar.addEventListener("click", () => {
+
+            tarjetas[i].hidden = true;
+
+            if (botonesAbrir[i]) {
+                botonesAbrir[i].hidden = false;
+            }
+        });
+    }
+}
+
 
 
 
@@ -1340,7 +1389,7 @@ escena.add(estrellaPista4);
     pluma2.rotation.z = 0.25;
 
     // COLOCAR EXPLORADOR EN EL ESCENARIO
-    jugador.position.set(0, 0, 0);
+    jugador.position.set(-175, 0, 112);
 
     escena.add(jugador);
 
@@ -1363,8 +1412,8 @@ escena.add(estrellaPista4);
 
 function chocaConCasa(x, z) {
 
-    const cx = 600;
-    const cz = -600;
+      const cx = 80;
+      const cz = 150;
     const radioJugador = 0.65;
 
     // Convertir posición del jugador a coordenadas locales
@@ -1395,6 +1444,7 @@ function chocaConCasa(x, z) {
     // PARED FRONTAL DERECHA
     if (chocaRectangulo(2.7, 9, 7.7, 8.3)) return true;
 
+
     // ========================================
     // 🪵 MESA INTERIOR
     // ========================================
@@ -1421,439 +1471,240 @@ function chocaConCasa(x, z) {
 }
 
 
-    // 8. MOVIMIENTO Y CÁMARA EN TERCERA PERSONA
-    function animar() {
-        requestAnimationFrame(animar);
-
-          // ========================================
-// ⭐ ANIMACIÓN DE LA ESTRELLA DORADA
+// ========================================
+// 8. MOVIMIENTO Y CÁMARA EN TERCERA PERSONA
 // ========================================
 
-if (estrellaPista) {
+function animar() {
 
-    // La estrella flota suavemente
-    estrellaPista.position.y =
-        5.5 + Math.sin(Date.now() * 0.003) * 0.4;
+    requestAnimationFrame(animar);
 
-    // La estrella gira
-    estrellaPista.rotation.y += 0.01;
+    // ========================================
+    // ⭐ ANIMACIÓN DE LA ESTRELLA DEL ÁRBOL
+    // ========================================
 
-    // Efecto de brillo
-    const brillo = 1 + Math.sin(Date.now() * 0.005) * 0.15;
+    if (estrellaPista) {
 
-    estrellaPista.scale.setScalar(brillo);
-}
+        estrellaPista.position.y =
+            5.5 + Math.sin(Date.now() * 0.003) * 0.4;
 
+        estrellaPista.rotation.y += 0.01;
 
-// ⭐ ANIMACIÓN DE LA ESTRELLA DE LA CASA
-estrellaCasa.position.y =
-    2.8 + Math.sin(Date.now() * 0.003) * 0.25;
+        const brillo = 1 + Math.sin(Date.now() * 0.005) * 0.15;
 
-estrellaCasa.rotation.z += 0.02;
+        estrellaPista.scale.setScalar(brillo);
+    }
 
-const brilloCasa =
-    1 + Math.sin(Date.now() * 0.005) * 0.15;
+    // ========================================
+    // ⭐ ANIMACIÓN DE LA ESTRELLA DE LA CASA
+    // ========================================
 
-estrellaCasa.scale.setScalar(brilloCasa);
+    if (estrellaCasa) {
 
+        estrellaCasa.position.y =
+            2.8 + Math.sin(Date.now() * 0.003) * 0.25;
 
-        const velocidad = 2.;
+        estrellaCasa.rotation.z += 0.02;
 
-        let movimientoX = 0;
-        let movimientoZ = 0;
+        const brilloCasa =
+            1 + Math.sin(Date.now() * 0.005) * 0.15;
 
-        if (teclas["w"] || teclas["arrowup"]) movimientoZ -= 1;
-        if (teclas["s"] || teclas["arrowdown"]) movimientoZ += 1;
-        if (teclas["a"] || teclas["arrowleft"]) movimientoX -= 1;
-        if (teclas["d"] || teclas["arrowright"]) movimientoX += 1;
+        estrellaCasa.scale.setScalar(brilloCasa);
+    }
 
-        if (movimientoX !== 0 || movimientoZ !== 0) {
+    // ========================================
+    // ⭐ ANIMACIÓN DE LA ESTRELLA - PISTA 3
+    // ========================================
 
-            const longitud = Math.sqrt(
-                movimientoX * movimientoX +
-                movimientoZ * movimientoZ
-            );
+    estrellaPista3.position.y =
+        4.5 + Math.sin(Date.now() * 0.003) * 0.4;
 
-            movimientoX /= longitud;
-            movimientoZ /= longitud;
+    estrellaPista3.rotation.y += 0.01;
 
-            const nuevoX = jugador.position.x + movimientoX * velocidad;
-            const nuevoZ = jugador.position.z + movimientoZ * velocidad;
+    const brillo3 =
+        1 + Math.sin(Date.now() * 0.005) * 0.15;
 
-if (!chocaConCasa(nuevoX, nuevoZ)) {
-    jugador.position.x = nuevoX;
-    jugador.position.z = nuevoZ;
-}
+    estrellaPista3.scale.setScalar(brillo3);
 
+    // ========================================
+    // ⭐ ANIMACIÓN DE LA ESTRELLA - PISTA 4
+    // ========================================
 
-        // ⭐ ANIMACIÓN DE LA ESTRELLA DE LA PISTA 3
-         estrellaPista3.position.y =
-            4.5 + Math.sin(Date.now() * 0.003) * 0.4;
+    estrellaPista4.position.y =
+        4.5 + Math.sin(Date.now() * 0.003) * 0.4;
 
-        estrellaPista3.rotation.y += 0.01;
+    estrellaPista4.rotation.y += 0.01;
 
-         const brillo3 = 1 + Math.sin(Date.now() * 0.005) * 0.15;
-        estrellaPista3.scale.setScalar(brillo3);
+    const brillo4 =
+        1 + Math.sin(Date.now() * 0.005) * 0.15;
 
-        // ⭐ ANIMACIÓN DE LA ESTRELLA - PISTA 4
-estrellaPista4.position.y =
-    4.5 + Math.sin(Date.now() * 0.003) * 0.4;
+    estrellaPista4.scale.setScalar(brillo4);
 
-estrellaPista4.rotation.y += 0.01;
+    // ========================================
+    // 🌊 ANIMACIÓN DEL LAGO
+    // ========================================
 
-const brillo4 = 1 + Math.sin(Date.now() * 0.005) * 0.15;
-estrellaPista4.scale.setScalar(brillo4);
+    const tiempoLago = relojLago.getElapsedTime();
 
+    agua.position.y =
+        0.08 + Math.sin(tiempoLago * 2) * 0.025;
+
+    agua.material.opacity =
+        0.88 + Math.sin(tiempoLago * 1.5) * 0.05;
+
+    const ondulacion =
+        1 + Math.sin(tiempoLago * 1.5) * 0.006;
+
+    agua.scale.set(ondulacion, ondulacion, 1);
+
+    // ========================================
+    // 🚶 MOVIMIENTO DEL EXPLORADOR
+    // ========================================
+
+    const velocidad = 2;
+
+    let movimientoX = 0;
+    let movimientoZ = 0;
+
+    if (teclas["w"] || teclas["arrowup"]) movimientoZ -= 1;
+    if (teclas["s"] || teclas["arrowdown"]) movimientoZ += 1;
+    if (teclas["a"] || teclas["arrowleft"]) movimientoX -= 1;
+    if (teclas["d"] || teclas["arrowright"]) movimientoX += 1;
+
+    if (movimientoX !== 0 || movimientoZ !== 0) {
+
+        const longitud = Math.sqrt(
+            movimientoX * movimientoX +
+            movimientoZ * movimientoZ
+        );
+
+        movimientoX /= longitud;
+        movimientoZ /= longitud;
+
+        const nuevoX =
+            jugador.position.x + movimientoX * velocidad;
+
+        const nuevoZ =
+            jugador.position.z + movimientoZ * velocidad;
 
         // ========================================
-        // 🌊 ANIMACIÓN DEL LAGO
+        // 🌎 LÍMITES DEL TERRENO 500 x 500
         // ========================================
 
-        const tiempoLago = relojLago.getElapsedTime();
+        const limiteTerreno = 245;
 
-        // Movimiento suave de la superficie
-        agua.position.y = 0.08 + Math.sin(tiempoLago * 2) * 0.025;
+        const dentroTerreno =
+            nuevoX >= -limiteTerreno &&
+            nuevoX <= limiteTerreno &&
+            nuevoZ >= -limiteTerreno &&
+            nuevoZ <= limiteTerreno;
 
-         // Pequeño efecto de brillo
-         agua.material.opacity = 0.88 + Math.sin(tiempoLago * 1.5) * 0.05;
+        if (dentroTerreno && !chocaConCasa(nuevoX, nuevoZ)) {
 
-          // Ondulación visual muy ligera
-            const ondulacion = 1 + Math.sin(tiempoLago * 1.5) * 0.006;
-             agua.scale.set(ondulacion, ondulacion, 1);
-
-
-      
-        // ========================================
-        // DESCUBRIR LA SEGUNDA PISTA
-// ========================================
-
-
-
-            jugador.rotation.y = Math.atan2(
-                movimientoX,
-                movimientoZ
-            );
+            jugador.position.x = nuevoX;
+            jugador.position.z = nuevoZ;
         }
 
+        // Girar al explorador según la dirección
+        jugador.rotation.y = Math.atan2(
+            movimientoX,
+            movimientoZ
+        );
+    }
 
-        // ========================================
-// ⭐ DESCUBRIR LA ÚLTIMA PISTA DE LA CASA
-// ========================================
+    
+    // ========================================
+    // 🎥 SEGUIMIENTO DE LA CÁMARA
+    // ========================================
 
-if (estrellaCasa && !pista5Descubierta) {
-
-    const posicionEstrellaCasa = new THREE.Vector3();
-
-    estrellaCasa.getWorldPosition(posicionEstrellaCasa);
-
-    const distanciaCasa = Math.hypot(
-        jugador.position.x - posicionEstrellaCasa.x,
-        jugador.position.z - posicionEstrellaCasa.z
+    const posicionCamara = new THREE.Vector3(
+        jugador.position.x,
+        jugador.position.y + 7,
+        jugador.position.z + 12
     );
 
-    // Detectar cuando el personaje se acerca a la estrella
-    if (distanciaCasa < 4.5) {
+    camara.position.lerp(posicionCamara, 0.08);
 
-        pista5Descubierta = true;
+    camara.lookAt(
+        jugador.position.x,
+        jugador.position.y + 1,
+        jugador.position.z
+    );
 
-        const tarjeta = document.getElementById("tarjetaPista5");
-        const boton = document.getElementById("abrirPista5");
-
-        if (tarjeta) tarjeta.hidden = false;
-        if (boton) boton.hidden = false;
-    }
+    // DIBUJAR LA ESCENA
+    renderizador.render(escena, camara);
 }
 
 // ========================================
-// 🌊 PERSONAJE SUMERGIDO EN EL LAGO
-// ========================================
-
-const distanciaLago = Math.hypot(
-    jugador.position.x - lago.position.x,
-    jugador.position.z - lago.position.z
-);
-
-// Si entra al agua, baja hasta el cuello
-const alturaObjetivo = distanciaLago < 59 ? -1.65 : 0;
-
-// Movimiento gradual al entrar y salir
-jugador.position.y +=
-    (alturaObjetivo - jugador.position.y) * 0.28;
-
-
-        // ========================================
-        // CÁMARA DINÁMICA EN TERCERA PERSONA
-        // ========================================
-
-        const distanciaCamara = 9;
-        const alturaCamara = 5;
-
-        // Desplazamiento detrás del personaje
-        const desplazamientoCamara = new THREE.Vector3(
-            0,
-            alturaCamara,
-            -distanciaCamara
-        );
-
-        // Girar la cámara según la orientación del jugador
-        desplazamientoCamara.applyAxisAngle(
-            new THREE.Vector3(0, 1, 0),
-            jugador.rotation.y
-        );
-
-        // Calcular la posición de la cámara
-        const posicionCamara = new THREE.Vector3(
-            jugador.position.x + desplazamientoCamara.x,
-            jugador.position.y + desplazamientoCamara.y,
-            jugador.position.z + desplazamientoCamara.z
-        );
-
-        // Seguimiento suave
-        camara.position.lerp(posicionCamara, 0.12);
-
-        // La cámara mira al personaje
-        camara.lookAt(
-            jugador.position.x,
-            jugador.position.y + 1.5,
-            jugador.position.z
-        );
-
-        
-        renderizador.render(escena, camara);
-    }
-
-
-    animar();
-
-
-// ========================================
-// ⭐ DETECTAR CLIC SOBRE LA ESTRELLA
-// ========================================
-
-const posicionPantallaEstrella = new THREE.Vector3();
-
-renderizador.domElement.addEventListener("click", (evento) => {
-
-    if (!estrellaPista) return;
-
-    // Obtener posición real de la estrella
-    estrellaPista.getWorldPosition(posicionPantallaEstrella);
-
-    // Convertir posición 3D a posición de pantalla
-    posicionPantallaEstrella.project(camara);
-
-    const rect = renderizador.domElement.getBoundingClientRect();
-
-    const estrellaX =
-        (posicionPantallaEstrella.x + 1) * rect.width / 2 + rect.left;
-
-    const estrellaY =
-        (1 - posicionPantallaEstrella.y) * rect.height / 2 + rect.top;
-
-    // Calcular distancia entre clic y estrella
-    const distancia = Math.hypot(
-        evento.clientX - estrellaX,
-        evento.clientY - estrellaY
-    );
-
-    // Detectar clic cerca de la estrella
-    if (
-        distancia < 70 &&
-        posicionPantallaEstrella.z >= -1 &&
-        posicionPantallaEstrella.z <= 1
-    ) {
-
-        const tarjeta = document.getElementById("tarjetaPista2");
-        const boton = document.getElementById("abrirPista2");
-
-        if (tarjeta) tarjeta.hidden = false;
-        if (boton) boton.hidden = false;
-    }
-});
-
-
-
-// ========================================
-// ⭐ DETECTAR CLIC EN ESTRELLA - PISTA 3
-// ========================================
-
-const posicionPantallaEstrella3 = new THREE.Vector3();
-
-renderizador.domElement.addEventListener("click", (evento) => {
-
-    estrellaPista3.getWorldPosition(posicionPantallaEstrella3);
-
-    posicionPantallaEstrella3.project(camara);
-
-    const rect = renderizador.domElement.getBoundingClientRect();
-
-    const estrellaX =
-        (posicionPantallaEstrella3.x + 1) * rect.width / 2 + rect.left;
-
-    const estrellaY =
-        (1 - posicionPantallaEstrella3.y) * rect.height / 2 + rect.top;
-
-    const distancia = Math.hypot(
-        evento.clientX - estrellaX,
-        evento.clientY - estrellaY
-    );
-
-    if (
-        distancia < 70 &&
-        posicionPantallaEstrella3.z >= -1 &&
-        posicionPantallaEstrella3.z <= 1
-    ) {
-
-        const tarjeta = document.getElementById("tarjetaPista3");
-        const boton = document.getElementById("abrirPista3");
-
-        if (tarjeta) tarjeta.hidden = false;
-        if (boton) boton.hidden = false;
-    }
-
-});
-
-
-// ========================================
-// ⭐ DETECTAR CLIC EN ESTRELLA - PISTA 4
-// ========================================
-
-const posicionPantallaEstrella4 = new THREE.Vector3();
-
-renderizador.domElement.addEventListener("click", (evento) => {
-
-    estrellaPista4.getWorldPosition(posicionPantallaEstrella4);
-
-    posicionPantallaEstrella4.project(camara);
-
-    const rect = renderizador.domElement.getBoundingClientRect();
-
-    const estrellaX =
-        (posicionPantallaEstrella4.x + 1) * rect.width / 2 + rect.left;
-
-    const estrellaY =
-        (1 - posicionPantallaEstrella4.y) * rect.height / 2 + rect.top;
-
-    const distancia = Math.hypot(
-        evento.clientX - estrellaX,
-        evento.clientY - estrellaY
-    );
-
-    if (
-        distancia < 70 &&
-        posicionPantallaEstrella4.z >= -1 &&
-        posicionPantallaEstrella4.z <= 1
-    ) {
-
-        const tarjeta = document.getElementById("tarjetaPista4");
-        const boton = document.getElementById("abrirPista4");
-
-        if (tarjeta) tarjeta.hidden = false;
-        if (boton) boton.hidden = false;
-    }
-
-});
-
-
-    // 8. ADAPTAR A DIFERENTES PANTALLAS
-    window.addEventListener("resize", () => {
-
-        camara.aspect = window.innerWidth / window.innerHeight;
-        camara.updateProjectionMatrix();
-
-        renderizador.setSize(
-            window.innerWidth,
-            window.innerHeight
-        );
-    });
-}
-
-
-// ========================================
-// SISTEMA PARA ABRIR Y MINIMIZAR LAS PISTAS
+// BOTÓN PARA MINIMIZAR LA PISTA 1
 // ========================================
 
 const panelPista = document.getElementById("panelPista");
-const btnMinimizar = document.getElementById("minimizarPista");
-const btnAbrir = document.getElementById("abrirPista");
+const minimizarPista = document.getElementById("minimizarPista");
+const abrirPista = document.getElementById("abrirPista");
 
-if (panelPista && btnMinimizar && btnAbrir) {
+if (panelPista && minimizarPista && abrirPista) {
 
-    // MINIMIZAR LA PISTA
-    btnMinimizar.addEventListener("click", () => {
+    minimizarPista.addEventListener("click", () => {
         panelPista.hidden = true;
-        btnAbrir.hidden = false;
+        abrirPista.hidden = false;
     });
 
-    // VOLVER A ABRIR LA PISTA
-    btnAbrir.addEventListener("click", () => {
+    abrirPista.addEventListener("click", () => {
         panelPista.hidden = false;
-        btnAbrir.hidden = true;
-    });
-
-}
-
-// =====================================
-// MOSTRAR, CERRAR Y REABRIR PISTA 2
-// =====================================
-
-const tarjetaPista2 = document.getElementById("tarjetaPista2");
-const continuarPista2 = document.getElementById("continuarPista2");
-const abrirPista2 = document.getElementById("abrirPista2");
-
-if (continuarPista2 && tarjetaPista2) {
-    continuarPista2.addEventListener("click", () => {
-        tarjetaPista2.hidden = true;
-    });
-}
-
-if (abrirPista2 && tarjetaPista2) {
-    abrirPista2.addEventListener("click", () => {
-        tarjetaPista2.hidden = false;
+        abrirPista.hidden = true;
     });
 }
 
 // ========================================
-// MOSTRAR, CERRAR Y REABRIR PISTA 3
+// INICIAR ANIMACIÓN
 // ========================================
 
-const tarjetaPista3 = document.getElementById("tarjetaPista3");
-const continuarPista3 = document.getElementById("continuarPista3");
-const abrirPista3 = document.getElementById("abrirPista3");
-
-if (continuarPista3 && tarjetaPista3) {
-    continuarPista3.addEventListener("click", () => {
-        tarjetaPista3.hidden = true;
-    });
-}
-
-if (abrirPista3 && tarjetaPista3) {
-    abrirPista3.addEventListener("click", () => {
-        tarjetaPista3.hidden = false;
-    });
-}
+animar();
 
 // ========================================
-// 🍷 BOTONES DE LA PISTA 4
+// AJUSTAR ESCENA AL CAMBIAR EL TAMAÑO
 // ========================================
 
-const tarjetaPista4 = document.getElementById("tarjetaPista4");
-const continuarPista4 = document.getElementById("continuarPista4");
-const abrirPista4 = document.getElementById("abrirPista4");
+window.addEventListener("resize", () => {
 
-if (continuarPista4 && tarjetaPista4) {
-    continuarPista4.addEventListener("click", () => {
-        tarjetaPista4.hidden = true;
+    camara.aspect = window.innerWidth / window.innerHeight;
+    camara.updateProjectionMatrix();
 
-        if (abrirPista4) {
-            abrirPista4.hidden = false;
-        }
+    renderizador.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+});
+
+}
+
+
+// ========================================
+// 🗺️ BOTÓN PARA ABRIR Y CERRAR EL MAPA
+// ========================================
+
+const botonMapa = document.getElementById("botonMapa");
+const ventanaMapa = document.getElementById("ventanaMapa");
+const cerrarMapa = document.getElementById("cerrarMapa");
+
+// Abrir el mapa
+if (botonMapa && ventanaMapa) {
+    botonMapa.addEventListener("click", () => {
+        ventanaMapa.hidden = false;
     });
 }
 
-if (abrirPista4 && tarjetaPista4) {
-    abrirPista4.addEventListener("click", () => {
-        tarjetaPista4.hidden = false;
+// Cerrar el mapa
+if (cerrarMapa && ventanaMapa) {
+    cerrarMapa.addEventListener("click", () => {
+        ventanaMapa.hidden = true;
     });
 }
 
+// Cerrar también al presionar ESC
+document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && ventanaMapa) {
+        ventanaMapa.hidden = true;
+    }
+});

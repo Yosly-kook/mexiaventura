@@ -675,7 +675,8 @@ if (botonIniciarOlmeca)
 
     escenaVideoNivel1.style.display = "none";
 
-    window.location.href = "Niveles/NivelUno.html";
+    window.location.href = "Nivel3D/uno3d.html";
+
 
     };
 
@@ -706,6 +707,7 @@ if (botonIniciarOlmeca)
 
             alert("No se pudo reproducir el video.");
         }
+    });
 
 // ==========================================
 // 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
