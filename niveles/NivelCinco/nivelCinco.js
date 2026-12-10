@@ -24,6 +24,119 @@ const personajesEnemigos = [
 let turnoAliado = 0;
 let turnoEnemigo = 0;
 
+// ==========================================
+// SISTEMA DE VIDA DE LOS EJÉRCITOS
+// ==========================================
+
+let vidaAliados = 100;
+let vidaEnemigo = 100;
+
+const vidaMaxima = 100;
+
+function actualizarVida(esCorrecta) {
+
+    if (esCorrecta) {
+
+        // La Triple Alianza daña a Azcapotzalco
+        vidaEnemigo = Math.max(0, vidaEnemigo - 10);
+
+    } else {
+
+        // Azcapotzalco daña a la Triple Alianza
+        vidaAliados = Math.max(0, vidaAliados - 10);
+
+    }
+
+    // Actualizar barra de vida de los aliados
+    document.getElementById("vidaAliados").style.width =
+        `${(vidaAliados / vidaMaxima) * 100}%`;
+
+    document.getElementById("textoVidaAliados").textContent =
+        `${vidaAliados} / ${vidaMaxima}`;
+
+    // Actualizar barra de vida del enemigo
+    document.getElementById("vidaEnemigo").style.width =
+        `${(vidaEnemigo / vidaMaxima) * 100}%`;
+
+    document.getElementById("textoVidaEnemigo").textContent =
+        `${vidaEnemigo} / ${vidaMaxima} · Resistencia`;
+
+}
+
+// ==========================================
+// FINALIZAR BATALLA
+// ==========================================
+
+function finalizarBatalla(motivo) {
+
+    if (batallaTerminada) return;
+
+    batallaTerminada = true;
+
+    const pantalla = document.getElementById("pantallaResultado");
+    const titulo = document.getElementById("tituloResultado");
+    const mensaje = document.getElementById("mensajeResultado");
+    const resultadoAliados = document.getElementById("resultadoAliados");
+    const resultadoEnemigo = document.getElementById("resultadoEnemigo");
+    const botonRevancha = document.getElementById("botonRevancha");
+
+    // Mostrar las vidas finales
+    resultadoAliados.textContent = `${vidaAliados} VIDAS`;
+    resultadoEnemigo.textContent = `${vidaEnemigo} VIDAS`;
+
+    // Ocultar el botón de continuar
+    botonSiguiente.hidden = true;
+
+    // Bloquear las opciones
+    opcionesRespuesta.forEach(opcion => {
+        opcion.disabled = true;
+    });
+
+    // Determinar el resultado
+    if (vidaAliados <= 0) {
+
+        titulo.textContent = "¡AZCAPOTZALCO HA VENCIDO!";
+        mensaje.textContent = "La Triple Alianza ha sido derrotada. El asedio ha terminado.";
+
+    } else if (vidaEnemigo <= 0) {
+
+        titulo.textContent = "¡VICTORIA DE LA TRIPLE ALIANZA!";
+        mensaje.textContent = "Azcapotzalco ha caído ante la fuerza de la alianza.";
+
+    } else if (vidaAliados > vidaEnemigo) {
+
+        titulo.textContent = "¡VICTORIA DE LA TRIPLE ALIANZA!";
+        mensaje.textContent = "La Triple Alianza ha conseguido imponerse en el asedio.";
+
+    } else if (vidaEnemigo > vidaAliados) {
+
+        titulo.textContent = "¡AZCAPOTZALCO HA VENCIDO!";
+        mensaje.textContent = "Azcapotzalco terminó la batalla con mayor resistencia.";
+
+    } else {
+
+    titulo.textContent = "¡LA BATALLA HA TERMINADO EN EMPATE!";
+
+    if (!esRevancha) {
+
+        mensaje.textContent =
+            "Ambos ejércitos conservan la misma vida. ¡Es hora de una revancha!";
+
+        botonRevancha.hidden = false;
+
+    } else {
+
+        mensaje.textContent =
+            "¡Ningún ejército logró imponerse! La batalla termina en empate definitivo.";
+
+        botonRevancha.hidden = true;
+
+    }
+}
+
+    // Mostrar pantalla final
+    pantalla.hidden = false;
+}
 // PERSONAJE QUE SE ENCUENTRA ADELANTADO
 
 let personajeEnMovimiento = null;
@@ -82,6 +195,7 @@ const opcionesRespuesta = document.querySelectorAll(".opcion");
 const botonSiguiente = document.getElementById("botonSiguiente");
 
 let preguntaRespondida = false;
+let batallaTerminada = false;
 
 // ==========================================
 // BANCO DE PREGUNTAS - NIVEL 5
@@ -253,16 +367,107 @@ const preguntas = [
 
 ];
 
+// ==========================================
+// BANCO DE PREGUNTAS - REVANCHA
+// ==========================================
+
+const preguntasRevancha = [
+
+    {
+        etapa: 1,
+        dificultad: "Revancha",
+        pregunta: "Si dos equipos tienen la misma fuerza, ¿qué puede ayudar a uno a ganar?",
+        opciones: {
+            A: "La organización y una buena estrategia.",
+            B: "Dejar de colaborar.",
+            C: "No prepararse.",
+            D: "Separar a sus guerreros."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 1,
+        dificultad: "Revancha",
+        pregunta: "¿Qué ciudad fue una de las integrantes de la Triple Alianza?",
+        opciones: {
+            A: "Cholula.",
+            B: "Tlacopan.",
+            C: "Cempoala.",
+            D: "Tula."
+        },
+        correcta: "B"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Revancha",
+        pregunta: "Si un ejército está en desventaja, ¿qué sería más conveniente?",
+        opciones: {
+            A: "Actuar sin pensar.",
+            B: "Abandonar a sus aliados.",
+            C: "Organizar sus fuerzas y planear sus movimientos.",
+            D: "Dividir sus tropas."
+        },
+        correcta: "C"
+    },
+
+    {
+        etapa: 2,
+        dificultad: "Revancha",
+        pregunta: "¿Qué ventaja ofrece una alianza entre varias ciudades?",
+        opciones: {
+            A: "Cada ciudad lucha por separado.",
+            B: "Se eliminan todos los conflictos.",
+            C: "Pierden sus recursos.",
+            D: "Pueden unir sus recursos y fuerzas."
+        },
+        correcta: "D"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Revancha",
+        pregunta: "¿Qué acontecimiento fortaleció el poder de Tenochtitlan y sus aliados?",
+        opciones: {
+            A: "La derrota de Azcapotzalco.",
+            B: "La caída de los olmecas.",
+            C: "La fundación de Cholula.",
+            D: "La llegada de los españoles."
+        },
+        correcta: "A"
+    },
+
+    {
+        etapa: 3,
+        dificultad: "Revancha",
+        pregunta: "¿Qué enseñanza representa la formación de la Triple Alianza?",
+        opciones: {
+            A: "Que competir siempre es mejor.",
+            B: "Que la unión y la cooperación pueden dar fuerza.",
+            C: "Que es mejor evitar los acuerdos.",
+            D: "Que ninguna ciudad necesita aliados."
+        },
+        correcta: "B"
+    }
+
+];
+
+// Banco de preguntas que se utilizará actualmente
+let preguntasActuales = preguntas;
+
+// Identificar si estamos en la revancha
+let esRevancha = false;
 // Pregunta que se está mostrando
 let preguntaActual = 0;
 
 function mostrarPregunta() {
 
-    const pregunta = preguntas[preguntaActual];
+    const pregunta = preguntasActuales[preguntaActual];
 
     // Número de pregunta
     document.getElementById("numeroPregunta").textContent =
-        `PREGUNTA ${preguntaActual + 1} DE ${preguntas.length}`;
+    preguntaActual + 1;
 
     // Dificultad
     document.getElementById("dificultadPregunta").textContent =
@@ -292,7 +497,7 @@ function mostrarPregunta() {
 
 function actualizarEtapa() {
 
-    const etapaActual = preguntas[preguntaActual].etapa;
+    const etapaActual = preguntasActuales[preguntaActual].etapa;
 
     // Identificar las tres etapas
     const etapas = [
@@ -331,7 +536,7 @@ function comprobarRespuesta(opcionElegida) {
     preguntaRespondida = true;
 
     // Obtener la respuesta correcta de la pregunta actual
-    const respuestaCorrecta = preguntas[preguntaActual].correcta;
+    const respuestaCorrecta = preguntasActuales[preguntaActual].correcta;
 
     const esCorrecta = opcionElegida === respuestaCorrecta;
 
@@ -365,6 +570,14 @@ function comprobarRespuesta(opcionElegida) {
     // Avanzar al personaje correspondiente
     avanzarPersonaje(esCorrecta);
 
+    // Actualizar la vida de los ejércitos
+    actualizarVida(esCorrecta);
+
+    // Comprobar si algún ejército llegó a cero
+    if (vidaAliados <= 0 || vidaEnemigo <= 0) {
+        finalizarBatalla("vida");
+        return;
+}
     // Mostrar el botón para continuar
     botonSiguiente.hidden = false;
 }
@@ -382,7 +595,7 @@ botonSiguiente.addEventListener("click", () => {
     preguntaActual++;
 
     // Si todavía hay preguntas
-    if (preguntaActual < preguntas.length) {
+    if (preguntaActual < preguntasActuales.length) {
 
         preguntaRespondida = false;
 
@@ -398,13 +611,9 @@ botonSiguiente.addEventListener("click", () => {
 
     } else {
 
-        // Ya se respondieron las 12 preguntas
-        botonSiguiente.hidden = true;
+    // Se completaron las 12 preguntas
+    finalizarBatalla("preguntas");
 
-        document.getElementById("pregunta").textContent =
-            "¡Has completado las tres etapas del asedio de Azcapotzalco!";
-
-        document.getElementById("opcionesRespuesta").style.display = "none";
     }
 
 });
@@ -424,5 +633,46 @@ opcionesRespuesta.forEach(opcion => {
         comprobarRespuesta(opcionElegida);
 
     });
+
+});
+// ==========================================
+// INICIAR REVANCHA
+// ==========================================
+
+botonRevancha.addEventListener("click", () => {
+
+    // Activar modo revancha
+    esRevancha = true;
+
+    // Cambiar al banco de 6 preguntas
+    preguntasActuales = preguntasRevancha;
+
+    // Reiniciar el contador de preguntas
+    preguntaActual = 0;
+
+    // Permitir que continúe la batalla
+    batallaTerminada = false;
+    preguntaRespondida = false;
+
+    // Cerrar pantalla de resultados
+    document.getElementById("pantallaResultado").hidden = true;
+
+    // Ocultar botón de revancha
+    botonRevancha.hidden = true;
+
+    // Preparar las opciones
+    opcionesRespuesta.forEach(opcion => {
+
+        opcion.disabled = false;
+
+        opcion.classList.remove("correcta", "incorrecta");
+
+    });
+
+    // Ocultar botón siguiente
+    botonSiguiente.hidden = true;
+
+    // Mostrar primera pregunta de revancha
+    mostrarPregunta();
 
 });
