@@ -632,6 +632,7 @@ if (botonIniciarOlmeca)
        
         // Comprobar qué nivel seleccionó el jugador
         const nivel = window.nivelSeleccionado;
+        console.log("Nivel seleccionado:", nivel);
 
         // ACCESO DIRECTO AL NIVEL 5
         if (nivel === 4) {
@@ -644,18 +645,66 @@ if (botonIniciarOlmeca)
             // Cerrar la tarjeta del nivel
             cerrarNivel();
 
-            // Abrir el archivo del Nivel 5
-            window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+            // Ocultar el mapa
+            document.getElementById("pantallaMapa").style.display = "none";
+
+            // Mostrar las instrucciones del Nivel 5
+            const instrucciones = document.getElementById("escenaInstruccionesNivel5");
+
+            if (instrucciones) {
+                instrucciones.style.display = "flex";
+                instrucciones.style.opacity = "1";
+                // Animación cinematográfica de las instrucciones
+                if (typeof gsap !== "undefined") {
+
+                    gsap.fromTo(".contenido-instrucciones-nivel5",
+                        { opacity: 0 },
+                        { opacity: 1, duration: 1.2 }
+                    );
+
+                    gsap.fromTo(".subtitulo-instrucciones-nivel5",
+                        { opacity: 0, y: -25 },
+                        { opacity: 1, y: 0, duration: 1, delay: 0.2 }
+                    );
+
+                    gsap.fromTo(".personaje-instrucciones-nivel5",
+                        { opacity: 0, x: -100, scale: 0.85 },
+                        { opacity: 1, x: 0, scale: 1, duration: 1.3, delay: 0.4 }
+                    );
+
+                    gsap.fromTo(".dialogo-instrucciones-nivel5",
+                        { opacity: 0, y: 30 },
+                        { opacity: 1, y: 0, duration: 1, delay: 0.8 }
+                    );
+
+                    gsap.fromTo(
+                        ".boton-comenzar-nivel5, .boton-omitir-nivel5",
+                        { opacity: 0, y: 20 },
+                        { opacity: 1, y: 0, duration: 0.8, delay: 1.2, stagger: 0.2 }
+                    );
+                }
+            } else {
+                console.error("No se encontró la introducción del Nivel 5.");
+            }
 
             return;
         }
+        // ACCESO DIRECTO AL NIVEL 2
+    if (nivel === 2) {
+    cerrarNivel();
+
+    window.location.href =
+        "Niveldos/exploradores_teotihuacan_actualizado/index.html";
+
+    return;
+    }
 
         // Mantener el acceso actual al Nivel 1
         if (nivel !== 1) {
             alert("¡Este nivel estará disponible muy pronto!");
             return;
         }
-
+ 
         // Comprobar que existen los elementos de la cinemática
         if (!escenaVideoNivel1 || !videoCinematicoNivel1) {
             console.error("No se encontró el contenedor o el video.");
@@ -708,10 +757,7 @@ if (botonIniciarOlmeca)
             alert("No se pudo reproducir el video.");
         }
     });
-<<<<<<< HEAD
 
-=======
->>>>>>> c177fb0d228a2ae1db319dce81df0aded119b0e1
 // ==========================================
 // 8. AJUSTAR EL MAPA AL TAMAÑO DE LA VENTANA
 // ==========================================
@@ -775,4 +821,29 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", regresarDelBonus);
 } else {
     regresarDelBonus();
+}
+// ==========================================
+// INTRODUCCIÓN Y ACCESO AL NIVEL 5
+// ==========================================
+
+const botonBatallaNivel5 = document.getElementById("botonComenzarNivel5");
+const botonOmitirNivel5 = document.getElementById("botonOmitirInstrucciones5");
+
+function entrarAlNivel5() {
+
+    const instrucciones = document.getElementById("escenaInstruccionesNivel5");
+
+    if (instrucciones) {
+        instrucciones.style.display = "none";
+    }
+
+    window.location.href = "Niveles/NivelCinco/NivelCinco.html";
+}
+
+if (botonBatallaNivel5) {
+    botonBatallaNivel5.addEventListener("click", entrarAlNivel5);
+}
+
+if (botonOmitirNivel5) {
+    botonOmitirNivel5.addEventListener("click", entrarAlNivel5);
 }

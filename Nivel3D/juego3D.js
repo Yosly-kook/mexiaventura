@@ -416,18 +416,38 @@ function reiniciarMision() {
 
     aviso.style.display = 'none';
     pantallaFinal.style.display = 'none';
+misionTerminada = false;
+misionIniciada = false;
 
-    misionTerminada = false;
-    misionIniciada = true;
-
-    reloj.start();
+pantallaFinal.style.display = 'none';
+cronometro.style.display = 'none';
+comenzarPartida();
 }
 
 document.getElementById('botonReintentar')
     .addEventListener('click', reiniciarMision);
 
+// Comenzar oficialmente la partida
+
+function comenzarPartida() {
+
+    tiempoRestante = 180;
+
+    cronometro.textContent = '03:00';
+    cronometro.style.display = 'flex';
+
+    misionIniciada = true;
+    misionTerminada = false;
+
+    teclas['KeyW'] = false;
+    teclas['KeyA'] = false;
+    teclas['KeyS'] = false;
+    teclas['KeyD'] = false;
+
+    reloj.start();
+}
 // ======================================
-// INICIAR MISIÓN
+// INICIAR MISIÓN DIRECTAMENTE
 // ======================================
 
 const botonComenzar = document.getElementById('comenzarMision');
@@ -435,17 +455,11 @@ const pantallaMision = document.getElementById('pantallaMision');
 
 botonComenzar.addEventListener('click', () => {
 
-    if (misionIniciada) return;
+    if (misionIniciada || misionTerminada) return;
 
     pantallaMision.style.display = 'none';
 
-    cronometro.style.display = 'flex';
-
-    misionIniciada = true;
-
-    tiempoRestante = 180;
-
-    reloj.start();
+    comenzarPartida();
 
 });
 
