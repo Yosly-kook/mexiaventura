@@ -421,8 +421,7 @@ misionIniciada = false;
 
 pantallaFinal.style.display = 'none';
 cronometro.style.display = 'none';
-
-reproducirVideoInicio();
+comenzarPartida();
 }
 
 document.getElementById('botonReintentar')
@@ -448,48 +447,22 @@ function comenzarPartida() {
     reloj.start();
 }
 // ======================================
-// INICIAR MISIÓN CON VIDEO
+// INICIAR MISIÓN DIRECTAMENTE
 // ======================================
 
 const botonComenzar = document.getElementById('comenzarMision');
 const pantallaMision = document.getElementById('pantallaMision');
 
-const escenaVideoInicio = document.getElementById('escenaVideoInicio');
-const videoCuentaRegresiva = document.getElementById('videoCuentaRegresiva');
-
-function reproducirVideoInicio() {
-
-    pantallaMision.style.display = 'none';
-    escenaVideoInicio.style.display = 'flex';
-
-    videoCuentaRegresiva.currentTime = 0;
-
-    videoCuentaRegresiva.onended = () => {
-
-        escenaVideoInicio.style.display = 'none';
-
-        comenzarPartida();
-
-    };
-
-    videoCuentaRegresiva.play().catch(error => {
-
-        console.error('Error al reproducir el video:', error);
-
-        escenaVideoInicio.style.display = 'none';
-
-        comenzarPartida();
-
-    });
-}
-
 botonComenzar.addEventListener('click', () => {
 
     if (misionIniciada || misionTerminada) return;
 
-    reproducirVideoInicio();
+    pantallaMision.style.display = 'none';
+
+    comenzarPartida();
 
 });
+
 // ======================================
 // 8. CREAR LAS DIEZ PIEZAS
 // ======================================
