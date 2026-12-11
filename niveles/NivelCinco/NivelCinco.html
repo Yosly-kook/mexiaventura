@@ -18,10 +18,13 @@
 
         <nav class="barra-superior">
 
-            <a href="../../Index.html" class="volver-mapa">
+            <a href="#" class="volver-mapa" onclick="
+                sessionStorage.setItem('regresarAlMapa', 'true');
+                window.location.href = '../../Index.html';
+                return false;
+            ">
                 ‹ Volver al mapa
             </a>
-
             <div class="informacion-epoca">
                 <span>♢ EL ORIGEN DE UN IMPERIO</span>
                 <span class="fecha">1428 d. C.</span>
@@ -324,6 +327,9 @@
 
             <button id="botonRevancha" hidden>
                 ⚔ JUGAR REVANCHA
+            </button>
+            <button id="botonVolverMapa">
+                ‹ VOLVER AL MAPA
             </button>
 
         </div>

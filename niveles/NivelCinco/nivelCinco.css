@@ -931,3 +931,24 @@ body {
     font-family: 'Cinzel', serif;
     cursor: pointer;
 }
+/* ==========================================
+   BOTÓN VOLVER AL MAPA
+========================================== */
+
+#botonVolverMapa {
+    padding: 14px 25px;
+    margin-left: 12px;
+    background: #261b16;
+    color: #e8c77e;
+    border: 1px solid var(--dorado-claro);
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#botonVolverMapa:hover {
+    background: #8b672d;
+    color: #fff1ce;
+    box-shadow: 0 0 15px rgba(232, 199, 126, 0.4);
+    transform: translateY(-2px);
+}

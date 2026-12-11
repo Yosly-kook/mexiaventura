@@ -79,6 +79,8 @@ function finalizarBatalla(motivo) {
     const resultadoAliados = document.getElementById("resultadoAliados");
     const resultadoEnemigo = document.getElementById("resultadoEnemigo");
     const botonRevancha = document.getElementById("botonRevancha");
+    const botonVolverMapa = document.getElementById("botonVolverMapa");
+    botonVolverMapa.hidden = false;
 
     // Mostrar las vidas finales
     resultadoAliados.textContent = `${vidaAliados} VIDAS`;
@@ -676,3 +678,20 @@ botonRevancha.addEventListener("click", () => {
     mostrarPregunta();
 
 });
+// ==========================================
+// VOLVER AL MAPA DESDE RESULTADOS
+// ==========================================
+
+const botonVolverMapa = document.getElementById("botonVolverMapa");
+
+if (botonVolverMapa) {
+
+    botonVolverMapa.addEventListener("click", () => {
+
+        sessionStorage.setItem("regresarAlMapa", "true");
+
+        window.location.href = "../../Index.html";
+
+    });
+
+}
