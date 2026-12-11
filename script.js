@@ -735,6 +735,8 @@ if (botonIniciarOlmeca)
         }
         // Detener las hojas para liberar recursos durante el video
         detenerHojasCanvas();
+        // Detener la música del mapa antes de iniciar la cinemática
+        detenerTodaLaMusica();
         // Mostrar la escena de video
         escenaVideoNivel1.style.display = "flex";
 
