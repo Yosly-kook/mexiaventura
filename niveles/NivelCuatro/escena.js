@@ -152,6 +152,401 @@ if (contenedor) {
     escena.add(lago);
 
 
+// ========================================
+// 🏛️ GRAN TENOCHTITLAN - PLATAFORMA
+// ========================================
+
+// Crear grupo principal de la ciudad
+granTenochtitlan = new THREE.Group();
+
+// Material de piedra para la plataforma
+const materialPlataformaCiudad = new THREE.MeshStandardMaterial({
+    color: 0xb69a70,
+    roughness: 1
+});
+
+// Base de la ciudad
+const plataformaCiudad = new THREE.Mesh(
+    new THREE.BoxGeometry(100, 1, 100),
+    materialPlataformaCiudad
+);
+
+// Elevar ligeramente la superficie
+plataformaCiudad.position.set(0, -0.48, 0);
+
+granTenochtitlan.add(plataformaCiudad);
+
+// Ubicar la ciudad frente al lago
+granTenochtitlan.position.set(100, 0, -270);
+
+// Incorporar la ciudad a la escena
+escena.add(granTenochtitlan);
+// ========================================
+// 🏛️ ENTRADA PRINCIPAL DE TENOCHTITLAN
+// ========================================
+
+const materialEntrada = new THREE.MeshStandardMaterial({
+    color: 0x9b7955,
+    roughness: 1
+});
+
+// Dos columnas de la entrada
+const columnaIzquierda = new THREE.Mesh(
+    new THREE.BoxGeometry(3, 9, 3),
+    materialEntrada
+);
+
+columnaIzquierda.position.set(-12, 4.5, 48);
+granTenochtitlan.add(columnaIzquierda);
+
+const columnaDerecha = new THREE.Mesh(
+    new THREE.BoxGeometry(3, 9, 3),
+    materialEntrada
+);
+
+columnaDerecha.position.set(12, 4.5, 48);
+granTenochtitlan.add(columnaDerecha);
+
+// Arco superior
+const arcoEntrada = new THREE.Mesh(
+    new THREE.BoxGeometry(27, 3, 4),
+    materialEntrada
+);
+
+arcoEntrada.position.set(0, 10, 48);
+granTenochtitlan.add(arcoEntrada);
+
+// Camino de entrada
+const caminoEntrada = new THREE.Mesh(
+    new THREE.BoxGeometry(24, 0.15, 22),
+    new THREE.MeshStandardMaterial({
+        color: 0xc5a77b,
+        roughness: 1
+    })
+);
+
+// ========================================
+// 🏛️ TEMPLO MAYOR DE TENOCHTITLAN
+// ========================================
+
+const materialTemplo = new THREE.MeshStandardMaterial({
+    color: 0xb99a70,
+    roughness: 1
+});
+
+const materialEscalinata = new THREE.MeshStandardMaterial({
+    color: 0x806348,
+    roughness: 1
+});
+
+// Primer nivel
+const nivel1 = new THREE.Mesh(
+    new THREE.BoxGeometry(34, 5, 30),
+    materialTemplo
+);
+nivel1.position.set(0, 2.6, 0);
+granTenochtitlan.add(nivel1);
+
+// Segundo nivel
+const nivel2 = new THREE.Mesh(
+    new THREE.BoxGeometry(27, 5, 24),
+    materialTemplo
+);
+nivel2.position.set(0, 7.6, 0);
+granTenochtitlan.add(nivel2);
+
+// Tercer nivel
+const nivel3 = new THREE.Mesh(
+    new THREE.BoxGeometry(20, 4, 18),
+    materialTemplo
+);
+nivel3.position.set(0, 12.1, 0);
+granTenochtitlan.add(nivel3);
+
+// Santuario superior
+const santuario = new THREE.Mesh(
+    new THREE.BoxGeometry(12, 7, 10),
+    new THREE.MeshStandardMaterial({
+        color: 0x9c6845,
+        roughness: 1
+    })
+);
+santuario.position.set(0, 17.6, 0);
+granTenochtitlan.add(santuario);
+
+// Escalinata frontal
+const escalinata = new THREE.Mesh(
+    new THREE.BoxGeometry(9, 8, 12),
+    materialEscalinata
+);
+escalinata.position.set(0, 4, 21);
+granTenochtitlan.add(escalinata);
+
+console.log("Templo Mayor construido");
+
+caminoEntrada.position.set(0, 0.1, 35);
+granTenochtitlan.add(caminoEntrada);
+
+console.log("Entrada de Gran Tenochtitlan creada");
+
+console.log("🏛️ Plataforma de Gran Tenochtitlan creada");
+
+// ========================================
+// 🏛️ TEMPLOS SECUNDARIOS
+// ========================================
+
+function crearTemploSecundario(x, z, escala = 1) {
+
+    const templo = new THREE.Group();
+
+    const materialBase = new THREE.MeshStandardMaterial({
+        color: 0xa88a65,
+        roughness: 1
+    });
+
+    const materialSuperior = new THREE.MeshStandardMaterial({
+        color: 0x966b49,
+        roughness: 1
+    });
+
+    // Base del templo
+    const base = new THREE.Mesh(
+        new THREE.BoxGeometry(16 * escala, 3 * escala, 14 * escala),
+        materialBase
+    );
+    base.position.y = 1.5 * escala;
+    templo.add(base);
+
+    // Cuerpo superior
+    const cuerpo = new THREE.Mesh(
+        new THREE.BoxGeometry(11 * escala, 5 * escala, 10 * escala),
+        materialBase
+    );
+    cuerpo.position.y = 5.5 * escala;
+    templo.add(cuerpo);
+
+    // Santuario
+    const santuario = new THREE.Mesh(
+        new THREE.BoxGeometry(8 * escala, 5 * escala, 7 * escala),
+        materialSuperior
+    );
+    santuario.position.y = 10.5 * escala;
+    templo.add(santuario);
+
+    templo.position.set(x, 0, z);
+    granTenochtitlan.add(templo);
+}
+
+// Colocar los dos templos alrededor del Templo Mayor
+crearTemploSecundario(-32, -12, 0.85);
+crearTemploSecundario(32, -12, 0.85);
+
+console.log("Templos secundarios construidos");
+
+// ========================================
+// 🏠 VIVIENDAS DE GRAN TENOCHTITLAN
+// ========================================
+
+function crearViviendaCiudad(x, z, escala = 1) {
+
+    const vivienda = new THREE.Group();
+
+    const materialPared = new THREE.MeshStandardMaterial({
+        color: 0xc49a6c,
+        roughness: 1
+    });
+
+    const materialTecho = new THREE.MeshStandardMaterial({
+        color: 0x806044,
+        roughness: 1
+    });
+
+    const materialPuerta = new THREE.MeshStandardMaterial({
+        color: 0x503b2b,
+        roughness: 1
+    });
+
+    // Paredes
+    const paredes = new THREE.Mesh(
+        new THREE.BoxGeometry(12 * escala, 7 * escala, 10 * escala),
+        materialPared
+    );
+
+    paredes.position.y = 3.5 * escala;
+    vivienda.add(paredes);
+
+    // Techo plano
+    const techo = new THREE.Mesh(
+        new THREE.BoxGeometry(13 * escala, 0.8 * escala, 11 * escala),
+        materialTecho
+    );
+
+    techo.position.y = 7.4 * escala;
+    vivienda.add(techo);
+
+    // Puerta frontal
+    const puerta = new THREE.Mesh(
+        new THREE.BoxGeometry(2.5 * escala, 4 * escala, 0.3 * escala),
+        materialPuerta
+    );
+
+    puerta.position.set(0, 2 * escala, 5.1 * escala);
+    vivienda.add(puerta);
+
+    vivienda.position.set(x, 0, z);
+    granTenochtitlan.add(vivienda);
+}
+
+// Distribución de viviendas alrededor del centro ceremonial
+crearViviendaCiudad(-38, 30, 1);
+crearViviendaCiudad(-58, 30, 0.9);
+crearViviendaCiudad(38, 30, 1);
+crearViviendaCiudad(58, 30, 0.9);
+
+crearViviendaCiudad(-55, -35, 0.9);
+crearViviendaCiudad(55, -35, 0.9);
+
+crearViviendaCiudad(-35, 55, 0.85);
+crearViviendaCiudad(35, 55, 0.85);
+
+console.log("Viviendas de Gran Tenochtitlan construidas");
+
+// ========================================
+// 🌊 CANALES DE GRAN TENOCHTITLAN
+// ========================================
+
+const materialAguaCiudad = new THREE.MeshStandardMaterial({
+    color: 0x287f9b,
+    roughness: 0.25,
+    metalness: 0.1
+});
+
+// Canal horizontal
+const canalHorizontal = new THREE.Mesh(
+    new THREE.BoxGeometry(100, 0.12, 5),
+    materialAguaCiudad
+);
+
+canalHorizontal.position.set(0, 0.08, -45);
+granTenochtitlan.add(canalHorizontal);
+
+// Canal vertical
+const canalVertical = new THREE.Mesh(
+    new THREE.BoxGeometry(5, 0.12, 100),
+    materialAguaCiudad
+);
+
+canalVertical.position.set(-45, 0.09, 0);
+granTenochtitlan.add(canalVertical);
+
+console.log("Canales de Gran Tenochtitlan construidos");
+
+// ========================================
+// 🌳 ÁREAS VERDES Y ÁRBOLES
+// ========================================
+
+const materialTierraVerde = new THREE.MeshStandardMaterial({
+    color: 0x527d3b,
+    roughness: 1
+});
+
+const materialTroncoCiudad = new THREE.MeshStandardMaterial({
+    color: 0x70452b,
+    roughness: 1
+});
+
+const materialHojasCiudad = new THREE.MeshStandardMaterial({
+    color: 0x286b36,
+    roughness: 1
+});
+
+// Crear jardines
+function crearJardinCiudad(x, z) {
+    const jardin = new THREE.Mesh(
+        new THREE.BoxGeometry(12, 0.18, 10),
+        materialTierraVerde
+    );
+
+    jardin.position.set(x, 0.12, z);
+    granTenochtitlan.add(jardin);
+}
+
+// Crear árboles
+function crearArbolCiudad(x, z, escala = 1) {
+    const arbol = new THREE.Group();
+
+    const tronco = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            0.6 * escala,
+            0.9 * escala,
+            5 * escala,
+            8
+        ),
+        materialTroncoCiudad
+    );
+
+    tronco.position.y = 2.5 * escala;
+    arbol.add(tronco);
+
+    const copa = new THREE.Mesh(
+        new THREE.SphereGeometry(3.5 * escala, 8, 8),
+        materialHojasCiudad
+    );
+
+    copa.position.y = 6 * escala;
+    arbol.add(copa);
+
+    arbol.position.set(x, 0.2, z);
+    granTenochtitlan.add(arbol);
+}
+
+// Jardines
+crearJardinCiudad(-43, 5);
+crearJardinCiudad(43, 5);
+crearJardinCiudad(-45, 45);
+crearJardinCiudad(45, 45);
+
+// Árboles decorativos
+crearArbolCiudad(-43, 5, 0.8);
+crearArbolCiudad(43, 5, 0.8);
+crearArbolCiudad(-45, 45, 0.8);
+crearArbolCiudad(45, 45, 0.8);
+
+console.log("Áreas verdes de Gran Tenochtitlan construidas");
+
+// ========================================
+// 🌉 PUENTES DE GRAN TENOCHTITLAN
+// ========================================
+
+const materialPuente = new THREE.MeshStandardMaterial({
+    color: 0x98734f,
+    roughness: 1
+});
+
+function crearPuenteCiudad(x, z, ancho, largo, rotacion = 0) {
+
+    const puente = new THREE.Mesh(
+        new THREE.BoxGeometry(ancho, 0.5, largo),
+        materialPuente
+    );
+
+    puente.position.set(x, 0.35, z);
+    puente.rotation.y = rotacion;
+
+    granTenochtitlan.add(puente);
+}
+
+// Puentes sobre el canal horizontal
+crearPuenteCiudad(-25, -45, 9, 8);
+crearPuenteCiudad(25, -45, 9, 8);
+
+// Puentes sobre el canal vertical
+crearPuenteCiudad(-45, -25, 9, 8, Math.PI / 2);
+crearPuenteCiudad(-45, 25, 9, 8, Math.PI / 2);
+
+console.log("Puentes de Gran Tenochtitlan construidos");
+
+
     // ========================================
     // ROCA NATURAL ANTIGUA - PISTA 3
     // ========================================
