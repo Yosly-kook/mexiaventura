@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MexiAventura | El Código de la Alianza</title>
+
+    <link rel="stylesheet" href="styleSeis.css">
+    <script src="scriptSeis.js" defer></script>
+</head>
+
+<body>
+
+    <main id="juego">
+
+        <!-- PANTALLA DE INICIO -->
+        <section id="pantallaInicio">
+
+            <h1>EL CÓDIGO DE LA ALIANZA</h1>
+
+            <p>
+                Una antigua historia espera ser reconstruida...
+            </p>
+
+            <button id="botonComenzar">
+                COMENZAR MISIÓN
+            </button>
+
+        </section>
+
+        <!-- ESCENARIO DEL VIDEOJUEGO -->
+        <section id="escenario" class="oculto">
+
+            <canvas id="canvasJuego"></canvas>
+
+            <!-- INFORMACIÓN DEL JUGADOR -->
+            <div id="interfaz">
+
+                <div id="objetivo">
+                    OBJETIVO: Descubre los secretos de Tlaxcala
+                </div>
+
+                <div id="recuerdos">
+                    RECUERDOS: 0 / 3
+                </div>
+
+                <div id="instrucciones">
+                    A / D: Moverse | ESPACIO: Saltar | E: Interactuar
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

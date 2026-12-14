@@ -133,40 +133,6 @@ if (video) {
      });
  }
 
- // Pasar de la bienvenida al mapa
- if (botonExplorarIntro) {
-     botonExplorarIntro.addEventListener("click", function () {
-        const voz = document.getElementById("vozPersonaje");
-
-if (voz) {
-    voz.pause();
-    voz.currentTime = 0;
-}
-         const bienvenida = document.getElementById("escenaBienvenida");
-         const mapa = document.getElementById("pantallaMapa");
-
-         if (typeof gsap !== "undefined") {
-             gsap.to(bienvenida, {
-                 opacity: 0,
-                 duration: 0.7,
-                 onComplete: function () {
-                     bienvenida.style.display = "none";
-                     bienvenida.style.opacity = "1";
-                     mapa.style.display = "block";
-
-                     gsap.fromTo(mapa,
-                         { opacity: 0 },
-                         { opacity: 1, duration: 1 }
-                     );
-                 }
-             });
-         } else {
-             bienvenida.style.display = "none";
-             mapa.style.display = "block";
-         }
-     });
- }
-
 // ==========================================
 // 2. EFECTO DE PARTÍCULAS AL HACER CLIC
 // ==========================================
@@ -492,24 +458,56 @@ function dibujaHoja(l) {
     ctxHojas.restore();
 }
 
+// Control para evitar animaciones duplicadas
+let hojasAnimando = false;
+let frameHojas = null;
+
+// Iniciar animación de las hojas
 function animarHojasCanvas() {
+
+    // Si ya está funcionando, no crear otro ciclo
+    if (hojasAnimando) return;
+
     if (!ctxHojas || !canvasHojas) return;
-    ctxHojas.clearRect(0, 0, widthHojas, heightHojas);
 
-    arrayHojas.forEach(l => {
-        l.y += l.speedY;
-        l.x += l.speedX;
-        l.rotation += l.rotationSpeed;
-        l.phase += l.oscillation;
+    hojasAnimando = true;
 
-        if (l.y > heightHojas + 20) {
-            l.y = -30;
-            l.x = Math.random() * widthHojas;
-        }
-        dibujaHoja(l);
-    });
+    function actualizarHojas() {
 
-    requestAnimationFrame(animarHojasCanvas);
+        if (!hojasAnimando) return;
+
+        ctxHojas.clearRect(0, 0, widthHojas, heightHojas);
+
+        arrayHojas.forEach(l => {
+
+            l.y += l.speedY;
+            l.x += l.speedX;
+            l.rotation += l.rotationSpeed;
+            l.phase += l.oscillation;
+
+            if (l.y > heightHojas + 20) {
+                l.y = -30;
+                l.x = Math.random() * widthHojas;
+            }
+
+            dibujaHoja(l);
+        });
+
+        frameHojas = requestAnimationFrame(actualizarHojas);
+    }
+
+    actualizarHojas();
+}
+
+// Detener animación
+function detenerHojasCanvas() {
+
+    hojasAnimando = false;
+
+    if (frameHojas !== null) {
+        cancelAnimationFrame(frameHojas);
+        frameHojas = null;
+    }
 }
 
 window.addEventListener('resize', () => {
@@ -517,43 +515,68 @@ window.addEventListener('resize', () => {
         initHojasCanvas();
     }
 });
-// Pasar de la bienvenida al mapa
-    if (botonExplorarIntro) {
-        botonExplorarIntro.addEventListener("click", function () {
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            }
-            const bienvenida = document.getElementById("escenaBienvenida");
-            const mapa = document.getElementById("pantallaMapa");
-            if (typeof gsap !== "undefined") {
-                gsap.to(bienvenida, {
-                    opacity: 0,
-                    duration: 0.7,
-                    onComplete: function () {
-                        bienvenida.style.display = "none";
-                        bienvenida.style.opacity = "1";
-                        mapa.style.display = "block";
-                        
-                        // 🍃 AGREGAR ESTAS DOS LÍNEAS AQUÍ:
-                        initHojasCanvas();
-                        animarHojasCanvas();
+// ==========================================
+// PASAR DE LA BIENVENIDA AL MAPA
+// ==========================================
 
-                        gsap.fromTo(mapa,
-                            { opacity: 0 },
-                            { opacity: 1, duration: 1 }
-                        );
-                    }
-                });
-            } else {
-                bienvenida.style.display = "none";
-                mapa.style.display = "block";
-                
-                // 🍃 Y AGREGAR ESTAS DOS LÍNEAS AQUÍ TAMBIÉN (POR SI NO CARGA GSAP):
-                initHojasCanvas();
-                animarHojasCanvas();
+if (botonExplorarIntro) {
+
+    botonExplorarIntro.addEventListener("click", function () {
+
+        const voz = document.getElementById("vozPersonaje");
+
+        // Detener la narración
+        if (voz) {
+            voz.pause();
+            voz.currentTime = 0;
+        }
+
+        // Cancelar voces del navegador
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        const bienvenida = document.getElementById("escenaBienvenida");
+        const mapa = document.getElementById("pantallaMapa");
+
+        // Mostrar el mapa y activar las hojas
+        function mostrarMapa() {
+
+            bienvenida.style.display = "none";
+            bienvenida.style.opacity = "1";
+
+            mapa.style.display = "block";
+
+            initHojasCanvas();
+            animarHojasCanvas();
+
+            if (typeof gsap !== "undefined") {
+                gsap.fromTo(
+                    mapa,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 1 }
+                );
             }
-        });
-    }
+        }
+
+        // Transición cinematográfica
+        if (typeof gsap !== "undefined") {
+
+            gsap.to(bienvenida, {
+                opacity: 0,
+                duration: 0.7,
+                onComplete: mostrarMapa
+            });
+
+        } else {
+
+            mostrarMapa();
+
+        }
+
+    });
+
+}
     // ==========================================
 // CONTROL DE LOS BOTONES FLOTANTES DEL MAPA
 // ==========================================
@@ -710,7 +733,10 @@ if (botonIniciarOlmeca)
             console.error("No se encontró el contenedor o el video.");
             return;
         }
-
+        // Detener las hojas para liberar recursos durante el video
+        detenerHojasCanvas();
+        // Detener la música del mapa antes de iniciar la cinemática
+        detenerTodaLaMusica();
         // Mostrar la escena de video
         escenaVideoNivel1.style.display = "flex";
 
