@@ -1,201 +1,433 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exploradores de Teotihuacán</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MexiAventura</title>
+    
+<link rel="icon" href="img/logo.png">
+<!-- FUENTES DE GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS LOCALES -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell">
-   
-<!-- INTRODUCCIÓN EN VIDEO -->
-<section id="cinematicIntro" class="cinematic-intro">
 
-  <video
-    id="introVideo"
-    class="intro-video"
-    autoplay
-    muted
-    playsinline
-    preload="auto"
-  >
-    <source src="videos/Intro_teotihuacan.mp4" type="video/mp4">
-  </video>
+    <!-- ==========================================
+         1. MENÚ DE INICIO
+         ========================================== -->
+    <main class="pantalla" id="pantallaInicio">
+        <div class="fondo"></div>
+        <div class="gradiente-superior"></div>
+        <div class="gradiente-inferior"></div>
 
-  <div class="cinematic-vignette"></div>
+        <!-- BORDES DECORATIVOS -->
+        <div class="borde-superior"></div>
+        <div class="borde-inferior"></div>
 
-  <button id="introSoundBtn" class="intro-sound">
-    🔇 Activar sonido
-  </button>
+        <!-- ORNAMENTOS -->
+        <div class="ornamento esquina-superior-izquierda">✦◈✦</div>
+        <div class="ornamento esquina-superior-derecha">✦◈✦</div>
+        <div class="ornamento esquina-inferior-izquierda">✦◈✦</div>
+        <div class="ornamento esquina-inferior-derecha">✦◈✦</div>
 
-</section>
- 
-<section id="menu" class="overlay menu-screen hidden">
-
-  <div class="intro-glow"></div>
-  <div class="intro-particles"></div>
-
-  <div class="intro-content">
-
-    <div class="intro-brand">
-  <img
-    src="assets/logo.png"
-    alt="MEXiAVENTURA"
-    class="mexiaventura-logo"
-  >
-
-  <p>
-    Una ciudad milenaria guarda secretos.
-    ¿Estás listo para descubrirlos?
-  </p>
-</div>
-
-
-    <div class="intro-actions">
-      <button id="startBtn" class="primary-btn">
-        <span>▶</span> INICIAR AVENTURA
-      </button>
-
-      <p class="controls-note">
-        ← → MOVER &nbsp; · &nbsp; ESPACIO SALTAR
-      </p>
-    </div>
-
-    <div class="intro-edition">
-      <span>✦</span> NIVEL 01 · TEOTIHUACÁN <span>✦</span>
-    </div>
-
-  </div>
-</section>
-
-
-    <section id="game" class="game-screen hidden">
-      <header class="hud">
-        <div class="hud-title">EXPLORADORES <small>TEOTIHUACÁN</small></div>
-        <div class="hud-stat"><span>❤️</span><strong id="lives">3</strong></div>
-        <div class="hud-stat"><span>✦</span><strong id="score">0</strong></div>
-        <div class="hud-stat"><span>🗺️</span><strong id="fragments">0/5</strong></div>
-        <div class="hud-timer">
-  <span>☀</span>
-  <small>TIEMPO RESTANTE</small>
-  <strong id="gameTimer">20:00</strong>
-</div>
-        <button id="pauseBtn" class="pause-btn" aria-label="Pausar">Ⅱ</button>
-      </header>
-
-      <div id="viewport" class="viewport">
-        <div id="world" class="world">
-          <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
-          <div class="sky-sun"></div>
-          <div class="distant-hills"></div>
-          <div class="pyramid pyramid-back"></div>
-          <div class="pyramid pyramid-front"></div>
-          <div class="cloud cloud-one"></div>
-          <div class="cloud cloud-two"></div>
-          <div class="world-decor decor-one">🌵</div>
-          <div class="world-decor decor-two">🌿</div>
-          <div class="world-decor decor-three">🪴</div>
-          <div class="ground"></div>
-          <div id="itemsLayer"></div>
-          <div id="player" class="player" aria-label="Pablito">
-            <div class="player-shadow"></div>
-            <div class="player-art" id="playerArt">
-              <span class="placeholder-hair"></span>
-              <span class="placeholder-face"></span>
-              <span class="placeholder-body"></span>
-              <span class="placeholder-leg leg-one"></span>
-              <span class="placeholder-leg leg-two"></span>
-            </div>
-          </div>
-          <div class="signpost">CALZADA<br>DE LOS MUERTOS</div>
+        <!-- BOTONES SUPERIORES DE OPCIONES -->
+        <div class="botones-menu">
+            <button class="boton-menu" id="botonAudio" title="Audio">
+                <img src="img/audio.png" alt="Audio">
+                <span>AUDIO</span>
+            </button>
+            <button class="boton-menu" id="botonSalir" title="Salir">
+                <img src="img/Salir.png" alt="Salir">
+                <span>SALIR</span>
+            </button>
         </div>
-      </div>
 
-      <div id="discoveryCard" class="discovery-card hidden" role="status" aria-live="polite">
-        <div class="discovery-heading" id="discoveryTitle">¡Descubrimiento!</div>
-        <p id="discoveryFact"></p>
-        <strong id="discoveryPoints">+100 puntos</strong>
-      </div>
-      <div class="mobile-controls">
-        <button id="leftBtn">◀</button><button id="jumpBtn">▲</button><button id="rightBtn">▶</button>
-      </div>
+        <!-- CONTENIDO PRINCIPAL DEL MENÚ -->
+        <section class="contenido">
+            <div class="anillo anillo-exterior"></div>
+            <div class="anillo anillo-interior"></div>
+            
+            <div class="eyebrow">✦ EL ORIGEN DE UN IMPERIO ✦</div>
+            <h1 class="titulo-menu">MEXI<br>AVENTURA</h1>
+            
+            <div class="divisor">
+                <span></span><b>⬡</b><span></span>
+            </div>
+            
+            <p class="tagline">Aztecas, Mayas y Conquistadores</p>
+            
+            <button class="btn-iniciar" id="botonInicio" onclick="iniciarJuego()">⚔ INICIAR JUEGO ⚔</button>
+        </section>
+
+        <!-- CONTENEDOR DE PARTÍCULAS/DECORACIONES AL HACER CLIC -->
+        <div id="decoraciones"></div>
+    </main>
+    
+    <!-- ==========================================
+         1.5. BIENVENIDA CINEMATOGRÁFICA
+         ========================================== -->
+    <section id="escenaBienvenida" class="escena-bienvenida" style="display: none;">
+<audio id="vozPersonaje" preload="auto">
+    <source src="audio/personaje bienvenida voz.mp3" type="audio/mpeg">
+</audio>
+        <!-- Fondo de la escena -->
+        <div class="fondo-cinematico"></div>
+        <div class="velo-cinematico"></div>
+
+        <!-- Contenido de la bienvenida -->
+        <div class="contenido-bienvenida">
+
+            <p class="subtitulo-bienvenida">✦ UNA NUEVA AVENTURA COMIENZA ✦</p>
+
+        <!-- Personaje de la bienvenida -->
+        <div class="personaje-bienvenida">
+             <video id="videoBienvenida" playsinline preload="auto" style="display: none;">
+                <source src="videos/personaje-bienvenida.webm" type="video/webm" title="¡Hola! Mi nombre es Pablito">
+             </video>
+        </div>
+
+            <div class="dialogo-bienvenida">
+                <h1>¡Bienvenido a MexiAventura!</h1>
+
+                <p id="textoNarracion">
+                    Prepárate para viajar al pasado, descubrir las grandes civilizaciones
+                    de México y conocer los acontecimientos que marcaron nuestra historia.
+                    ¿Estás listo para comenzar esta aventura?
+                </p>
+            </div>
+
+            <button id="botonExplorar" class="boton-explorar">
+                COMENZAR A EXPLORAR
+            </button>
+
+            <button id="botonOmitirIntro" class="boton-omitir">
+                OMITIR INTRODUCCIÓN
+            </button>
+
+        </div>
     </section>
 
-<!-- EVALUACIÓN: EL DESAFÍO DEL CONOCIMIENTO -->
-<section id="evaluationScreen" class="overlay evaluation-screen hidden">
-  <div class="evaluation-card">
-    <p class="evaluation-kicker">✦ PRUEBA DE SABIDURÍA ✦</p>
-    <h2>El desafío del conocimiento</h2>
-    <p class="evaluation-intro">
-      Has descubierto los secretos de Teotihuacán.
-      Demuestra lo que aprendiste antes de entregar la ofrenda.
-    </p>
+    <!-- ==========================================
+        INTRODUCCIÓN CINEMATOGRÁFICA - NIVEL 5
+    ========================================== -->
+    <section id="escenaInstruccionesNivel5"
+            class="escena-instrucciones-nivel5"
+            style="display: none;">
 
-    <div class="evaluation-progress" id="evaluationProgress">
-      Pregunta 1 de 5
+        <div class="fondo-instrucciones-nivel5"></div>
+        <div class="velo-instrucciones-nivel5"></div>
+
+        <div class="contenido-instrucciones-nivel5">
+
+            <p class="subtitulo-instrucciones-nivel5">
+                ✦ EL ASEDIO DE AZCAPOTZALCO ✦
+            </p>
+
+            <!-- Espacio reservado para Pablito -->
+            <div class="personaje-instrucciones-nivel5">
+
+                <video id="videoInstruccionesNivel5"
+                    playsinline
+                    preload="auto"
+                    style="display: none;">
+                    <source src="Niveles/NivelCinco/recursos/pablito-instrucciones.webm"
+                            type="video/webm">
+                </video>
+
+            </div>
+
+            <!-- Cuadro de diálogo -->
+            <div class="dialogo-instrucciones-nivel5">
+
+                <h1 id="tituloInstruccionesNivel5">
+                    ¡Prepárate para la batalla!
+                </h1>
+
+                <p id="textoInstruccionesNivel5">
+                    ¡Has llegado a un nuevo desafío, aventurero!
+                    En este nivel te enfrentarás a Azcapotzalco
+                    en una batalla por turnos.
+                </p>
+
+            </div>
+
+            <button id="botonComenzarNivel5"
+                    class="boton-comenzar-nivel5">
+                ¡A LA BATALLA!
+            </button>
+
+            <button id="botonOmitirInstrucciones5"
+                    class="boton-omitir-nivel5">
+                OMITIR INTRODUCCIÓN
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         2. PANTALLA DEL MAPA DE NIVELES
+         ========================================== -->
+    <div id="pantallaMapa" style="display: none;">
+<!-- Canvas para las hojas verdes que caen sobre el mapa -->
+        <canvas id="leaf-canvas"></canvas>
+
+        <!-- Menú Flotante Lateral Derecho para el Mapa -->
+    <div class="menu-flotante-mapa">
+      <!-- Botón 1: Menú / Inicio -->
+      <a href="#" class="btn-flotante btn-inicio">
+        <span class="texto-btn">Menú Principal</span>
+        <span class="icono-btn"><img src="img/inicio.png" alt="Inicio" class="img-btn"></span>
+      </a>
+      <!-- Botón 2: Ajustes -->
+      <a href="#" class="btn-flotante btn-ajustes">
+        <span class="texto-btn">Ajustes</span>
+        <span class="icono-btn"><img src="img/Engrane.png" alt="Engrane" class="img-btn"></span>
+      </a>
+      <!-- Botón 3: Logros / Niveles -->
+      <a href="#" class="btn-flotante btn-logros">
+        <span class="texto-btn">Mis Logros</span>
+        <span class="icono-btn"><img src="img/Logros.png" alt="Logros" class="img-btn"></span>
+      </a>
     </div>
 
-    <h3 id="evaluationQuestion">¿Qué aprendiste durante el recorrido?</h3>
+<!-- ESCENA DE VIDEO ANTES DE ENTRAR AL NIVEL 1 -->
+<div id="escenaVideoNivel1" style="display: none; position: fixed; inset: 0; background: #000; z-index: 2000; align-items: center; justify-content: center;">
+    <video id="videoNivel1" playsinline preload="auto" style="width: 100%; height: 100%; object-fit: contain;">
+        <!-- Asegúrate de poner la ruta correcta de tu video -->
+        <source src="img/interfaz/video-introduccion.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+    </video>
+</div>
 
-    <div id="evaluationOptions" class="evaluation-options"></div>
+        <!-- TÍTULO EN EL MAPA -->
+        <div class="titulo">
+            <h1>MEXI AVENTURA</h1>
+            <p><i>Viaja por la historia de México prehispánico y la Conquista</i></p>
+        </div>
 
-    <p id="evaluationFeedback" aria-live="polite"></p>
+        <!-- MAPA Y BOTONES DE NIVELES -->
+        <div class="mapa">
+            <!-- Al dar clic en el círculo del nivel 1, abre la tarjeta -->
+            <button class="nivel nivel1" onclick="abrirNivel(1)">1 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel2" onclick="abrirNivel(2)">2 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel3" onclick="abrirNivel(3)">3 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel4" onclick="abrirNivel(4)">4 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel5" onclick="abrirNivel(5)">5 <span class="estrellas">⭐⭐⭐</span></button>           
+            <button class="nivel nivel6" onclick="window.location.href='niveles/Bonus/Index.html'">⭐</button>
+            <button class="nivel nivel7" onclick="abrirNivel(7)">6 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel8" onclick="abrirNivel(8)">7 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel9" onclick="abrirNivel(9)">8 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel10" onclick="abrirNivel(10)">9 <span class="estrellas">⭐⭐⭐</span></button>
+            <button class="nivel nivel11" onclick="abrirNivel(11)">10 <span class="estrellas">⭐⭐⭐</span></button>
+        </div>
 
-    <button id="evaluationNextBtn" class="primary-btn hidden">
-      SIGUIENTE PREGUNTA
-    </button>
-  </div>
+        <!-- VENTANA MODAL DE AJUSTES -->
+<div class="modal" id="modalAjustes">
+    <div class="contenido-modal-ajustes">
+        <!-- Botón de cerrar superior derecho (la "X") -->
+        <button class="cerrar-ajustes-cruz" onclick="cerrarAjustes()">✕</button>
+        
+        <!-- Título principal -->
+        <h2 class="titulo-ajustes">AJUSTES</h2>
+        
+        <div class="card-divisor">◆ ❖ ◆</div>
+        
+        <!-- Control de Sonido (Efectos) -->
+        <div class="control-fila">
+            <span class="label-control">EFECTOS</span>
+            <div class="contenedor-slider">
+                <span class="rango-num">0%</span>
+                <input type="range" id="sliderSound" min="0" max="100" value="50" oninput="actualizarVolumenSonido(this.value)">
+                <span class="rango-num">100%</span>
+            </div>
+        </div>
+        
+        <!-- Control de Música -->
+        <div class="control-fila">
+            <span class="label-control">MÚSICA</span>
+            <div class="contenedor-slider">
+                <span class="rango-num">0%</span>
+                <input type="range" id="sliderMusic" min="0" max="100" value="35" oninput="actualizarVolumenMusica(this.value)">
+                <span class="rango-num">100%</span>
+            </div>
+        </div>
+        <!-- Control de Selección de Pista Musical (Menú Desplegable) -->
+<div class="control-fila">
+    <span class="label-control">PISTA MUSICAL</span>
+    <div class="contenedor-select">
+        <select id="selectPistas" class="select-musica" onchange="seleccionarPistaMusical(this.value)">
+            <option value="0">Melodía Inicial</option>
+            <option value="1">Clásico</option>
+            <option value="2">Melodía Prehispánica</option>
+            <option value="3">Aventura Épica</option>
+            <option value="4">Sendero del Sol</option>
+            
+        </select>
+    </div>
+</div>
+        
+        <!-- Botón inferior "BACK TO GAME" -->
+        <button class="btn-back-game" onclick="cerrarAjustes()">VOLVER AL MAPA</button>
+    </div>
+</div>
+
+        <!-- VENTANA MODAL (INFORMACIÓN DEL NIVEL) -->
+<div class="modal" id="modal">
+    <div class="contenido-modal-neon">
+        <!-- Título del Nivel -->
+        <h2 id="tituloNivel"></h2>
+        
+        <!-- Fecha centrada debajo del título -->
+        <p id="fechaNivel" class="card-fecha"></p>
+
+        <!-- Divisor decorativo -->
+        <div class="card-divisor">◆ ❖ ◆</div>
+        
+        <!-- Información principal -->
+        <p id="textoNivel" class="card-descripcion"></p>
+        
+       <!-- Título del Dato Histórico / Legendario dinámico -->
+        <h3 id="tituloFact" class="fact-title">✦ DATO HISTÓRICO ✦</h3>    
+        
+        <!-- Info del dato histórico -->
+        <p id="datoNivel" class="card-descripcion"></p>
+        
+        <!-- Botón de Cerrar (Rojo neón) -->
+        <button class="cerrar-neon" onclick="cerrarNivel()">CERRAR ✖</button>
+        <button class="iniciar-neon" onclick="abrirNivel()" id="iniciar-neon">INICIAR ▶</button>
+
+
+        <!-- IMAGEN FLOTANTE EN LA ESQUINA INFERIOR DERECHA -->
+        <img id="imagenNivel" src="" alt="Ilustración" class="img-esquina-derecha">
+    </div>
+</div>
+</div><!--Cierre correcto de #pantallaMapa-->
+
+<!-- VENTANA DE CONFIRMACIÓN PARA SALIR -->
+<div id="ventanaSalir" class="fondo-confirmacion">
+
+    <div class="panel-salir">
+
+        <div class="simbolos-salir">✦ ◈ ✦</div>
+
+        <h2>¿ABANDONAR LA AVENTURA?</h2>
+
+        <p>
+            Tu conquista quedará sin terminar.<br>
+            ¿Seguro que deseas salir?
+        </p>
+
+        <div class="separador-salir">
+            <span>◆</span>
+        </div>
+
+        <div class="acciones-salir">
+            <button id="botonQuedarse">QUEDARSE</button>
+            <button id="confirmarSalir">SALIR</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ESCENA CINEMATOGRÁFICA DE DESPEDIDA DE PABLITO -->
+<section id="escenaDespedida" class="escena-despedida" style="display: none;">
+
+    <!-- Fondo de la despedida -->
+    <div class="fondo-despedida"></div>
+    <div class="velo-despedida"></div>
+
+    <!-- Contenido de la despedida -->
+    <div class="contenido-despedida">
+
+        <p class="subtitulo-despedida">
+            ✦ EL FIN DE UNA GRAN AVENTURA ✦
+        </p>
+
+        <!-- Personaje Pablito -->
+    <div class="personaje-despedida">
+        <video
+            id="videoDespedidaPablito"
+            src="videos/pablito-despedida.mp4"
+            playsinline
+            muted
+            loop
+            preload="auto"
+            aria-label="Pablito despidiéndose con la mano">
+        </video>
+    </div>
+
+
+        <!-- Diálogo final -->
+        <div class="dialogo-despedida">
+            <h1>¡Hasta la próxima, explorador!</h1>
+
+            <p id="textoDespedida">
+                Gracias por acompañarme en este viaje
+                por la historia de México.
+                Las grandes leyendas nunca terminan.
+            </p>
+
+            <p class="firma-despedida">— Pablito, tu guía</p>
+        </div>
+
+        <button id="botonCerrarDespedida" class="boton-cerrar-despedida">
+            CERRAR AVENTURA
+        </button>
+
+    </div>
+
 </section>
 
-    <section id="pauseScreen" class="overlay hidden">
-      <div class="menu-card compact">
-        <p class="eyebrow">EXPEDICIÓN EN PAUSA</p>
-        <h2>¡Tómate un respiro!</h2>
-        <button id="resumeBtn" class="primary-btn">CONTINUAR</button>
-        <button id="restartBtn" class="secondary-btn">REINICIAR NIVEL</button>
-      </div>
-    </section>
 
-    <section id="winScreen" class="overlay hidden">
-      <div class="menu-card compact">
-        <p class="eyebrow">¡EXPEDICIÓN COMPLETADA!</p>
-        <h2>¡Llegaste al Altar del Sol!</h2>
-        <p>Has reunido los cinco objetos históricos y alcanzado el final de la Calzada. ¡Nivel 1 completado!</p>
-        <p class="level-unlocked">✦ ¡Segundo nivel desbloqueado! ✦</p>
-        <p class="final-score">Puntuación: <strong id="finalScore">0</strong></p>
-        <button id="playAgainBtn" class="primary-btn">VOLVER A EXPLORAR</button>
-      </div>
-    </section>
+<!-- VIDEO FINAL DE DESPEDIDA -->
+<section id="escenaDespedida" style="display: none;">
 
-<!-- VIAJE AL INFRAMUNDO -->
-<section id="underworldScreen" class="overlay underworld-screen hidden">
-  <div class="underworld-card">
-    <div class="cave-portal">
-      <span>✦</span>
-    </div>
+<!-- ESCENA FINAL DE DESPEDIDA DE PABLITO -->
+<section
+    id="escenaDespedida"
+    style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        background: #000;
+        justify-content: center;
+        align-items: center;
+        z-index: 999999;
+    "
+>
 
-    <p class="underworld-kicker">EL ÚLTIMO VIAJE</p>
-    <h2>El viaje al inframundo</h2>
-
-    <p class="underworld-description">
-      La aventura de Pablito ha llegado a su fin...
-      Una antigua cueva guarda secretos de una ciudad milenaria.
-    </p>
-
-    <div class="memory-card">
-      <span class="memory-label">✦ SECRETOS DE LA MEMORIA ✦</span>
-      <h3 id="underworldFactTitle">Un secreto de Teotihuacán</h3>
-      <p id="underworldFact"></p>
-    </div>
-
-    <button id="underworldRetryBtn" class="primary-btn">
-      VOLVER A INTENTAR
-    </button>
-  </div>
+    <video
+        id="videoDespedidaPablito"
+        src="videos/pablito-despedida.mp4"
+        playsinline
+        preload="auto"
+        style="
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        "
+    ></video>
 </section>
 
-  </main>
-  <script src="script.js"></script>
+<script src="audio.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- SCRIPT JAVASCRIPT LOCAL -->
+    <script src="script.js"></script>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"></script>
+
 </body>
 </html>
