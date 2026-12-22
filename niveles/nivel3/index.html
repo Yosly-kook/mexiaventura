@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cámara del Eclipse | MEXiAVENTURA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <div class="world" id="world">
+      <div class="background"></div>
+
+      <header class="hud">
+        <div class="hud-panel">
+          <span class="hud-caption">ENERGÍA</span>
+          <div id="lives" class="hearts">♥ ♥ ♥</div>
+        </div>
+        
+
+        <div class="hud-panel timer-panel">
+          <span class="sun-symbol">☼</span>
+          <div>
+            <span class="hud-caption">TIEMPO</span>
+            <strong id="timer">20:00</strong>
+          </div>
+        </div>
+
+        <div class="hud-panel relic-panel">
+          <span class="relic-symbol">✺</span>
+          <div>
+            <span class="hud-caption">RELIQUIAS</span>
+            <strong id="relicCount">0 / 3</strong>
+          </div>
+        </div>
+
+        <button id="pauseBtn" class="pause-button">Ⅱ</button>
+      </header>
+
+      <div class="chapter-label">
+        <span>NIVEL 03</span>
+        <b>LA CÁMARA DEL ECLIPSE</b>
+      </div>
+
+      <div class="world-track" id="worldTrack">
+        <div class="ground"></div>
+
+        <div class="platform platform-one"></div>
+        <div class="platform platform-two"></div>
+        <div class="platform platform-three"></div>
+
+        <div class="hazard hazard-one">✦ ✦ ✦</div>
+        <div class="hazard hazard-two">✦ ✦ ✦</div>
+
+        <div class="relic" style="left:760px"><span>☼</span></div>
+        <div class="relic" style="left:1710px"><span>✧</span></div>
+        <div class="relic" style="left:2690px"><span>◉</span></div>
+
+        <div class="player" id="player">
+          <div class="player-shadow"></div>
+          <div class="player-body">
+            <div class="player-hair"></div>
+            <div class="player-face"></div>
+            <div class="player-band"></div>
+            <div class="player-torso"></div>
+            <div class="player-scarf"></div>
+            <div class="player-arm"></div>
+            <div class="player-leg leg-a"></div>
+            <div class="player-leg leg-b"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="welcome-card">
+        <span class="card-kicker">MISIÓN</span>
+        <h1>El templo ha despertado</h1>
+        <p>
+          Explora las ruinas, reúne las tres reliquias y descubre
+          los conocimientos de la civilización maya.
+        </p>
+        <span class="key-hint">← → MOVER · ESPACIO SALTAR</span>
+      </section>
+
+      <div class="bottom-hint">
+        EXPLORACIÓN · CONOCIMIENTO · AVENTURA
+      </div>
+    </div>
+
+    <div id="infoModal" class="modal hidden">
+      <div class="parchment">
+        <div class="modal-seal">✺</div>
+        <span class="card-kicker">CÓDICE DE PABLITO</span>
+        <h2 id="infoTitle">Descubrimiento</h2>
+        <p id="infoText"></p>
+        <div class="learn-note" id="learnNote"></div>
+        <button id="continueBtn" class="gold-button">
+          CONTINUAR AVENTURA
+        </button>
+      </div>
+    </div>
+
+    <div id="pauseModal" class="modal hidden">
+      <div class="parchment pause-card">
+        <span class="card-kicker">LA CÁMARA DEL ECLIPSE</span>
+        <h2>Aventura en pausa</h2>
+        <p>El templo espera tu regreso, explorador.</p>
+        <button id="resumeBtn" class="gold-button">CONTINUAR</button>
+      </div>
+    </div>
+
+    <div id="endModal" class="modal hidden">
+      <div class="parchment pause-card">
+        <span class="card-kicker">MISIÓN COMPLETADA</span>
+        <h2 id="endTitle">¡Lo lograste!</h2>
+        <p id="endText"></p>
+        <button id="restartBtn" class="gold-button">
+          VOLVER A JUGAR
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-controls">
+      <button id="leftBtn">◀</button>
+      <button id="jumpBtn">▲</button>
+      <button id="rightBtn">▶</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
