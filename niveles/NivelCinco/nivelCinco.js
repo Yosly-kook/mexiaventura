@@ -24,6 +24,9 @@ const personajesEnemigos = [
 let turnoAliado = 0;
 let turnoEnemigo = 0;
 
+// Control de música de batalla
+let musicaIniciada = false;
+
 // ==========================================
 // SISTEMA DE VIDA DE LOS EJÉRCITOS
 // ==========================================
@@ -170,6 +173,39 @@ function avanzarPersonaje(esCorrecta) {
     }
 
     if (!personaje) return;
+
+    // ==========================================
+    // REPRODUCIR SONIDO DEL PERSONAJE
+    // ==========================================
+
+    let sonidoAtaque;
+
+    // Identificar qué personaje está atacando
+    if (personaje.id === "arquero") {
+        sonidoAtaque = document.getElementById("sonidoArquero");
+    }
+
+    else if (personaje.id === "guerreroAguila") {
+        sonidoAtaque = document.getElementById("sonidoGuerrero");
+    }
+
+    else if (personaje.id === "ingeniero") {
+        sonidoAtaque = document.getElementById("sonidoIngeniero");
+    }
+
+    else if (
+        personaje.id === "enemigoUno" ||
+        personaje.id === "enemigoDos" ||
+        personaje.id === "enemigoTres"
+    ) {
+        sonidoAtaque = document.getElementById("sonidoEnemigo");
+    }
+
+    // Reproducir sonido
+    if (sonidoAtaque) {
+        sonidoAtaque.currentTime = 0;
+        sonidoAtaque.play();
+    }
 
     personaje.classList.add("avanzar");
 
@@ -536,6 +572,22 @@ function comprobarRespuesta(opcionElegida) {
     if (preguntaRespondida) return;
 
     preguntaRespondida = true;
+
+    // ==========================================
+    // INICIAR MÚSICA DE BATALLA
+    // ==========================================
+
+    if (!musicaIniciada) {
+
+        const musica = document.getElementById("musicaBatalla");
+
+        if (musica) {
+            musica.volume = 0.35;
+            musica.play();
+            musicaIniciada = true;
+        }
+
+    }
 
     // Obtener la respuesta correcta de la pregunta actual
     const respuestaCorrecta = preguntasActuales[preguntaActual].correcta;

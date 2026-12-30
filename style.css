@@ -1562,11 +1562,16 @@ button {
     display: none;
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 110;
+
     align-items: center;
     justify-content: center;
-    overflow-y: auto;
-    padding: 35px 20px;
+
+    overflow: hidden;
+    padding: 20px;
+
     color: #f8e7bd;
     background: #160e09;
 }
@@ -1574,23 +1579,32 @@ button {
 .fondo-instrucciones-nivel5 {
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(rgba(15, 9, 5, 0.45), rgba(15, 9, 5, 0.88)),
-        url("img/mundo.png") center / cover no-repeat;
-    transform: scale(1.04);
-}
+    width: 100%;
+    height: 100%;
 
+    background:
+        linear-gradient(
+            rgba(15, 9, 5, 0.45),
+            rgba(15, 9, 5, 0.88)
+        ),
+        url("../../img/mundo.png") center center / cover no-repeat;
+
+    transform: none;
+}
 .velo-instrucciones-nivel5 {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+
     pointer-events: none;
+
     background: radial-gradient(
         ellipse at center,
         transparent 10%,
         rgba(10, 5, 2, 0.7) 100%
     );
 }
-
 .contenido-instrucciones-nivel5 {
     position: relative;
     z-index: 1;
@@ -1618,12 +1632,16 @@ button {
     min-height: 180px;
 }
 
-#videoInstruccionesNivel5 {
+.video-instrucciones-nivel5 {
+    display: block;
     width: min(600px, 80vw);
     height: auto;
-    max-height: 48vh;
+    max-height: 42vh;
     object-fit: contain;
+    margin: 0 auto;
+    position: relative;
 }
+
 
 .dialogo-instrucciones-nivel5 {
     width: min(760px, 100%);

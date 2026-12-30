@@ -127,18 +127,37 @@
                 ✦ EL ASEDIO DE AZCAPOTZALCO ✦
             </p>
 
+            
             <!-- Espacio reservado para Pablito -->
             <div class="personaje-instrucciones-nivel5">
 
+                <!-- VIDEO 1 -->
                 <video id="videoInstruccionesNivel5"
+                    class="video-instrucciones-nivel5"
                     playsinline
                     preload="auto"
                     style="display: none;">
-                    <source src="Niveles/NivelCinco/recursos/pablito-instrucciones.webm"
-                            type="video/webm">
+                    <source src="Niveles/NivelCinco/recursos/instruNivel5-Parte1.mp4"
+                            type="video/mp4">
+                </video>
+
+                <!-- VIDEO 2 -->
+                <video id="videoInstruccionesNivel5Parte2"
+                    class="video-instrucciones-nivel5"
+                    playsinline
+                    preload="auto"
+                    style="display: none;">
+                    <source src="Niveles/NivelCinco/recursos/instruNivel5-final.mp4"
+                            type="video/mp4">
                 </video>
 
             </div>
+
+            <button id="botonSiguienteVideoNivel5"
+                    class="boton-comenzar-nivel5"
+                    style="display: none;">
+                CONTINUAR
+            </button>
 
             <!-- Cuadro de diálogo -->
             <div class="dialogo-instrucciones-nivel5">
@@ -156,7 +175,8 @@
             </div>
 
             <button id="botonComenzarNivel5"
-                    class="boton-comenzar-nivel5">
+                    class="boton-comenzar-nivel5"
+                    style="display: none;">
                 ¡A LA BATALLA!
             </button>
 

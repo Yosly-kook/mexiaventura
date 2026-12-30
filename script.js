@@ -706,6 +706,7 @@ if (botonIniciarOlmeca)
                         { opacity: 1, y: 0, duration: 0.8, delay: 1.2, stagger: 0.2 }
                     );
                 }
+                iniciarVideosInstruccionesNivel5();
             } else {
                 console.error("No se encontró la introducción del Nivel 5.");
             }
@@ -848,14 +849,92 @@ if (document.readyState === "loading") {
 } else {
     regresarDelBonus();
 }
+
 // ==========================================
 // INTRODUCCIÓN Y ACCESO AL NIVEL 5
 // ==========================================
 
+const videoParte1Nivel5 = document.getElementById("videoInstruccionesNivel5");
+const videoParte2Nivel5 = document.getElementById("videoInstruccionesNivel5Parte2");
+
+const botonSiguienteVideoNivel5 = document.getElementById("botonSiguienteVideoNivel5");
 const botonBatallaNivel5 = document.getElementById("botonComenzarNivel5");
 const botonOmitirNivel5 = document.getElementById("botonOmitirInstrucciones5");
 
+// Iniciar el primer video
+async function iniciarVideosInstruccionesNivel5() {
+
+    if (!videoParte1Nivel5 || !videoParte2Nivel5) {
+        console.error("No se encontraron los dos videos del Nivel 5.");
+        return;
+    }
+
+    // Preparar los videos
+    videoParte1Nivel5.pause();
+    videoParte2Nivel5.pause();
+
+    videoParte1Nivel5.currentTime = 0;
+    videoParte2Nivel5.currentTime = 0;
+
+    videoParte1Nivel5.style.display = "block";
+    videoParte2Nivel5.style.display = "none";
+
+    botonSiguienteVideoNivel5.style.display = "none";
+    botonBatallaNivel5.style.display = "none";
+
+    try {
+        await videoParte1Nivel5.play();
+    } catch (error) {
+        console.error("No se pudo reproducir el primer video:", error);
+    }
+}
+
+// Cuando termina el primer video
+if (videoParte1Nivel5) {
+
+    videoParte1Nivel5.onended = function () {
+
+        videoParte1Nivel5.style.display = "none";
+
+        botonSiguienteVideoNivel5.style.display = "block";
+    };
+}
+
+// Pasar al segundo video
+if (botonSiguienteVideoNivel5) {
+
+    botonSiguienteVideoNivel5.addEventListener("click", async function () {
+
+        botonSiguienteVideoNivel5.style.display = "none";
+
+        videoParte2Nivel5.style.display = "block";
+        videoParte2Nivel5.currentTime = 0;
+
+        try {
+            await videoParte2Nivel5.play();
+        } catch (error) {
+            console.error("No se pudo reproducir el segundo video:", error);
+        }
+
+    });
+}
+
+// Cuando termina el segundo video
+if (videoParte2Nivel5) {
+
+    videoParte2Nivel5.onended = function () {
+
+        videoParte2Nivel5.style.display = "none";
+
+        botonBatallaNivel5.style.display = "block";
+    };
+}
+
+// Entrar al Nivel 5
 function entrarAlNivel5() {
+
+    if (videoParte1Nivel5) videoParte1Nivel5.pause();
+    if (videoParte2Nivel5) videoParte2Nivel5.pause();
 
     const instrucciones = document.getElementById("escenaInstruccionesNivel5");
 
