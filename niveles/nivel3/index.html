@@ -16,7 +16,6 @@
           <span class="hud-caption">ENERGÍA</span>
           <div id="lives" class="hearts">♥ ♥ ♥</div>
         </div>
-        
 
         <div class="hud-panel timer-panel">
           <span class="sun-symbol">☼</span>
@@ -43,31 +42,54 @@
       </div>
 
       <div class="world-track" id="worldTrack">
+        <div class="scene-bg bg-one"></div>
+<div class="scene-bg bg-two"></div>
+<div class="scene-bg bg-three"></div>
+<div class="scene-bg bg-four"></div>
         <div class="ground"></div>
 
         <div class="platform platform-one"></div>
         <div class="platform platform-two"></div>
         <div class="platform platform-three"></div>
+<!-- PELOTA PERSEGUIDORA -->
+<div id="ballTrap" class="hazard hazard-ball">
+    <img src="assets/imagenes/pelota.png" alt="Pelota de piedra">
+</div>
 
-        <div class="hazard hazard-one">✦ ✦ ✦</div>
-        <div class="hazard hazard-two">✦ ✦ ✦</div>
+<!-- PÉNDULO -->
+<div id="pendulumTrap" class="hazard trap-pendulum">
+    <img src="assets/imagenes/pendulo.png" alt="Péndulo maya">
+</div>
 
-        <div class="relic" style="left:760px"><span>☼</span></div>
-        <div class="relic" style="left:1710px"><span>✧</span></div>
-        <div class="relic" style="left:2690px"><span>◉</span></div>
+<!-- PINCHOS -->
+<div id="spikesTrap" class="hazard hazard-spikes">
+    <img src="assets/imagenes/pinchos.png" alt="Pinchos">
+</div>
+       
 
-        <div class="player" id="player">
-          <div class="player-shadow"></div>
-          <div class="player-body">
-            <div class="player-hair"></div>
-            <div class="player-face"></div>
-            <div class="player-band"></div>
-            <div class="player-torso"></div>
-            <div class="player-scarf"></div>
-            <div class="player-arm"></div>
-            <div class="player-leg leg-a"></div>
-            <div class="player-leg leg-b"></div>
-          </div>
+        <!-- RELIQUIAS MAYAS -->
+
+<div class="relic" style="left:760px">
+  <img src="assets/imagenes/calendario.png" alt="Calendario maya">
+</div>
+
+<div class="relic" style="left:1710px">
+  <img src="assets/imagenes/mascara.png" alt="Máscara maya">
+</div>
+
+<div class="relic" style="left:2690px">
+  <img src="assets/imagenes/penacho.png" alt="Penacho maya">
+</div>
+      <div class="player" id="player">
+  <div class="player-shadow"></div>
+  <img
+    src="assets/imagenes/pablito.webp"
+    class="player-sprite"
+    alt="Pablito"
+  >
+  <div class="player-shadow"></div>
+
+</div>
         </div>
       </div>
 
@@ -119,6 +141,85 @@
       </div>
     </div>
 
+  <!-- PANTALLA DE MINIJUEGOS -->
+
+<!-- PANTALLA COMPLETA DE LA CÁMARA SAGRADA -->
+<div id="minigameOverlay" class="minigame-overlay" hidden>
+
+    <div class="minigame-panel">
+
+        <!-- DECORACIÓN PREHISPÁNICA -->
+        <div class="maya-decorations">
+
+            <img
+                src="assets/imagenes/pablito.webp"
+                class="maya-pablito"
+                alt="Pablito"
+            >
+
+            <img
+                src="assets/imagenes/mascara.png"
+                class="maya-left"
+                alt="Máscara maya"
+            >
+
+            <img
+                src="assets/imagenes/penacho.png"
+                class="maya-right"
+                alt="Penacho maya"
+            >
+
+        </div>
+
+        <!-- ENCABEZADO -->
+        <div class="mini-topline">
+            <span>✦ CÁMARA SAGRADA ✦</span>
+            <span id="minigameNumber">RETO 01</span>
+        </div>
+
+        <!-- INFORMACIÓN DEL RETO -->
+        <div class="minigame-header">
+            <span id="minigameProgress">RELIQUIA 1 DE 3</span>
+            <span id="minigameTimer">60 s</span>
+        </div>
+
+        <div class="mini-timer-track">
+            <div id="minigameTimerBar"></div>
+        </div>
+
+        <!-- TÍTULO E INSTRUCCIONES -->
+        <h1 id="minigameTitle">El secreto del calendario</h1>
+
+        <p id="minigameInstructions">
+            Descubre los secretos de la antigua civilización maya.
+        </p>
+
+        <!-- CONTENIDO DINÁMICO:
+             AQUÍ APARECE LA HISTORIA Y DESPUÉS EL MINIJUEGO -->
+        <div id="minigameContent" class="minigame-content"></div>
+
+        <!-- MENSAJES DEL RETO -->
+        <p id="minigameFeedback" aria-live="polite"></p>
+
+        <!-- BOTONES -->
+        <div class="mini-actions">
+
+            <button id="minigameRetry" class="mini-secondary" hidden>
+                VOLVER A INTENTAR
+            </button>
+
+            <button id="minigameContinue" class="gold-button" hidden>
+                CONTINUAR AVENTURA ✦
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+          
     <div class="mobile-controls">
       <button id="leftBtn">◀</button>
       <button id="jumpBtn">▲</button>
@@ -126,6 +227,6 @@
     </div>
   </main>
 
-  <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
