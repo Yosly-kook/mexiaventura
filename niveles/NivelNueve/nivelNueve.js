@@ -104,12 +104,22 @@ const datosObstaculos = [
         texto: "Los mexicas defendieron su ciudad y atacaron a quienes intentaban escapar."
     },
     {
-        x: 3850,
+        x: 5200,
         imagen: "trampas.png",
         nombre: "Gran abertura",
         titulo: "EL FINAL DEL RECORRIDO",
         texto: "La retirada española terminó en una derrota. Este acontecimiento es conocido como la Noche Triste."
     }
+];
+// =============================================
+// PIEDRAS QUE CAEN
+// =============================================
+
+const datosPiedras = [
+    { x: 4000, altura: 500, retraso: 500 },
+    { x: 4300, altura: 550, retraso: 2200 },
+    { x: 4600, altura: 500, retraso: 3900 },
+    { x: 4900, altura: 550, retraso: 5600 }
 ];
 
 // =============================================
@@ -146,15 +156,40 @@ datosPlataformas.forEach((dato) => {
     dato.elemento = plataforma;
 });
 
+// CREAR PIEDRAS SUSPENDIDAS
+datosPiedras.forEach((dato) => {
+
+    const piedra = document.createElement("div");
+
+    piedra.className = "piedraCaida";
+
+    const imagen = document.createElement("img");
+
+    imagen.src = "recursos/rocas.png";
+    imagen.alt = "Piedra que cae";
+
+    piedra.appendChild(imagen);
+
+    piedra.style.left = dato.x + "px";
+    piedra.style.bottom = dato.altura + "px";
+
+    contenedorObstaculos.appendChild(piedra);
+
+    dato.elemento = piedra;
+    dato.cayendo = false;
+    dato.cayo = false;
+    dato.golpeado = false;
+    dato.avisando = false;
+
+});
+
 // CREAR OBSTÁCULOS CON IMÁGENES
 datosObstaculos.forEach((dato, indice) => {
     const obstaculo = document.createElement("div");
     obstaculo.className = "obstaculo";
 
-    // Identificar las piedras que caerán
     if (dato.nombre === "Piedras que caen") {
-        obstaculo.classList.add("piedras");
-        dato.cayendo = false;
+    obstaculo.style.visibility = "hidden";
     }
 
     const imagen = document.createElement("img");
@@ -267,29 +302,89 @@ function mostrarTarjeta(dato) {
 }
 
 // =============================================
+// MOVIMIENTO DE LAS PIEDRAS
+// =============================================
+
+let zonaPiedrasActivada = false;
+let inicioCaidaPiedras = 0;
+
+function actualizarPiedras(tiempo) {
+
+    // Activar la zona cuando Pablito se acerque
+    if (!zonaPiedrasActivada && posicionX >= 3800) {
+        zonaPiedrasActivada = true;
+        inicioCaidaPiedras = tiempo;
+    }
+
+    datosPiedras.forEach((piedra) => {
+
+        if (!zonaPiedrasActivada) return;
+
+        // ADVERTENCIA ANTES DE LA CAÍDA
+        if (
+            !piedra.avisando &&
+            !piedra.cayendo &&
+            tiempo - inicioCaidaPiedras >= piedra.retraso - 500
+        ) {
+            piedra.avisando = true;
+            piedra.elemento.classList.add("temblando");
+        }
+
+        // Iniciar cada caída según su retraso
+        if (
+            !piedra.cayendo &&
+            tiempo - inicioCaidaPiedras >= piedra.retraso
+        ) {
+            piedra.elemento.classList.remove("temblando");
+            piedra.cayendo = true;
+            piedra.inicioCaida = tiempo;
+        }
+        // Animar la caída
+        if (piedra.cayendo && !piedra.cayo) {
+
+            const avance = Math.min(
+                (tiempo - piedra.inicioCaida) / 700,
+                1
+            );
+
+            const nuevaAltura =
+                piedra.altura - avance * (piedra.altura - 100);
+
+            piedra.elemento.style.bottom = nuevaAltura + "px";
+
+            if (avance >= 1) {
+                piedra.cayo = true;
+            }
+        }
+    });
+}
+
+// =============================================
 // COMPROBAR OBSTÁCULOS
 // =============================================
 
 function comprobarObstaculos() {
-    // ACTIVAR CAÍDA DE PIEDRAS
-    datosObstaculos.forEach((dato) => {
+    
+    const rectPablito = pablito.getBoundingClientRect();
+    // COMPROBAR GOLPES DE LAS PIEDRAS
+    datosPiedras.forEach((piedra) => {
 
-        if (
-            dato.nombre === "Piedras que caen" &&
-            !dato.cayendo &&
-            posicionX + 120 >= dato.x - 180
-        ) {
+        if (!piedra.cayendo || piedra.golpeado) return;
 
-            dato.cayendo = true;
+        const rectPiedra = piedra.elemento.getBoundingClientRect();
 
-            dato.elemento.style.transition = "bottom 0.7s ease-in";
+        const golpe =
+            rectPablito.right > rectPiedra.left + 10 &&
+            rectPablito.left < rectPiedra.right - 10 &&
+            rectPablito.bottom > rectPiedra.top + 10 &&
+            rectPablito.top < rectPiedra.bottom - 10;
 
-            dato.elemento.style.bottom = "100px";
+        if (golpe) {
+            piedra.golpeado = true;
+            recibirDano();
         }
 
     });
-
-    const rectPablito = pablito.getBoundingClientRect();
 
     datosObstaculos.forEach((dato) => {
 
@@ -305,11 +400,13 @@ function comprobarObstaculos() {
             rectPablito.bottom > rectObstaculo.top + 10 &&
             rectPablito.top < rectObstaculo.bottom - 10;
 
-        // Solo recibe daño cuando está demasiado cerca del suelo
-        if (colision && saltoY < 35) {
-
+        // La roca antigua solo funciona como punto de referencia
+        if (
+            dato.nombre !== "Piedras que caen" &&
+            colision &&
+            saltoY < 35
+        ) {
             recibirDano();
-
         }
 
         // Registrar el obstáculo cuando Pablito lo supera
@@ -337,7 +434,7 @@ function comprobarObstaculos() {
 
 function actualizarCamara() {
 
-    const anchoEscenario = 4200;
+    const anchoEscenario = 5600;
 
     const desplazamientoMaximo =
         anchoEscenario - window.innerWidth;
@@ -401,7 +498,7 @@ function actualizarJuego(tiempo) {
             posicionX -= velocidad * diferencia;
         }
 
-        posicionX = Math.max(0, Math.min(4080, posicionX));
+        posicionX = Math.max(0, Math.min(5480, posicionX));
 
         // RECORDAR LA ALTURA ANTES DEL MOVIMIENTO
         const alturaAnterior = suelo + alturaPiso + saltoY;
@@ -495,10 +592,12 @@ function actualizarJuego(tiempo) {
 
         actualizarCamara();
 
+        actualizarPiedras(tiempo);
+
         comprobarObstaculos();
 
         if (
-            posicionX >= 4080 &&
+            posicionX >= 5480 &&
             obstaculosSuperados === 8 &&
             !terminado
         ) {
