@@ -32,16 +32,42 @@ html, body {
     #142c2a 100%
   );
 }
+/* FONDOS PANORÁMICOS DEL NIVEL 3 */
 
-.background {
+.scene-bg {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 68% 22%, #ffe5a0 0 5%, transparent 5.5%),
-    radial-gradient(circle at 68% 22%, #f59b42 0 9%, transparent 9.5%),
-    linear-gradient(180deg, transparent 35%, #102c35 100%),
-    linear-gradient(110deg, #10243b, #416b72 50%, #132b32);
+  top: 0;
+  width: 800px;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
 }
+
+.bg-one {
+  left: 0;
+  background-image: url("assets/imagenes/camino.png");
+}
+
+.bg-two {
+  left: 800px;
+  background-image: url("assets/imagenes/camino1.png");
+}
+
+.bg-three {
+  left: 1600px;
+  background-image: url("assets/imagenes/camino2.png");
+}
+
+.bg-four {
+  left: 2400px;
+  background-image: url("assets/imagenes/camino3.png");
+}
+ 
+
+
+
 
 .world:after {
   content: "";
@@ -179,30 +205,21 @@ html, body {
 
 .platform {
   position: absolute;
-  height: 22px;
-  background: linear-gradient(#9a7a45, #463426);
-  border: 3px solid #d3ad64;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    #d8b36d 0%,
+    #9a7a45 35%,
+    #463426 100%
+  );
+  border: 3px solid #e5c47c;
   border-radius: 7px;
-  box-shadow: 0 7px 0 #201913, 0 0 18px #e2ad4b55;
+  box-shadow:
+    0 7px 0 #201913,
+    0 0 18px #e2ad4b55;
+  z-index: 3;
 }
 
-.platform-one {
-  left: 920px;
-  bottom: 26%;
-  width: 170px;
-}
-
-.platform-two {
-  left: 1820px;
-  bottom: 34%;
-  width: 190px;
-}
-
-.platform-three {
-  left: 2500px;
-  bottom: 24%;
-  width: 180px;
-}
 
 .hazard {
   position: absolute;
@@ -220,155 +237,105 @@ html, body {
 .hazard-two {
   left: 2160px;
 }
+.hazard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px #ff9a30);
+}
+
+/* RELIQUIAS MAYAS FLOTANTES */
 
 .relic {
   position: absolute;
-  bottom: calc(7% + 90px);
-  width: 50px;
-  height: 50px;
-  border: 3px solid #ffcf63;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, #fff0a8, #ffbd32 34%, #8d4a0d 72%);
-  color: #6c3708;
-  font-size: 30px;
-  box-shadow: 0 0 18px 7px #ffc33b99;
-  animation: float 1.5s ease-in-out infinite alternate;
-  z-index: 3;
+  bottom: calc(7% + 300px);
+  width: 100px;
+  height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  z-index: 6;
+  animation: relicFloat 1.8s ease-in-out infinite alternate;
 }
 
-.relic.collected {
-  opacity: 0;
-  transform: scale(.2);
-  pointer-events: none;
+.relic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 7px #fff2a8)
+    drop-shadow(0 0 15px #ffd447)
+    drop-shadow(0 0 27px #ffae00);
+
+  animation: relicGlow 1.5s ease-in-out infinite alternate;
 }
 
-@keyframes float {
+@keyframes relicFloat {
+  from {
+    transform: translateY(0);
+  }
   to {
-    transform: translateY(-13px) rotate(12deg);
+    transform: translateY(-13px);
   }
 }
 
-/* PERSONAJE PROVISIONAL */
+@keyframes relicGlow {
+  from {
+    filter:
+      drop-shadow(0 0 5px #fff2a8)
+      drop-shadow(0 0 12px #ffd447);
+  }
+  to {
+    filter:
+      drop-shadow(0 0 12px #ffffff)
+      drop-shadow(0 0 24px #ffd447)
+      drop-shadow(0 0 35px #ffae00);
+  }
+}
 
+
+/* PABLITO - PERSONAJE PRINCIPAL */
 .player {
   position: absolute;
   left: 120px;
-  bottom: calc(7% + 60px);
-  width: 54px;
-  height: 84px;
+  bottom: calc(7% + 210px);
+  width: 110px;
+  height: 165px;
   z-index: 5;
 }
 
-.player-body {
+.player-sprite {
+  display: block;
   position: absolute;
-  inset: 0;
-  animation: idle .55s infinite alternate;
-}
-
-.player-face {
-  position: absolute;
-  top: 13px;
-  left: 17px;
-  width: 25px;
-  height: 26px;
-  border-radius: 45%;
-  background: #b97846;
-  border: 2px solid #39251c;
-}
-
-.player-hair {
-  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   z-index: 2;
-  top: 7px;
-  left: 14px;
-  width: 30px;
-  height: 17px;
-  border-radius: 60% 60% 20% 20%;
-  background: #211713;
-}
-
-.player-band {
-  position: absolute;
-  z-index: 3;
-  top: 18px;
-  left: 14px;
-  width: 31px;
-  height: 5px;
-  background: #28c9b7;
-}
-
-.player-torso {
-  position: absolute;
-  top: 38px;
-  left: 13px;
-  width: 33px;
-  height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #d9d0a2, #fff0c4);
-  border: 2px solid #76502c;
-}
-
-.player-scarf {
-  position: absolute;
-  z-index: 3;
-  top: 39px;
-  left: 37px;
-  width: 22px;
-  height: 9px;
-  background: #b62e22;
-  transform: rotate(14deg);
-}
-
-.player-arm {
-  position: absolute;
-  top: 43px;
-  left: 7px;
-  width: 13px;
-  height: 24px;
-  border-radius: 8px;
-  background: #b97846;
-}
-
-.player-leg {
-  position: absolute;
-  top: 63px;
-  width: 11px;
-  height: 23px;
-  border-radius: 6px;
-  background: #5a3826;
-  border-bottom: 5px solid #d4a65b;
-}
-
-.leg-a {
-  left: 17px;
-}
-
-.leg-b {
-  left: 33px;
 }
 
 .player-shadow {
   position: absolute;
-  bottom: -7px;
-  left: 3px;
-  width: 50px;
+  bottom: -5px;
+  left: 15%;
+  width: 70%;
   height: 9px;
   border-radius: 50%;
   background: #0008;
-  filter: blur(3px);
+  filter: blur(4px);
+  z-index: 1;
 }
 
-.player.jumping .player-body {
-  animation: none;
-}
 
-@keyframes idle {
-  to {
-    transform: translateY(-3px);
-  }
-}
 
 /* TARJETA DE MISIÓN */
 
@@ -557,4 +524,3453 @@ html, body {
   .bottom-hint {
     display: none;
   }
+}
+/* DESAPARICIÓN DE RELIQUIAS */
+
+.relic.collected {
+  animation: relicDisappear .4s ease forwards;
+  pointer-events: none;
+}
+
+.relic.collected img {
+  animation: none;
+}
+
+@keyframes relicDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+    filter: brightness(2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+/* ==============================
+   TRAMPAS DEL TEMPLO MAYA
+============================== */
+
+.hazard {
+    position: absolute;
+    z-index: 5;
+}
+
+/* PELOTA DE PIEDRA */
+.hazard-ball {
+    left: 540px;
+    bottom: calc(7% + 50px);
+    width: 105px;
+    height: 105px;
+}
+
+/* PÉNDULO */
+.trap-pendulum {
+    position: absolute;
+    left: 1300px;
+    bottom: calc(7% + 55px);
+    width: 220px;
+    height: 210px;
+    z-index: 4;
+}
+
+.trap-pendulum img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* COLISIÓN DEL PÉNDULO */
+.pendulum-hitbox {
+    left: 1370px;
+    bottom: calc(7% + 75px);
+    width: 110px;
+    height: 105px;
+}
+
+/* PINCHOS */
+.hazard-spikes {
+    left: 2240px;
+    bottom: calc(7% + 145px);
+    width: 180px;
+    height: 60px;
+}
+
+.hazard img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+/* MOVIMIENTO DE LAS TRAMPAS */
+
+/* PELOTA DE PIEDRA: RUEDA */
+.hazard-ball {
+    animation: pelotaRodando 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes pelotaRodando {
+    from {
+        transform: translateX(0) rotate(0deg);
+    }
+    to {
+        transform: translateX(75px) rotate(360deg);
+    }
+}
+
+/* PÉNDULO: EFECTO DE ENERGÍA */
+.trap-pendulum img {
+    animation: energiaPendulo 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes energiaPendulo {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.5) drop-shadow(0 0 12px orange);
+    }
+}
+
+/* PINCHOS: BRILLO DE ADVERTENCIA */
+.hazard-spikes img {
+    animation: alertaPinchos 1s ease-in-out infinite alternate;
+}
+
+@keyframes alertaPinchos {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.6) drop-shadow(0 0 10px red);
+    }
+}
+/* PELOTA: APARECE CUANDO SE ACTIVA */
+.hazard-ball {
+    position: absolute;
+    left: 1000px;
+    bottom: calc(7% + 60px);
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+    z-index: 6;
+}
+
+.hazard-ball.active {
+    opacity: 1;
+}
+
+.hazard-ball img,
+.hazard-spikes img,
+.trap-pendulum img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* PÉNDULO EN MOVIMIENTO */
+.trap-pendulum {
+    position: absolute;
+    left: 1600px;
+    top: 100px;
+    width: 190px;
+    height: 260px;
+    transform-origin: 50% 0%;
+    animation: pendulumSwing 2.4s ease-in-out infinite alternate;
+    z-index: 6;
+}
+
+@keyframes pendulumSwing {
+    from { transform: rotate(-35deg); }
+    to { transform: rotate(35deg); }
+}
+
+/* PINCHOS SOBRE EL SUELO */
+.hazard-spikes {
+    position: absolute;
+    left: 2350px;
+    bottom: calc(7% + 60px);
+    width: 180px;
+    height: 65px;
+    z-index: 5;
+}
+
+/* ===== PANTALLA DE MINIJUEGOS ===== */
+
+[hidden] {
+    display: none !important;
+}
+
+;
+  
+.minigame-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+  overflow-y: auto;
+
+  background:
+    linear-gradient(
+      rgba(3, 12, 15, 0.48),
+      rgba(3, 12, 15, 0.62)
+    ),
+    url("assets/imagenes/fondo_camara_maya.gif");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+
+
+
+
+
+/* PANTALLA COMPLETA DEL RETO MAYA */
+
+.minigame-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    overflow: hidden !important;
+    z-index: 99999 !important;
+    background:
+        radial-gradient(ellipse at center, #14504b, #03151d 85%);
+}
+
+.minigame-overlay[hidden] {
+    display: none !important;
+}
+
+.minigame-panel {
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+
+    padding:
+        clamp(75px, 11vh, 115px)
+        clamp(35px, 9vw, 150px)
+        25px !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    display: flex ;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(8px, 1.5vh, 18px) !important;
+
+    overflow: visible !important;
+
+    background:
+        radial-gradient(ellipse at center,
+            rgba(24, 92, 81, .65),
+            transparent 70%),
+        linear-gradient(135deg, #08252a, #0c3937, #061c27);
+
+    box-shadow:
+        inset 0 0 0 10px #174c48,
+        inset 0 0 0 14px #c39a4e;
+}
+
+/* Marco dorado */
+
+.minigame-panel::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 2px solid #d3ae65;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Elementos principales */
+
+.minigame-header,
+.minigame-title,
+.minigame-instructions,
+.minigame-content,
+#minigameFeedback,
+#minigameTimer,
+#minigameTimerBar,
+#minigameContinue,
+#minigameRetry {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+}
+
+/* Espacio de contenido */
+
+.minigame-content {
+    width: 100% !important;
+    max-width: 1050px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: 1 1 auto !important;
+    overflow: visible !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Introducción histórica */
+
+.minigame-panel.showing-relic-intro .minigame-content {
+    flex: 1 1 auto !important;
+}
+
+.minigame-panel.showing-relic-intro .relic-introduction {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+/* Imagen sin recorte */
+
+.relic-image-stage {
+    overflow: visible !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+
+.relic-intro-image {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 60vh !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* No recortar los elementos internos de los retos */
+
+.minigame-content > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 700px) {
+    .minigame-panel {
+        padding: 85px 25px 18px !important;
+    }
+
+    .minigame-content {
+        width: 100% !important;
+    }
+}
+
+ 
+
+/* =========================================
+   MINIJUEGOS - TEMPLO MISTICO MAYA
+========================================= */
+
+.minigame-overlay[hidden],
+.minigame-panel [hidden] {
+    display: none !important;
+}
+
+.minigame-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-y: auto;
+    background:
+      radial-gradient(ellipse at center, rgba(28,77,72,.94), rgba(5,17,22,.98) 75%),
+      #07171a;
+    backdrop-filter: blur(8px);
+}
+
+.minigame-panel {
+    position: relative;
+    width: min(900px, 96vw);
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: 28px;
+    color: #f7edcf;
+    text-align: center;
+    border: 2px solid #b98c43;
+    border-radius: 18px;
+    background:
+      linear-gradient(rgba(12,35,35,.96), rgba(8,23,27,.98)),
+      #102d2c;
+    box-shadow:
+      0 0 0 6px rgba(180,137,64,.12),
+      0 0 45px rgba(36,220,188,.16),
+      inset 0 0 35px rgba(204,161,82,.09);
+}
+
+.minigame-panel::before,
+.minigame-panel::after {
+    content: "✦";
+    position: absolute;
+    color: #e5bd69;
+    font-size: 27px;
+}
+
+.minigame-panel::before {
+    top: 10px;
+    left: 14px;
+}
+
+.minigame-panel::after {
+    top: 10px;
+    right: 14px;
+}
+
+.mini-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #e5bd69;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.minigame-header {
+    display: flex;
+    justify-content: space-between;
+    color: #8de4d1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.mini-timer-track {
+    height: 7px;
+    margin: 10px 0 20px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #263c39;
+}
+
+#minigameTimerBar {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #36d5b0, #e7bd62);
+    transition: width .3s linear;
+}
+
+.minigame-panel h1 {
+    margin: 8px 0;
+    color: #f4d48c;
+    font-size: clamp(24px, 4vw, 36px);
+    text-shadow: 0 0 18px rgba(223,177,83,.25);
+}
+
+.minigame-panel > p {
+    color: #d2ded1;
+    line-height: 1.6;
+}
+
+.mini-ornament {
+    margin: 14px 0;
+    color: #b99450;
+    letter-spacing: 3px;
+}
+
+.minigame-content {
+    min-height: 220px;
+    padding: 20px 12px;
+    border: 1px solid rgba(205,168,96,.38);
+    border-radius: 13px;
+    background:
+      radial-gradient(ellipse at center, rgba(38,103,89,.28), transparent 72%),
+      rgba(4,17,20,.5);
+}
+
+.mini-progress {
+    margin: 18px 0 4px;
+    color: #f1d18b;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#minigameFeedback {
+    min-height: 25px;
+    color: #8cebd3;
+    font-weight: 800;
+}
+
+.mini-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.mini-secondary {
+    padding: 13px 20px;
+    border: 1px solid #d2ad65;
+    border-radius: 8px;
+    color: #f6e4b8;
+    background: #263e3a;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* PIEZAS Y BOTONES */
+
+.mini-symbols {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 16px auto;
+}
+
+.mini-choice {
+    min-width: 105px;
+    min-height: 85px;
+    padding: 13px;
+    border: 1px solid #b99654;
+    border-radius: 12px;
+    color: #f9e9c3;
+    background: linear-gradient(145deg, #31554c, #142c2d);
+    box-shadow: inset 0 0 15px rgba(255,220,143,.08),
+                0 5px 12px rgba(0,0,0,.3);
+    font-size: 25px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.mini-choice small {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.mini-choice:hover:not(:disabled) {
+    transform: translateY(-5px);
+    border-color: #72e8d1;
+    box-shadow: 0 0 18px rgba(76,224,192,.25);
+}
+
+.mini-choice:disabled {
+    opacity: .42;
+    cursor: default;
+}
+
+.mini-choice.mini-correct {
+    border-color: #69e4bd;
+    background: linear-gradient(145deg, #246c59, #163c37);
+    box-shadow: 0 0 18px rgba(77,230,184,.25);
+}
+
+/* CALENDARIO: ZONAS PARA COLOCAR */
+
+.calendar-slots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.calendar-slot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 115px;
+    height: 105px;
+    border: 2px dashed #9a895e;
+    border-radius: 10px;
+    color: #bcb59d;
+    background: rgba(5,17,20,.5);
+    font-size: 12px;
+}
+
+.calendar-slot strong {
+    color: #f1d18b;
+    font-size: 25px;
+}
+
+.calendar-slot.filled {
+    border-style: solid;
+    border-color: #65d9b6;
+    background: rgba(38,112,91,.3);
+    animation: slotAppear .35s ease;
+}
+
+.calendar-bank {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.calendar-piece {
+    min-width: 90px;
+    padding: 12px;
+    border: 1px solid #c39d5a;
+    border-radius: 9px;
+    color: #f7e5b8;
+    background: #274a43;
+    font-weight: 900;
+    cursor: grab;
+}
+
+.calendar-piece:active {
+    cursor: grabbing;
+}
+
+.calendar-piece.used {
+    opacity: .3;
+    pointer-events: none;
+}
+
+/* MASCARA */
+
+.mask-progress {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.mask-fragment {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid #9b8150;
+    border-radius: 50%;
+    color: #a9a38e;
+    background: #142b2a;
+    font-size: 23px;
+}
+
+.mask-fragment.active {
+    color: #f5d77e;
+    border-color: #65e5c2;
+    background: #285d4e;
+    box-shadow: 0 0 18px rgba(89,226,190,.4);
+    animation: slotAppear .35s ease;
+}
+
+/* SECUENCIA DE PLUMAS */
+
+.feather-choice {
+    min-width: 85px;
+    min-height: 85px;
+    color: #8fe8d2;
+    font-size: 32px;
+}
+
+.feather-choice.mini-lit {
+    color: #fff2b4;
+    border-color: #fff0a1;
+    background: linear-gradient(145deg, #b78b38, #4c725a);
+    box-shadow: 0 0 28px rgba(255,214,112,.75);
+    transform: scale(1.12);
+}
+
+.mini-success {
+    padding: 22px 10px;
+    animation: slotAppear .5s ease;
+}
+
+.mini-success span {
+    display: block;
+    color: #f3d27e;
+    font-size: 55px;
+    animation: successGlow 1.5s infinite alternate;
+}
+
+.mini-success h2 {
+    color: #f5d68c;
+    letter-spacing: 2px;
+}
+
+.mini-success p {
+    color: #c8e5d9;
+}
+
+@keyframes slotAppear {
+    from {
+        opacity: 0;
+        transform: scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes successGlow {
+    from {
+        text-shadow: 0 0 5px #e6b94e;
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 25px #ffe6a0;
+        transform: scale(1.1);
+    }
+}
+
+@media (max-width: 600px) {
+    .minigame-panel {
+        padding: 22px 12px;
+    }
+
+    .mini-choice {
+        min-width: 82px;
+        min-height: 72px;
+    }
+
+    .calendar-slot {
+        width: 90px;
+        height: 90px;
+    }
+
+    .mini-topline {
+        font-size: 9px;
+    }
+}
+.mini-wrong {
+    border-color: #e87562 !important;
+    box-shadow: 0 0 16px rgba(232, 117, 98, .5);
+    animation: miniError .25s ease;
+}
+
+
+/* ==========================================
+   EXPERIENCIA MAYA - PANTALLA COMPLETA
+========================================== */
+
+.minigame-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse at center,
+        rgba(16, 76, 76, .82),
+        rgba(3, 15, 27, .97) 75%),
+        #06121b;
+    z-index: 9999 !important;
+    backdrop-filter: blur(9px);
+}
+
+.minigame-overlay[hidden] {
+    display: none !important;
+}
+
+.minigame-panel {
+    position: relative !important;
+    isolation: isolate;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: clamp(22px, 4vh, 48px) 15% !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.5vh, 18px);
+
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(25, 94, 83, .55),
+            transparent 65%),
+        linear-gradient(135deg,
+            #071c25,
+            #103b3b 48%,
+            #071722);
+
+    box-shadow:
+        inset 0 0 0 12px #173e3d,
+        inset 0 0 0 16px #bd9147,
+        inset 0 0 55px rgba(0, 231, 201, .15);
+}
+
+/* Marco ceremonial */
+
+.minigame-panel::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 3px solid #bd944d;
+    outline: 2px solid rgba(45, 206, 184, .65);
+    outline-offset: 7px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.minigame-panel::after {
+    content: "✦";
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e5c16e;
+    font-size: 35px;
+    text-shadow: 0 0 15px #00d8c4;
+    pointer-events: none;
+}
+
+/* Imágenes prehispánicas laterales */
+
+.maya-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.maya-pablito {
+    position: absolute;
+    width: clamp(75px, 10vw, 145px);
+    height: clamp(85px, 15vh, 155px);
+    object-fit: contain;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 15px #00dcca);
+}
+
+.maya-left,
+.maya-right {
+    position: absolute;
+    width: clamp(110px, 15vw, 220px);
+    height: clamp(160px, 36vh, 390px);
+    object-fit: contain;
+    top: 50%;
+    transform: translateY(-50%);
+    filter:
+        drop-shadow(0 0 12px rgba(0, 230, 200, .7))
+        drop-shadow(0 8px 15px rgba(0, 0, 0, .8));
+}
+
+.maya-left {
+    left: 2%;
+}
+
+.maya-right {
+    right: 2%;
+}
+
+/* Contenido central */
+
+.minigame-header,
+.minigame-title,
+.minigame-instructions,
+.minigame-content,
+#minigameFeedback,
+#minigameTimer,
+#minigameTimerBar,
+#minigameContinue,
+#minigameRetry {
+    position: relative;
+    z-index: 4;
+}
+
+.minigame-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #e9c77c;
+    font-size: clamp(11px, 1.2vw, 15px);
+    letter-spacing: 2px;
+}
+
+.minigame-title {
+    color: #f5d58a;
+    text-align: center;
+    font-size: clamp(24px, 3vw, 43px);
+    text-shadow:
+        0 0 10px rgba(239, 175, 65, .65);
+    margin: 0;
+}
+
+.minigame-instructions {
+    color: #f0eee0;
+    text-align: center;
+    max-width: 700px;
+    line-height: 1.6;
+    font-size: clamp(13px, 1.3vw, 18px);
+}
+
+.minigame-content {
+    width: 100%;
+    max-width: 850px;
+    min-height: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#minigameFeedback {
+    min-height: 22px;
+    text-align: center;
+    color: #f5d58a;
+}
+
+/* Introducción histórica */
+
+.relic-introduction {
+    width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(7px, 1.5vh, 15px);
+    padding: 5px;
+    box-sizing: border-box;
+    animation: mayaEntrance .5s ease;
+}
+
+.relic-intro-image {
+    width: clamp(95px, 13vw, 165px);
+    height: clamp(90px, 17vh, 170px);
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(0, 223, 201, .5));
+}
+
+.relic-introduction h2 {
+    color: #e9c477;
+    font-size: clamp(19px, 2vw, 27px);
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.relic-introduction p {
+    color: #f5f0dd;
+    font-size: clamp(13px, 1.35vw, 18px);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0;
+}
+
+.relic-history-note {
+    color: #f2d69b;
+    background: rgba(11, 66, 62, .8);
+    border: 1px solid #b99550;
+    padding: 12px 18px;
+    border-radius: 8px;
+    max-width: 700px;
+    font-size: clamp(12px, 1.1vw, 15px);
+    line-height: 1.5;
+}
+
+/* Botones */
+
+.minigame-panel .gold-button {
+    padding: 13px 28px;
+    border: 2px solid #f2d17b;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #f7d987, #bd7c28);
+    color: #241506;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px rgba(232, 172, 58, .4);
+    cursor: pointer;
+}
+
+.minigame-panel .gold-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+@keyframes mayaEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 700px) {
+    .minigame-panel {
+        padding: 100px 8% 25px !important;
+    }
+
+    .maya-pablito {
+        top: 2%;
+        width: 75px;
+        height: 80px;
+    }
+
+    .maya-left,
+    .maya-right {
+        width: 65px;
+        height: 130px;
+        opacity: .7;
+    }
+
+    .maya-left {
+        left: 0;
+    }
+
+    .maya-right {
+        right: 0;
+    }
+
+    .minigame-header {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-height: 600px) {
+    .minigame-panel {
+        padding-top: 22px !important;
+        padding-bottom: 15px !important;
+    }
+
+    .maya-pablito {
+        display: none;
+    }
+
+    .relic-intro-image {
+        height: 85px;
+    }
+}
+
+
+/* ==========================================
+   PRESENTACIÓN CINEMATOGRÁFICA DE RELIQUIAS
+========================================== */
+
+.minigame-panel.showing-relic-intro {
+    padding: 115px 8% 35px !important;
+    justify-content: center !important;
+    gap: 12px !important;
+}
+
+.minigame-panel.showing-relic-intro .minigame-instructions {
+    display: none !important;
+}
+
+.minigame-panel.showing-relic-intro .minigame-content {
+    width: 100%;
+    max-width: 1100px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.minigame-panel.showing-relic-intro .maya-left,
+.minigame-panel.showing-relic-intro .maya-right {
+    opacity: .35;
+}
+
+/* Composición de la reliquia */
+
+.relic-introduction {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(180px, 38%) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: 20px 45px;
+    padding: 10px 25px;
+    box-sizing: border-box;
+    animation: relicCinematicIn .9s ease both;
+}
+
+.relic-image-stage {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.relic-image-glow {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(35, 225, 194, .35),
+        rgba(20, 135, 125, .12) 50%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    animation: relicGlow 3s ease-in-out infinite alternate;
+}
+
+.relic-intro-image {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: min(48vh, 440px);
+    object-fit: contain;
+    filter:
+        drop-shadow(0 0 12px rgba(35, 236, 205, .5))
+        drop-shadow(0 15px 20px rgba(0, 0, 0, .5));
+    animation: relicFloat 4s ease-in-out infinite;
+}
+
+.relic-story {
+    width: 100%;
+    max-width: 650px;
+    text-align: left;
+}
+
+.relic-eyebrow {
+    color: #55d9c5;
+    font-size: clamp(11px, 1.1vw, 15px);
+    letter-spacing: 4px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.relic-story h2 {
+    color: #f3d18a;
+    font-size: clamp(24px, 3vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 22px;
+    text-shadow: 0 0 18px rgba(239, 181, 78, .35);
+}
+
+.relic-story p {
+    color: #f4f0df;
+    font-size: clamp(15px, 1.45vw, 20px);
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.relic-history-note {
+    background: linear-gradient(
+        110deg,
+        rgba(15, 79, 73, .85),
+        rgba(9, 39, 47, .9)
+    );
+    border: 1px solid rgba(224, 190, 111, .75);
+    border-left: 4px solid #d9ad58;
+    border-radius: 5px;
+    padding: 15px 18px;
+    color: #f4dca5;
+    font-size: clamp(13px, 1.1vw, 16px);
+    line-height: 1.6;
+}
+
+/* Narración */
+
+.pablito-narration-status {
+    grid-column: 1 / -1;
+    justify-self: center;
+    color: #7de4d2;
+    font-size: clamp(11px, 1.1vw, 14px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 10px;
+}
+
+.narration-dot {
+    width: 10px;
+    height: 10px;
+    background: #55e5c8;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #55e5c8;
+    animation: narrationPulse 1s infinite alternate;
+}
+
+.narration-finished {
+    color: #f4d18a;
+}
+
+/* Botón */
+
+#nextMinigameStep {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 210px;
+    animation: buttonReveal .7s ease both;
+}
+
+#nextMinigameStep[hidden] {
+    display: none !important;
+}
+
+/* Animaciones */
+
+@keyframes relicCinematicIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes relicFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes relicGlow {
+    from {
+        opacity: .55;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes narrationPulse {
+    from {
+        opacity: .4;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes buttonReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 700px) {
+    .minigame-panel.showing-relic-intro {
+        padding: 100px 25px 20px !important;
+    }
+
+    .relic-introduction {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(100px, 30%) 1fr auto auto;
+        gap: 8px;
+        padding: 5px;
+    }
+
+    .relic-image-stage {
+        min-height: 100px;
+    }
+
+    .relic-intro-image {
+        max-height: 24vh;
+    }
+
+    .relic-story {
+        text-align: center;
+    }
+
+    .relic-story h2 {
+        margin-bottom: 10px;
+    }
+
+    .relic-story p {
+        line-height: 1.5;
+    }
+
+    .relic-history-note {
+        padding: 10px;
+    }
+
+    .pablito-narration-status {
+        padding: 5px;
+    }
+}
+
+@media (max-height: 650px) {
+    .minigame-panel.showing-relic-intro {
+        padding-top: 65px !important;
+    }
+
+    .relic-introduction {
+        gap: 8px 25px;
+    }
+
+    .relic-intro-image {
+        max-height: 38vh;
+    }
+
+    .relic-story p {
+        line-height: 1.45;
+        margin-bottom: 10px;
+    }
+
+    .relic-history-note {
+        padding: 9px 12px;
+    }
+}
+
+/* IMAGEN COMPLETA DE LA RELIQUIA */
+
+.minigame-panel.showing-relic-intro .relic-introduction {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+.minigame-panel.showing-relic-intro .relic-image-stage {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.minigame-panel.showing-relic-intro .relic-intro-image {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 55vh !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+}
+
+.minigame-panel.showing-relic-intro #nextMinigameStep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px auto;
+    position: relative;
+    z-index: 20;
+}
+
+.minigame-panel.showing-relic-intro #nextMinigameStep[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .minigame-panel.showing-relic-intro .relic-introduction {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: minmax(100px, 25%) minmax(0, 1fr) auto auto !important;
+    }
+
+    .minigame-panel.showing-relic-intro .relic-intro-image {
+        max-height: 25vh !important;
+    }
+}
+.minigame-panel.showing-relic-intro .relic-story {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.minigame-panel.showing-relic-intro .relic-history-note {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   CÁMARA SAGRADA - PANTALLA COMPLETA
+========================================== */
+
+.minigame-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse at center,
+        rgba(15, 91, 80, .8),
+        rgba(2, 15, 24, .98));
+    z-index: 99999 !important;
+}
+
+.minigame-overlay[hidden] {
+    display: none !important;
+}
+
+.minigame-panel {
+    position: relative !important;
+    isolation: isolate;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 65px clamp(30px, 12vw, 190px) 22px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+
+    background:
+        radial-gradient(ellipse at center,
+            rgba(20, 94, 78, .5),
+            transparent 70%),
+        linear-gradient(135deg,
+            #08272c, #0d3938, #061b27);
+
+    box-shadow:
+        inset 0 0 0 9px #174c48,
+        inset 0 0 0 13px #c69a4d;
+}
+
+.minigame-panel::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 2px solid #d4ae65;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.mini-topline,
+.minigame-header,
+.mini-timer-track,
+.minigame-title,
+.minigame-instructions,
+.minigame-content,
+#minigameFeedback,
+.mini-actions {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+}
+
+.mini-topline {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    color: #e9c477;
+    font-size: clamp(12px, 1.2vw, 16px);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.minigame-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    color: #f0d391;
+    font-weight: 800;
+}
+
+.mini-timer-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#minigameTimerBar {
+    height: 100%;
+    background: #e6bd65;
+}
+
+.minigame-title {
+    color: #f5d58a;
+    font-size: clamp(24px, 3vw, 42px);
+    text-align: center;
+    margin: 8px 0 0;
+}
+
+.minigame-instructions {
+    color: #e9f1e8;
+    text-align: center;
+    font-size: clamp(14px, 1.3vw, 18px);
+    margin: 0;
+}
+
+.minigame-content {
+    width: 100%;
+    max-width: 1050px;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+#minigameFeedback {
+    color: #f5d58a;
+    text-align: center;
+    margin: 0;
+}
+
+.mini-actions {
+    min-height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+/* INTRODUCCIÓN HISTÓRICA */
+
+.relic-introduction {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px 40px;
+    box-sizing: border-box;
+    padding: 12px;
+}
+
+.relic-image-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.relic-intro-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 48vh;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+.relic-story {
+    text-align: left;
+    min-width: 0;
+}
+
+.relic-story h2 {
+    color: #f1ce83;
+    font-size: clamp(22px, 2.4vw, 36px);
+}
+
+.relic-story p {
+    color: #fff4dc;
+    line-height: 1.7;
+    font-size: clamp(14px, 1.3vw, 18px);
+}
+
+.relic-history-note {
+    color: #f5dba5;
+    border: 1px solid #b99758;
+    background: rgba(12, 72, 65, .75);
+    padding: 12px;
+    line-height: 1.5;
+}
+
+.pablito-narration-status,
+#nextMinigameStep {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+#nextMinigameStep[hidden] {
+    display: none !important;
+}
+
+.maya-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.maya-pablito {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.maya-left,
+.maya-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(70px, 10vw, 150px);
+    height: clamp(120px, 30vh, 300px);
+    object-fit: contain;
+}
+
+.maya-left {
+    left: 1%;
+}
+
+.maya-right {
+    right: 1%;
+}
+
+@media (max-width: 700px) {
+    .minigame-panel {
+        padding: 85px 35px 15px !important;
+    }
+
+    .relic-introduction {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(90px, 25%) minmax(0, 1fr) auto auto;
+        gap: 8px;
+    }
+
+    .relic-intro-image {
+        max-height: 22vh;
+    }
+
+    .relic-story {
+        text-align: center;
+    }
+
+    .maya-left,
+    .maya-right {
+        width: 48px;
+        opacity: .65;
+    }
+}
+
+/* =====================================
+   FONDO ANIMADO - CÁMARA DEL ECLIPSE
+===================================== */
+
+.minigame-overlay {
+    background:
+        linear-gradient(
+            rgba(3, 12, 15, 0.35),
+            rgba(3, 12, 15, 0.48)
+        ),
+        url("assets/imagenes/fondo_camara_maya.gif")
+        center center / cover no-repeat !important;
+}
+
+.minigame-panel {
+    background: rgba(5, 18, 20, 0.12) !important;
+    backdrop-filter: none !important;
+}
+/* FONDO ANIMADO EXCLUSIVO DE LA MÁSCARA MAYA */
+
+.minigame-overlay.mask-background {
+    background:
+        linear-gradient(
+            rgba(3, 12, 15, 0.30),
+            rgba(3, 12, 15, 0.45)
+        ),
+        url("assets/imagenes/animacion.gif")
+        center center / cover no-repeat !important;
+}
+
+.minigame-overlay.mask-background .minigame-panel {
+    background: rgba(5, 18, 20, 0.18) !important;
+    backdrop-filter: blur(2px);
+}
+/* FONDO ANIMADO DEL PENACHO */
+
+.minigame-overlay.feather-background {
+    background:
+        linear-gradient(
+            rgba(3, 12, 15, 0.30),
+            rgba(3, 12, 15, 0.45)
+        ),
+        url("assets/imagenes/animacion penacho.gif")
+        center center / cover no-repeat !important;
+}
+
+.minigame-overlay.feather-background .minigame-panel {
+    background: rgba(5, 18, 20, 0.18) !important;
+    backdrop-filter: blur(2px);
+}
+/* =================================
+   DESAFÍO DEL OBSERVATORIO MAYA
+================================= */
+
+.alignment-game {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    color: #f8e8c1;
+}
+
+.alignment-heading {
+    text-align: center;
+}
+
+.alignment-heading span {
+    color: #e9c477;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.alignment-heading h2 {
+    color: #f6d58f;
+    font-family: Cinzel, serif;
+    font-size: clamp(22px, 3vw, 34px);
+    margin: 8px 0;
+}
+
+.alignment-heading p {
+    color: #d4c5a8;
+    font-size: 14px;
+}
+
+.alignment-sky {
+    position: relative;
+    width: min(100%, 720px);
+    height: 240px;
+    overflow: hidden;
+    border: 1px solid rgba(231, 191, 112, .55);
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 50% 100%, #294b68 0%, transparent 55%),
+        linear-gradient(180deg, #071426, #122b43 75%, #263b4a);
+    box-shadow: 0 0 35px rgba(75, 151, 194, .18);
+}
+
+.alignment-stars {
+    position: absolute;
+    inset: 18px;
+    color: #f5d994;
+    font-size: 20px;
+    letter-spacing: 12px;
+    opacity: .65;
+    animation: alignmentTwinkle 2s infinite alternate;
+}
+
+.alignment-target {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 85px;
+    height: 85px;
+    border: 2px solid #eac77b;
+    border-radius: 50%;
+    box-shadow:
+        0 0 12px #eac77b,
+        inset 0 0 15px rgba(234, 199, 123, .3);
+    display: grid;
+    place-items: center;
+    color: #ffe5a0;
+    font-size: 38px;
+    z-index: 1;
+}
+
+.alignment-track {
+    position: absolute;
+    inset: 0;
+}
+
+.alignment-astro {
+    position: absolute;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    transition: filter .15s;
+    text-shadow: 0 0 15px currentColor;
+}
+
+.alignment-astro.sun {
+    color: #ffd36b;
+    font-size: 38px;
+}
+
+.alignment-astro.moon {
+    color: #d9eaff;
+    font-size: 36px;
+    margin-top: -35px;
+}
+
+.alignment-astro.venus {
+    color: #ffb9a2;
+    font-size: 29px;
+    margin-top: 42px;
+}
+
+.alignment-labels {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    color: #e5c990;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+.alignment-instruction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #e8d9bc;
+    font-size: 13px;
+    text-align: center;
+}
+
+.alignment-key {
+    border: 1px solid #d9b66f;
+    border-radius: 7px;
+    padding: 9px 15px;
+    color: #f7d58e;
+    font-weight: 900;
+    box-shadow: 0 3px 0 #76572d;
+}
+
+.alignment-game .gold-button {
+    min-width: 230px;
+}
+
+@keyframes alignmentTwinkle {
+    from { opacity: .3; }
+    to { opacity: .9; }
+}
+
+/* ACTIVACIÓN DEL OBSERVATORIO */
+
+.observatory-awakening {
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    gap: 12px;
+}
+
+.observatory-awakening-symbol {
+    position: relative;
+    z-index: 2;
+    font-size: 95px;
+    color: #ffdc87;
+    text-shadow:
+        0 0 15px #ffdf91,
+        0 0 45px #f5a83f;
+    animation: awakeningPulse 1.5s infinite alternate;
+}
+
+.observatory-awakening h2 {
+    position: relative;
+    z-index: 2;
+    color: #f8d78e;
+    font-family: Cinzel, serif;
+}
+
+.observatory-awakening p,
+.observatory-rays {
+    position: relative;
+    z-index: 2;
+    color: #f1dfbd;
+}
+
+.awakening-light {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #f5bd55;
+    filter: blur(75px);
+    opacity: .6;
+    animation: awakeningGlow 2s infinite alternate;
+}
+
+@keyframes awakeningPulse {
+    from { transform: scale(.9); }
+    to { transform: scale(1.12); }
+}
+
+@keyframes awakeningGlow {
+    from { opacity: .25; transform: scale(.8); }
+    to { opacity: .8; transform: scale(1.5); }
+}
+
+@media (max-width: 600px) {
+    .alignment-sky {
+        height: 200px;
+    }
+
+    .alignment-target {
+        width: 65px;
+        height: 65px;
+    }
+
+    .alignment-instruction {
+        flex-direction: column;
+    }
+}
+/* =================================
+   DESAFÍO FINAL: OBSERVATORIO MAYA
+   PANTALLA COMPLETA
+================================= */
+
+.minigame-overlay.alignment-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    padding: 0 !important;
+    z-index: 99999 !important;
+    background:
+        linear-gradient(rgba(3, 8, 20, .35), rgba(3, 8, 20, .5)),
+        url("assets/imagenes/fondo_camara_maya.gif")
+        center center / cover no-repeat !important;
+}
+
+.alignment-fullscreen .minigame-panel {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 25px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: rgba(3, 9, 22, .25) !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.alignment-fullscreen .maya-decorations,
+.alignment-fullscreen .mini-topline,
+.alignment-fullscreen .minigame-header,
+.alignment-fullscreen .mini-timer-track {
+    display: none !important;
+}
+
+.alignment-fullscreen .alignment-fullscreen-scene {
+    position: relative;
+    width: 100%;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff3d1;
+    text-align: center;
+    overflow: hidden;
+}
+
+.alignment-top {
+    z-index: 3;
+    padding: 20px;
+}
+
+.alignment-top > span {
+    color: #e8c77c;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.alignment-top h1 {
+    font-family: Cinzel, serif;
+    font-size: clamp(25px, 4vw, 48px);
+    margin: 15px 0;
+    text-shadow: 0 0 25px #d5a84c;
+}
+
+.alignment-top p {
+    color: #e0d5bd;
+    font-size: 16px;
+}
+
+.alignment-center {
+    position: relative;
+    width: min(850px, 90vw);
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alignment-track {
+    position: absolute;
+    inset: 0;
+}
+
+.alignment-target {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 145px;
+    height: 145px;
+    border: 2px solid #edcf83;
+    border-radius: 50%;
+    box-shadow:
+        0 0 25px #d9ad55,
+        inset 0 0 25px rgba(238, 201, 115, .3);
+    display: grid;
+    place-items: center;
+    color: #ffe6a2;
+    font-size: 48px;
+    pointer-events: none;
+}
+
+.alignment-astro {
+    position: absolute;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.alignment-astro img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 130, .7));
+}
+
+.alignment-bottom {
+    z-index: 3;
+    width: min(800px, 95%);
+    padding-bottom: 20px;
+}
+
+.alignment-labels {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    margin-bottom: 25px;
+    color: #f1d18b;
+    font-family: Cinzel, serif;
+    letter-spacing: 2px;
+}
+
+.alignment-instruction {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 15px;
+    color: #fff;
+}
+
+.alignment-key {
+    border: 1px solid #e8c77c;
+    border-radius: 8px;
+    padding: 12px 22px;
+    background: rgba(218, 172, 78, .2);
+    color: #ffe3a1;
+    font-weight: 900;
+}
+
+@media (max-width: 600px) {
+    .alignment-center {
+        height: 220px;
+    }
+
+    .alignment-astro {
+        width: 70px;
+        height: 70px;
+    }
+
+    .alignment-target {
+        width: 105px;
+        height: 105px;
+    }
+
+    .alignment-labels {
+        gap: 15px;
+        font-size: 11px;
+    }
+}
+/* Fondo exclusivo del desafío de alineación */
+.minigame-overlay.alignment-fullscreen {
+    background-image: url("assets/imagenes/maya.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Reducir el tamaño de Sol, Luna y Venus */
+.alignment-astro {
+    width: 65px !important;
+    height: 65px !important;
+}
+
+.alignment-astro img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* ==================================
+   FONDO EXCLUSIVO DEL DESAFÍO MAYA
+================================== */
+
+.minigame-overlay.alignment-fullscreen {
+    background: url("assets/imagenes/maya.png") center center / cover no-repeat !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999 !important;
+}
+
+.minigame-overlay.alignment-fullscreen .minigame-panel {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Tamaño de los tres astros */
+
+.alignment-astro {
+    width: 65px !important;
+    height: 65px !important;
+}
+
+.alignment-astro img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+  /* BOTONES PERSONALIZADOS DEL OBSERVATORIO MAYA */
+
+#minigameContent #observatoryNext,
+#minigameContent .observatory-answer,
+#minigameContent .observatory-next-question {
+  background-image: url("assets/imagenes/botones.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-color: transparent;
+  border: none;
+  color: #fff4ce;
+
+  font-family: Cinzel, serif;
+  font-weight: 800;
+  text-shadow: 1px 2px 3px #241307;
+
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#minigameContent #observatoryNext:hover,
+#minigameContent .observatory-answer:hover,
+#minigameContent .observatory-next-question:hover {
+  transform: scale(1.04);
+  filter: brightness(1.2);
+}
+
+#minigameContent #observatoryNext:active,
+#minigameContent .observatory-answer:active,
+#minigameContent .observatory-next-question:active {
+  transform: scale(0.97);
+}
+/* BOTONES MÁS GRANDES */
+#minigameContent #observatoryNext,
+#minigameContent .observatory-answer,
+#minigameContent .observatory-next-question {
+  min-height: 75px;
+  min-width: 230px;
+  padding: 18px 30px;
+  font-size: 18px;
+  background-size: 100% 100%;
+}
+
+/* RESPUESTAS EN UNA DISTRIBUCIÓN MÁS AMPLIA */
+#minigameContent .observatory-answer {
+  width: min(100%, 360px);
+  min-height: 85px;
+  font-size: 17px;
+}
+
+/* ANIMACIÓN DE ENTRADA DE LOS BOTONES */
+@keyframes answerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#minigameContent .observatory-answer {
+  animation: answerAppear 0.55s ease both;
+}
+
+#minigameContent .observatory-answer:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+#minigameContent .observatory-answer:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+#minigameContent .observatory-answer:nth-child(3) {
+  animation-delay: 0.4s;
+}  
+@keyframes questionReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px) scale(0.95);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+#minigameContent .observatory-question,
+#minigameContent .observatory-lesson {
+  animation: questionReveal 0.8s ease-out both;
+}  
+/* ==========================================
+   ANIMACIONES DEL CUESTIONARIO MAYA
+========================================== */
+
+/* ENTRADA DE LA PREGUNTA */
+
+@keyframes mayaQuestionEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.observatory-question-enter {
+    animation: mayaQuestionEnter .8s ease-out both;
+}
+
+/* DESTELLO DEL SÍMBOLO */
+
+@keyframes mayaSymbolGlow {
+    0%, 100% {
+        opacity: .65;
+        transform: scale(1);
+        text-shadow: 0 0 8px #d5a84c;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+        text-shadow: 0 0 25px #ffe7a0,
+                     0 0 45px #d5a84c;
+    }
+}
+
+.observatory-quiz-symbol {
+    animation: mayaSymbolGlow 2s ease-in-out infinite;
+}
+
+/* APARICIÓN DE LAS RESPUESTAS */
+
+@keyframes mayaAnswerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#minigameContent .observatory-answer-pop {
+    animation: mayaAnswerEnter .55s ease-out both;
+    animation-delay: var(--answer-delay, 0s);
+}
+
+/* RESPUESTA INCORRECTA */
+
+@keyframes mayaWrongAnswer {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20%, 60% {
+        transform: translateX(-9px);
+    }
+
+    40%, 80% {
+        transform: translateX(9px);
+    }
+}
+
+#minigameContent .observatory-answer-wrong {
+    animation: mayaWrongAnswer .45s ease;
+    filter: brightness(1.4) sepia(1) saturate(4);
+    outline: 2px solid #e75d50;
+}
+
+/* RESPUESTA CORRECTA */
+
+@keyframes mayaCorrectAnswer {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.09);
+        filter: brightness(1.8);
+        box-shadow: 0 0 25px #e8d477,
+                    0 0 50px #b9e6a0;
+    }
+
+    100% {
+        transform: scale(1.04);
+        filter: brightness(1.3);
+        box-shadow: 0 0 18px #d8c46d;
+    }
+}
+
+#minigameContent .observatory-answer-correct {
+    animation: mayaCorrectAnswer .6s ease forwards;
+    border: 2px solid #e8d477;
+    position: relative;
+    z-index: 2;
+}
+
+/* DESAPARICIÓN DE LAS OTRAS RESPUESTAS */
+
+@keyframes mayaAnswerExit {
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(.8);
+        filter: blur(4px);
+    }
+}
+
+#minigameContent .observatory-answer-exit {
+    animation: mayaAnswerExit .5s ease forwards;
+    pointer-events: none;
+}
+
+/* MENSAJE DE RESPUESTA CORRECTA */
+
+@keyframes mayaSuccessMessage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#minigameFeedback.observatory-feedback-success {
+    animation: mayaSuccessMessage .6s ease both;
+    color: #f4d98a;
+    text-shadow: 0 0 12px rgba(244, 217, 138, .7);
+}
+
+/* BOTÓN SIGUIENTE PREGUNTA */
+
+@keyframes mayaNextReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(.8);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#minigameContent .observatory-next-question {
+    display: block;
+    min-width: 250px;
+    min-height: 78px;
+    padding: 18px 35px;
+    margin: 25px auto;
+
+    background-image: url("assets/imagenes/botones.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    border: none;
+    color: #fff4ce;
+    font-family: Cinzel, serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-shadow: 1px 2px 3px #241307;
+
+    cursor: pointer;
+    animation: mayaNextReveal .7s ease-out both;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+#minigameContent .observatory-next-question:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+}
+
+/* AJUSTE PARA PANTALLAS PEQUEÑAS */
+
+@media (max-width: 650px) {
+    #minigameContent .observatory-answer {
+        width: 100%;
+        min-height: 70px;
+        font-size: 15px;
+    }
+
+    #minigameContent .observatory-next-question {
+        min-width: 210px;
+        font-size: 14px;
+    }
+}  
+.maya-final-screen {
+    width: 100%;
+    min-height: 300px;
+    padding: 35px 20px;
+    border-radius: 24px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif !important;
+
+    background:
+        radial-gradient(circle at 15% 20%, #ffdc68 0 5%, transparent 20%),
+        radial-gradient(circle at 85% 80%, #39d9c4 0 5%, transparent 22%),
+        linear-gradient(135deg, #142c57, #522b83 50%, #a52f68);
+
+    border: 3px solid #f7d66b;
+    box-shadow:
+        0 0 25px #e9bd4d88,
+        inset 0 0 30px #ffffff18;
+
+    animation: mayaAppear .8s ease-out;
+}
+
+.maya-final-symbol {
+    font-size: 55px;
+    color: #ffe36b;
+    text-shadow: 0 0 18px #ffb52e;
+    animation: mayaGlow 2s infinite alternate;
+}
+
+.maya-final-subtitle {
+    display: block;
+    color: #65f1d0;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+.maya-final-screen h2 {
+    font-family: 'Nunito', sans-serif !important;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 900;
+    color: #ffe16a;
+    text-shadow: 3px 4px 0 #9c3d51;
+    margin: 15px 0;
+}
+
+.maya-final-line {
+    width: 65%;
+    height: 4px;
+    margin: 15px auto;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #ff6b6b,
+        #ffd75e,
+        #4ce0c1,
+        #9c83ff
+    );
+}
+
+.maya-final-screen p {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.maya-final-stars {
+    display: block;
+    margin-top: 20px;
+    font-size: 28px;
+    color: #ffdc63;
+    letter-spacing: 12px;
+}
+
+@keyframes mayaGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+@keyframes mayaAppear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   TEMPLO DE LA MÁSCARA PERDIDA
+================================= */
+
+.mask-runner-game {
+    width: 100%;
+    max-width: 1050px;
+    text-align: center;
+}
+
+.mask-runner-hud {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+    margin-bottom: 12px;
+    color: #ffe28b;
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.mask-runner-stage {
+    position: relative;
+    width: 100%;
+    height: min(48vh, 390px);
+    min-height: 260px;
+    overflow: hidden;
+    border: 3px solid #d7ad5b;
+    border-radius: 18px;
+    background:
+        linear-gradient(#102c49aa, #07151dcc),
+        url("assets/imagenes/Templo_ maya.png") center/cover;
+    box-shadow: 0 0 30px #13d6b777;
+}
+
+.mask-runner-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #07151b44, transparent, #07151b66);
+}
+
+.mask-runner-ground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 42px;
+    background: linear-gradient(#c39b55, #49301d);
+    border-top: 5px solid #f2cf78;
+}
+
+.mask-runner-player {
+    position: absolute;
+    z-index: 5;
+    left: 105px;
+    bottom: 20px;
+    width: 85px;
+    height: 125px;
+}
+
+.mask-runner-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mask-runner-object {
+    position: absolute;
+    z-index: 4;
+    bottom: 30px;
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+}
+
+.mask-glyph {
+    color: #ffe36a;
+    text-shadow: 0 0 18px #ffbd35;
+    animation: maskGlyphGlow .8s infinite alternate;
+}
+
+.mask-trap {
+    color: #ff6c4e;
+    filter: drop-shadow(0 0 12px #ff4b25);
+}
+
+.mask-object-collected {
+    opacity: 0;
+    transform: scale(1.7);
+}
+
+.mask-runner-help {
+    color: #ffe6a2;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.mask-runner-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.mask-runner-controls button {
+    border: 2px solid #e8c36e;
+    border-radius: 12px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #17675f, #142d46);
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mask-runner-message {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    color: #ffe18a;
+    font: 900 18px Cinzel, serif;
+    text-shadow: 0 3px 8px #000;
+    pointer-events: none;
+}
+
+.mask-player-hit {
+    animation: maskHit .15s infinite alternate;
+}
+
+.mask-final-question {
+    width: min(650px, 95%);
+    margin: auto;
+    padding: 25px;
+    border: 2px solid #e9c66d;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #164d49, #172b48);
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 30px #23d5b566;
+}
+
+.mask-final-icon {
+    font-size: 65px;
+}
+
+.mask-final-question h2 {
+    color: #ffe17b;
+    font-family: Cinzel, serif;
+}
+
+.mask-answer-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.mask-answer-options button {
+    padding: 14px;
+    border: 2px solid #d9b568;
+    border-radius: 12px;
+    background: #174e50;
+    color: white;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mask-answer-wrong {
+    background: #8b2929 !important;
+    animation: maskHit .2s;
+}
+
+@keyframes maskGlyphGlow {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+@keyframes maskHit {
+    from { filter: brightness(1); }
+    to { filter: brightness(2) sepia(1); }
+}
+
+/* =================================
+   TEMPLO DE LA MÁSCARA PERDIDA
+================================= */
+
+.mask-runner-game {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 12px;
+}
+
+.mask-runner-hud {
+    display: flex;
+    justify-content: space-between;
+    color: #ffe6a0;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.mask-runner-stage {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border: 4px solid #d5a64d;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 75% 15%, #f7d477 0 4%, transparent 5%),
+        linear-gradient(#164d60 0%, #247c75 55%, #59412c 56%, #241c18 100%);
+    box-shadow: 0 0 30px #d5a64d55;
+}
+
+.mask-runner-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, transparent 70%, #e5b85b22),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 100px,
+            #e5b85b22 101px 105px
+        );
+}
+
+.mask-runner-ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45px;
+    background: linear-gradient(#bd8b43, #68401e);
+    border-top: 5px solid #e5c16c;
+}
+
+.mask-runner-player {
+    position: absolute;
+    z-index: 5;
+    left: 100px;
+    bottom: 20px;
+    width: 85px;
+    height: 110px;
+    transition: bottom .04s linear;
+}
+
+.mask-runner-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mask-runner-object {
+    position: absolute;
+    z-index: 4;
+    bottom: 35px;
+    font-size: 43px;
+    transition: transform .2s;
+}
+
+.mask-trap {
+    filter: drop-shadow(0 0 8px #ff653c);
+}
+
+.mask-glyph {
+    bottom: 125px;
+    color: #ffe477;
+    font-size: 48px;
+    text-shadow: 0 0 18px #ffdc55;
+    animation: glyphFloat 1s infinite alternate;
+}
+
+@keyframes glyphFloat {
+    to {
+        transform: translateY(-12px) rotate(12deg);
+    }
+}
+
+.mask-runner-help {
+    color: #ffe5a0;
+    font-weight: 900;
+    margin: 12px;
+}
+
+.mask-runner-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.mask-runner-controls button {
+    padding: 13px 25px;
+    border: 2px solid #e5bd69;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #286b5b, #123c3a);
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mask-final-question {
+    width: 100%;
+    padding: 25px;
+    color: #fff0c5;
+    text-align: center;
+    animation: slotAppear .5s ease;
+}
+
+.mask-final-icon {
+    font-size: 65px;
+}
+
+.mask-answer-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mask-answer-options button {
+    padding: 15px 25px;
+    border: 2px solid #e5bd69;
+    border-radius: 12px;
+    background: #20564b;
+    color: white;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.mask-answer-wrong {
+    background: #873d35 !important;
+}
+/* =====================================
+   INTRO DEL TEMPLO DE LA MÁSCARA
+===================================== */
+
+.mask-intro {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    color: #fff2d0;
+    background: linear-gradient(120deg, #092d32, #14564e 55%, #173c3d);
+    border: 2px solid #c49a50;
+    border-radius: 22px;
+    overflow: hidden;
+    animation: maskIntroIn .7s ease both;
+}
+
+.mask-intro-art {
+    position: relative;
+    min-height: 330px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 50% 25%, #f2c86a66, transparent 35%),
+        linear-gradient(#174e57, #102e35 75%, #6c4a2d);
+}
+
+.mask-intro-art::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 85%;
+    height: 65%;
+    background: linear-gradient(135deg, #b68a49, #59452e);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    opacity: .9;
+}
+
+.mask-intro-art::after {
+    content: "✦     ·      ✧      ·     ✦";
+    position: absolute;
+    top: 30px;
+    color: #f5d78c;
+    font-size: 23px;
+    letter-spacing: 8px;
+}
+
+.mask-intro-art img {
+    position: relative;
+    z-index: 2;
+    width: 75%;
+    height: 270px;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 0 15px #f2ce7966);
+    animation: pablitoIntroFloat 2.5s ease-in-out infinite;
+}
+
+.mask-intro-sun {
+    position: absolute;
+    top: 55px;
+    right: 45px;
+    font-size: 55px;
+    color: #ffd66e;
+    text-shadow: 0 0 25px #ffca55;
+}
+
+.mask-intro-temple {
+    position: absolute;
+    z-index: 1;
+    top: 90px;
+    color: #e4bd71;
+    font-size: 80px;
+    opacity: .4;
+}
+
+.mask-intro-info {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.mask-intro-label {
+    color: #e9c477;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.mask-intro-info h2 {
+    margin: 0;
+    color: #f5d58a;
+    font-family: Cinzel, Georgia, serif;
+    font-size: clamp(23px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+.mask-intro-info p {
+    color: #e5eee4;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.mask-objectives {
+    display: grid;
+    gap: 9px;
+}
+
+.mask-objectives div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 13px;
+    border: 1px solid #c6a45a66;
+    border-radius: 10px;
+    background: #ffffff0c;
+    color: #ffe5aa;
+    font-size: 14px;
+}
+
+.mask-key-guide {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mask-key-guide div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #dce8dd;
+    font-size: 12px;
+}
+
+.mask-key-guide b {
+    padding: 9px 15px;
+    color: #fff1c6;
+    background: #173c38;
+    border: 1px solid #d4b36b;
+    border-radius: 8px;
+}
+
+.mask-start-button {
+    padding: 15px;
+    border: 1px solid #ffe0a0;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #d7a64e, #95652d);
+    color: #172d2b;
+    font-size: 16px;
+    font-weight: 1000;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.mask-start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #e9bd6488;
+}
+
+@keyframes maskIntroIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pablitoIntroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* ESCENARIO DEL TEMPLO */
+
+.mask-runner-stage {
+    background:
+        radial-gradient(circle at 80% 18%, #f8d779 0 4%, transparent 5%),
+        linear-gradient(#123e50 0%, #27766e 53%, #59432c 54%, #241c18 100%) !important;
+    border: 4px solid #d5ae61 !important;
+    box-shadow: 0 0 30px #d8b15a55;
+}
+
+.mask-runner-bg {
+    background:
+        linear-gradient(90deg, transparent, #f3d58b15),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 95px,
+            #d6b46b22 96px 100px
+        ) !important;
+}
+
+.mask-runner-player img {
+    filter: drop-shadow(0 5px 8px #0009);
+}
+
+.mask-trap {
+    filter: drop-shadow(0 0 10px #ff754b);
+}
+
+.mask-glyph {
+    color: #ffe477;
+    text-shadow: 0 0 20px #ffdc55;
+}
+/* ===== CORRECCIÓN VISUAL: TEMPLO DE LA MÁSCARA ===== */
+
+.mask-runner-stage {
+    width: 100% !important;
+    height: calc(100vh - 120px) !important;
+    min-height: 420px !important;
+    max-height: none !important;
+
+    background:
+        linear-gradient(#07151b22, #07151b44),
+        url("assets/imagenes/Templo_ maya.png") center center / cover no-repeat !important;
+
+    border: 3px solid #d5ae61 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 0 35px #d8b15a66 !important;
+    overflow: hidden;
+}
+
+.mask-runner-bg {
+    background: transparent !important;
+}
+
+.mask-runner-player img {
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px #0009);
+}
+
+.mask-runner-game {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 8px !important;
+}
+/* =========================================
+   REVELACIÓN CINEMATOGRÁFICA DE LA MÁSCARA
+========================================= */
+
+.minigame-panel.mask-reveal-mode {
+    padding: 0 !important;
+    gap: 0 !important;
+    background: #020708 !important;
+}
+
+.minigame-panel.mask-reveal-mode::before,
+.minigame-panel.mask-reveal-mode::after,
+.mask-reveal-mode .minigame-header,
+.mask-reveal-mode .mini-topline,
+.mask-reveal-mode .minigame-title,
+.mask-reveal-mode .minigame-instructions,
+.mask-reveal-mode .mini-timer-track,
+.mask-reveal-mode #minigameTimer,
+.mask-reveal-mode #minigameTimerBar,
+.mask-reveal-mode #minigameFeedback {
+    display: none !important;
+}
+
+.minigame-panel.mask-reveal-mode .minigame-content {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+    overflow: hidden !important;
+}
+
+.mask-reveal-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.mask-reveal-temple {
+    position: absolute;
+    inset: 0;
+
+    background:
+        url("assets/imagenes/templo.png")
+        center center / cover no-repeat;
+
+    filter: brightness(0);
+    transform: scale(1.06);
+
+    transition:
+        filter 4s ease,
+        transform 7s ease;
+}
+
+.mask-reveal-scene.temple-lit .mask-reveal-temple {
+    filter: brightness(1);
+    transform: scale(1);
+}
+
+.mask-reveal-darkness {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 4s ease;
+}
+
+.mask-reveal-scene.temple-lit .mask-reveal-darkness {
+    opacity: 0.12;
+}
+
+.mask-reveal-heading {
+    position: absolute;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffe4a0;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: 1.5s ease;
+    text-shadow: 0 3px 15px #000;
+}
+
+.mask-reveal-scene.temple-lit .mask-reveal-heading {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mask-reveal-heading span {
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 900;
+}
+
+.mask-reveal-heading h2 {
+    font-family: Cinzel, serif;
+    font-size: clamp(20px, 3vw, 38px);
+    margin-top: 12px;
+}
+
+.mask-reflection {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    width: min(760px, 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    animation: maskReflectionIn 1s ease both;
+}
+
+.mask-reflection img {
+    width: clamp(90px, 13vw, 170px);
+    max-height: 230px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px #000);
+}
+
+.mask-reflection-card {
+    max-width: 520px;
+    padding: 22px 26px;
+    border: 2px solid #d9b66c;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #123e3deF, #101e35f2);
+    color: white;
+    text-align: left;
+    box-shadow: 0 0 35px #e5bd6944;
+}
+
+.mask-reflection-card span {
+    color: #ffe18a;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.mask-reflection-card p {
+    font-size: clamp(14px, 1.4vw, 18px);
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.mask-final-message {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(650px, 88%);
+    padding: 32px;
+    border: 2px solid #e5bd69;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #123f3df2, #101b30f5);
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 50px #e6bd6544;
+    animation: maskReflectionIn 1s ease both;
+}
+
+.mask-final-message span {
+    color: #ffe18a;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.mask-final-message h2 {
+    font-family: Cinzel, serif;
+    color: #ffe18a;
+    font-size: clamp(23px, 3vw, 36px);
+    margin: 18px 0;
+}
+
+.mask-final-message p {
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.mask-final-stars {
+    margin-top: 22px;
+    color: #ffdc76;
+    font-size: 30px;
+    letter-spacing: 12px;
+}
+
+.minigame-panel.mask-reveal-mode #minigameContinue {
+    position: fixed !important;
+    z-index: 100002 !important;
+    bottom: 28px !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    padding: 15px 38px;
+    border: 2px solid #ffe19a;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #d9ad56, #93632c);
+    color: #172c2a;
+    font-weight: 1000;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #e5bd6966;
+}
+
+@keyframes maskReflectionIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    .mask-reflection {
+        flex-direction: column;
+        bottom: 10%;
+        gap: 8px;
+    }
+
+    .mask-reflection img {
+        width: 90px;
+        max-height: 115px;
+    }
+
+    .mask-reflection-card {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .mask-final-message {
+        padding: 22px;
+    }
 }
