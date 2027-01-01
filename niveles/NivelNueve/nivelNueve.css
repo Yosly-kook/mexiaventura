@@ -1,0 +1,330 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #100d18;
+    font-family: 'Cinzel', serif;
+    color: #f5dfb0;
+}
+/* =================================
+   PABLITO
+================================= */
+
+#pablito {
+    position: absolute;
+    bottom: 80px;
+    left: 150px;
+    width: 120px;
+    z-index: 5;
+}
+
+#pablito img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/* =================================
+   ESCENARIO DEL JUEGO
+================================= */
+
+#juego {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+#escenario {
+    position: absolute;
+    width: 4200px;
+    height: 100%;
+    left: 0;
+    bottom: 0;
+}
+
+#fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4200px;
+    height: 100%;
+
+    background-image: url("recursos/fondoNoche.png");
+    background-size: 4200px 100%;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+/* =================================
+   CALZADA DE TENOCHTITLAN
+================================= */
+
+#suelo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 4200px;
+    height: 100px;
+
+    background-image: url("recursos/suelo_calzada.png");
+    background-size: 300px 100px;
+    background-repeat: repeat-x;
+    background-position: bottom left;
+
+    z-index: 2;
+}
+
+/* =================================
+   PLATAFORMAS DE PIEDRA
+================================= */
+
+#plataformas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.plataforma {
+    position: absolute;
+    width: 180px;
+    height: 65px;
+
+    background-image: url("recursos/suelo_calzada.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* =================================
+   BARRA SUPERIOR
+================================= */
+
+#barraSuperior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 105px;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 35px;
+
+    background: rgba(25, 15, 12, 0.92);
+    border-bottom: 3px solid #c69a45;
+}
+
+/* VIDAS */
+
+#vidas {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 20px;
+    color: #e8c77e;
+}
+
+#corazones {
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+/* TÍTULO */
+
+#tituloNivel {
+    text-align: center;
+}
+
+#tituloNivel h2 {
+    font-size: 16px;
+    color: #c69a45;
+}
+
+#tituloNivel h1 {
+    font-size: 25px;
+    color: #f5dfb0;
+}
+
+/* BOTÓN DE PAUSA */
+
+#botonPausa {
+    width: 55px;
+    height: 55px;
+
+    background: #38251b;
+    color: #e8c77e;
+
+    border: 2px solid #c69a45;
+    border-radius: 10px;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =================================
+   CONTADOR DE OBSTÁCULOS
+================================= */
+
+#contadorObstaculos {
+    color: #e8c77e;
+    font-size: 18px;
+    font-weight: bold;
+    background: #28170f;
+    border: 2px solid #c69a45;
+    border-radius: 10px;
+    padding: 12px 18px;
+}
+
+/* =================================
+   OBSTÁCULOS
+================================= */
+
+#obstaculos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* =================================
+   PIEDRAS QUE CAEN
+================================= */
+
+.piedras {
+    bottom: 260px;
+    z-index: 6;
+}
+
+.obstaculo {
+    position: absolute;
+    bottom: 100px;
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.obstaculo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+/* =================================
+   TARJETAS HISTÓRICAS
+================================= */
+
+#tarjetaHistorica {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(520px, 90%);
+    padding: 30px;
+
+    text-align: center;
+    background: #29180f;
+    border: 4px solid #c69a45;
+    border-radius: 18px;
+    box-shadow: 0 0 40px #000;
+}
+
+#tarjetaHistorica h2 {
+    color: #e8c77e;
+    margin-bottom: 18px;
+}
+
+#tarjetaHistorica p {
+    color: #f5dfb0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+#tarjetaHistorica button,
+.ventanaJuego button {
+    margin-top: 22px;
+    padding: 12px 25px;
+    background: #75401e;
+    color: #fff0c5;
+    border: 2px solid #c69a45;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =================================
+   PAUSA Y RESULTADOS
+================================= */
+
+#pantallaPausa,
+#pantallaFinal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.ventanaJuego {
+    width: min(450px, 90%);
+    padding: 40px;
+    text-align: center;
+
+    background: #29180f;
+    border: 4px solid #c69a45;
+    border-radius: 18px;
+    box-shadow: 0 0 35px #000;
+}
+
+.ventanaJuego h1,
+.ventanaJuego h2 {
+    color: #e8c77e;
+    margin-bottom: 15px;
+}
+
+.ventanaJuego p {
+    color: #f5dfb0;
+    font-size: 18px;
+}
+
+.ventanaJuego button {
+    display: block;
+    width: 100%;
+}
+
+/* =================================
+   PABLITO
+================================= */
+
+#pablito {
+    will-change: left, bottom;
+    user-select: none;
+}
+
+#pablito img {
+    pointer-events: none;
+}

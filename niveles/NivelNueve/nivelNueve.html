@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MexiAventura - La Noche Triste</title>
+
+    <link rel="stylesheet" href="nivelNueve.css">
+</head>
+
+<body>
+    <!-- ESCENARIO PRINCIPAL -->
+    <main id="juego">
+
+        <!-- FONDO DEL NIVEL -->
+        <div id="fondo"></div>
+
+        <!-- ZONA DONDE SE MOVERÁ PABLITO -->
+        <div id="escenario">
+
+            <!-- SUELO DE LA CALZADA -->
+            <div id="suelo"></div>
+
+            <!-- PLATAFORMAS Y ESCALONES -->
+            <div id="plataformas"></div>
+
+            <div id="pablito">
+                <img src="recursos/pablito-quieto.png" alt="Pablito">
+            </div>
+
+            <!-- OBSTÁCULOS DEL RECORRIDO -->
+            <div id="obstaculos"></div>
+
+        </div>
+
+    </main>
+
+    <!-- TARJETAS HISTÓRICAS -->
+        <div id="tarjetaHistorica">
+            <h2 id="tituloHistorico"></h2>
+            <p id="textoHistorico"></p>
+            <button id="continuarHistorico">CONTINUAR</button>
+        </div>
+
+    <header id="barraSuperior">
+
+        <div id="vidas">
+            <span>VIDAS:</span>
+            <span id="corazones">❤️ ❤️ ❤️ ❤️ ❤️</span>
+        </div>
+
+        <div id="tituloNivel">
+            <h2>EL ORIGEN DE UN IMPERIO</h2>
+            <h1>LA NOCHE TRISTE</h1>
+        </div>
+
+        <div id="contadorObstaculos">
+            OBSTÁCULOS: <span id="progreso">0 / 8</span>
+        </div>
+
+        <button id="botonPausa">Ⅱ</button>
+
+    </header>
+
+    <!-- VENTANA DE PAUSA -->
+    <div id="pantallaPausa">
+        <div class="ventanaJuego">
+            <h2>JUEGO EN PAUSA</h2>
+            <button id="reanudar">CONTINUAR</button>
+            <button id="reiniciar">REINICIAR</button>
+        </div>
+    </div>
+
+    <!-- RESULTADO FINAL -->
+    <div id="pantallaFinal">
+        <div class="ventanaJuego">
+            <h1 id="tituloFinal"></h1>
+            <p id="mensajeFinal"></p>
+
+            <button id="volverJugar">VOLVER A JUGAR</button>
+            <button id="volverMapa">REGRESAR AL MAPA</button>
+        </div>
+    </div>
+
+    <script src="nivelNueve.js"></script>
+</body>
+</html>
