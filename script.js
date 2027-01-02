@@ -713,7 +713,7 @@ if (botonIniciarOlmeca)
 
             return;
         }
-        // ACCESO DIRECTO AL NIVEL 2
+    // ACCESO DIRECTO AL NIVEL 2
     if (nivel === 2) {
     cerrarNivel();
 
@@ -721,6 +721,16 @@ if (botonIniciarOlmeca)
         "Niveldos/exploradores_teotihuacan_actualizado/index.html";
 
     return;
+    }
+
+    // ACCESO DIRECTO AL NIVEL 9 - LA NOCHE TRISTE
+    if (nivel === 10) {
+        cerrarNivel();
+
+        window.location.href =
+            "Niveles/NivelNueve/nivelNueve.html";
+
+        return;
     }
 
         // Mantener el acceso actual al Nivel 1
